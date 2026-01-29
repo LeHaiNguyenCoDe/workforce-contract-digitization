@@ -119,13 +119,7 @@ export function getAdminMenus(): MenuItem[] {
 /**
  * Special routes that need manual definition (dashboard, etc.)
  */
-export const specialAdminRoutes: RouteRecordRaw[] = [
-  {
-    path: '',
-    name: 'admin-dashboard',
-    component: () => import('@/modules/admin/dashboard/views/DashboardView.vue')
-  }
-]
+export const specialAdminRoutes: RouteRecordRaw[] = []
 
 /**
  * Get all admin routes (special + auto-loaded)

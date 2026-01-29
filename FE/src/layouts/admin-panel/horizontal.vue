@@ -56,7 +56,7 @@ layoutStore.$subscribe(() => {
               <img src="@/assets/admin-panel/images/logo-sm.png" alt="" height="22" />
             </span>
             <span class="logo-lg">
-              <img src="@/assets/admin-panel/images/logo-dark.png" alt="" height="17" />
+              <img src="@/assets/admin-panel/images/logo-dark.png" alt="" height="60" style="filter: url(#remove-white-bg);" />
             </span>
           </router-link>
           <router-link to="/" class="logo logo-light">
@@ -64,7 +64,7 @@ layoutStore.$subscribe(() => {
               <img src="@/assets/admin-panel/images/logo-sm.png" alt="" height="22" />
             </span>
             <span class="logo-lg">
-              <img src="@/assets/admin-panel/images/logo-light.png" alt="" height="17" />
+              <img src="@/assets/admin-panel/images/logo-light.png" alt="" height="60" style="filter: url(#remove-white-bg);" />
             </span>
           </router-link>
         </div>
@@ -90,5 +90,14 @@ layoutStore.$subscribe(() => {
       <Footer />
     </div>
     <RightBar />
+    <!-- SVG Filter to remove white background from logo -->
+    <svg style="visibility: hidden; position: absolute;" width="0" height="0" xmlns="http://www.w3.org/2000/svg" version="1.1">
+      <filter id="remove-white-bg">
+        <feColorMatrix type="matrix" values="1 0 0 0 0
+                                             0 1 0 0 0
+                                             0 0 1 0 0
+                                             -1 -1 -1 3 0" />
+      </filter>
+    </svg>
   </div>
 </template>

@@ -841,12 +841,6 @@
 }
 
 .apexcharts-pie {
-
-    circle,
-    line {
-        stroke: var(--#{$prefix}border-color);
-    }
-
     text {
         fill: var(--#{$prefix}white);
     }

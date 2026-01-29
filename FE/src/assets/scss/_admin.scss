@@ -164,7 +164,7 @@
 /* Sidebar Aesthetics Overrides - Matching Velzon Template */
 .navbar-menu {
     .navbar-brand-box {
-        height: 70px !important;
+        height: 150px !important;
         display: flex !important;
         align-items: center !important;
         justify-content: center !important;
@@ -178,7 +178,7 @@
 
             // Don't override display: none unless it's the intended active logo
             img {
-                height: 17px !important;
+                height: 150px !important;
                 width: auto !important;
                 object-fit: contain;
             }

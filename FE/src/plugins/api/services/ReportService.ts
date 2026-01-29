@@ -28,7 +28,10 @@ export interface TopProduct {
     id: number
     name: string
     total_qty: number
-    total_value: number
+    total_value?: number
+    image?: string
+    status?: string
+    stocks?: number
 }
 
 export interface RecentOrder {

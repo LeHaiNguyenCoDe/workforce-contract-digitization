@@ -20,6 +20,8 @@ import flagRussia from "@/assets/admin-panel/images/flags/russia.svg";
 import flagChina from "@/assets/admin-panel/images/flags/china.svg";
 import flagFrench from "@/assets/admin-panel/images/flags/french.svg";
 import flagAe from "@/assets/admin-panel/images/flags/ae.svg";
+import flagVi from "@/assets/admin-panel/images/flags/vi.svg";
+import { setLocale, type Locale } from '@/plugins/i18n';
 
 const { t, locale } = useI18n();
 const router = useRouter();
@@ -102,18 +104,23 @@ const cartItems = ref([
 
 const languages = ref([
   {
+    flag: flagVi,
+    language: "vi",
+    title: "Tiếng Việt",
+  },
+  {
     flag: flagUs,
     language: "en",
     title: "English",
   },
   {
     flag: flagSpain,
-    language: "sp",
+    language: "es",
     title: "Española",
   },
   {
     flag: flagGermany,
-    language: "gr",
+    language: "de",
     title: "Deutsche",
   },
   {
@@ -128,7 +135,7 @@ const languages = ref([
   },
   {
     flag: flagChina,
-    language: "ch",
+    language: "zh",
     title: "中國人",
   },
   {
@@ -144,8 +151,13 @@ const languages = ref([
 ]);
 
 const currentLanguage = ref(locale.value);
-const text = ref<string | null>(null);
-const flag = ref<string | null>(null);
+const flag = ref<string | undefined>(undefined);
+const text = ref<string | undefined>(undefined);
+
+// Initialize flag and title based on current locale
+const initialLang = languages.value.find(l => l.language === locale.value) || languages.value[0];
+flag.value = initialLang.flag;
+text.value = initialLang.title;
 
 const calculateTotalPrice = computed(() => {
   return cartItems.value.reduce((total, item) => total + parseFloat(item.itemPrice), 0).toFixed(2);
@@ -236,13 +248,15 @@ const initFullScreen = () => {
   }
 };
 
-const setLanguage = (localeCode: string, country: string, flagImg: string) => {
+const setLanguage = async (localeCode: string, country: string, flagImg: string) => {
   currentLanguage.value = localeCode;
   text.value = country;
   flag.value = flagImg;
   const headerImg = document.getElementById("header-lang-img");
   if (headerImg) headerImg.setAttribute("src", flagImg);
-  locale.value = localeCode;
+  
+  // Use the robust setLocale function from i18n plugin
+  await setLocale(localeCode as Locale);
 };
 
 const toggleDarkMode = () => {
@@ -277,6 +291,15 @@ onMounted(() => {
 
 <template>
   <header id="page-topbar">
+    <!-- SVG Filter to remove white background from logo -->
+    <svg style="visibility: hidden; position: absolute;" width="0" height="0" xmlns="http://www.w3.org/2000/svg">
+      <filter id="remove-white-bg">
+        <feColorMatrix type="matrix" values="1 0 0 0 0
+                                             0 1 0 0 0
+                                             0 0 1 0 0
+                                             -1 -1 -1 3 0" />
+      </filter>
+    </svg>
     <div class="layout-width">
       <div class="navbar-header">
         <div class="d-flex">
@@ -287,7 +310,7 @@ onMounted(() => {
                 <img src="@/assets/admin-panel/images/logo-sm.png" alt="" height="22" />
               </span>
               <span class="logo-lg">
-                <img src="@/assets/admin-panel/images/logo-dark.png" alt="" height="17" />
+                <img src="@/assets/admin-panel/images/logo-dark.png" alt="" height="10" style="width: 70px !important;filter: url(#remove-white-bg);" />
               </span>
             </router-link>
 
@@ -296,12 +319,12 @@ onMounted(() => {
                 <img src="@/assets/admin-panel/images/logo-sm.png" alt="" height="22" />
               </span>
               <span class="logo-lg">
-                <img src="@/assets/admin-panel/images/logo-light.png" alt="" height="17" />
+                <img src="@/assets/admin-panel/images/logo-light.png" alt="" height="10" style="width: 70px !important;filter: url(#remove-white-bg);" />
               </span>
             </router-link>
           </div>
 
-          <BButton v-bind="{ variant: 'white' }" type="button"
+          <BButton v-bind="{ variant: 'light' }" type="button"
             class="btn btn-sm px-3 fs-16 header-item vertical-menu-btn topnav-hamburger material-shadow-none" id="topnav-hamburger-icon">
             <span class="hamburger-icon">
               <span></span>
@@ -313,7 +336,7 @@ onMounted(() => {
           <!-- App Search-->
           <form class="app-search d-none d-md-block">
             <div class="position-relative">
-              <input type="text" class="form-control" placeholder="Search..." autocomplete="off" id="search-options"
+              <input type="text" class="form-control" :placeholder="$t('t-search')" autocomplete="off" id="search-options"
                 value="" />
               <span class="mdi mdi-magnify search-widget-icon"></span>
               <span class="mdi mdi-close-circle search-widget-icon search-widget-icon-close d-none"
@@ -323,7 +346,7 @@ onMounted(() => {
               <simplebar data-simplebar style="max-height: 320px">
                 <div class="dropdown-header">
                   <h6 class="text-overflow text-muted mb-0 text-uppercase">
-                    Recent Searches
+                    {{ $t('t-recent-searches') }}
                   </h6>
                 </div>
 
@@ -335,28 +358,28 @@ onMounted(() => {
                 </div>
                 <div class="dropdown-header mt-2">
                   <h6 class="text-overflow text-muted mb-1 text-uppercase">
-                    Pages
+                    {{ $t('t-pages') }}
                   </h6>
                 </div>
 
                 <BLink href="javascript:void(0);" class="dropdown-item notify-item">
                   <i class=" ri-bubble-chart-line align-middle fs-18 text-muted me-2"></i>
-                  <span>Analytics Dashboard</span>
+                  <span>{{ $t('t-analytics-dashboard') }}</span>
                 </BLink>
 
                 <BLink href="javascript:void(0);" class="dropdown-item notify-item">
                   <i class="ri-lifebuoy-line align-middle fs-18 text-muted me-2"></i>
-                  <span>Help Center</span>
+                  <span>{{ $t('t-help-center') }}</span>
                 </BLink>
 
                 <BLink href="javascript:void(0);" class="dropdown-item notify-item">
                   <i class=" ri-user-settings-line align-middle fs-18 text-muted me-2"></i>
-                  <span>My account settings</span>
+                  <span>{{ $t('t-account-settings') }}</span>
                 </BLink>
 
                 <div class="dropdown-header mt-2">
                   <h6 class="text-overflow text-muted mb-2 text-uppercase">
-                    Members
+                    {{ $t('t-members') }}
                   </h6>
                 </div>
 
@@ -386,7 +409,7 @@ onMounted(() => {
               </simplebar>
 
               <div class="text-center pt-3 pb-1">
-                <router-link to="/pages/search-results" class="btn btn-primary btn-sm">View All Results <i
+                <router-link to="/pages/search-results" class="btn btn-primary btn-sm">{{ $t('t-view-all-results') }} <i
                     class="ri-arrow-right-line ms-1"></i></router-link>
               </div>
             </div>
@@ -405,7 +428,7 @@ onMounted(() => {
               <form class="p-3">
                 <div class="form-group m-0">
                   <div class="input-group">
-                    <input type="text" class="form-control" placeholder="Search ..." aria-label="Recipient's username" />
+                    <input type="text" class="form-control" :placeholder="$t('t-search')" aria-label="Recipient's username" />
                     <BButton variant="primary" type="submit">
                       <i class="mdi mdi-magnify"></i>
                     </BButton>
@@ -418,7 +441,7 @@ onMounted(() => {
           <BDropdown variant="link" no-caret class="ms-1"
             toggle-class="btn btn-icon btn-topbar btn-ghost-secondary rounded-circle" menu-class="dropdown-menu-end">
             <template #button-content>
-              <img id="header-lang-img" :src="flagUs" alt="Header Language" class="rounded header-lang-img">
+              <img id="header-lang-img" :src="flag" alt="Header Language" class="rounded header-lang-img" height="18">
             </template>
             <BLink href="javascript:void(0);" class="dropdown-item language py-2"
               v-for="(entry, key) in languages" :data-lang="entry.language" :title="entry.title"
@@ -437,11 +460,11 @@ onMounted(() => {
             <div class="p-3 border-top-0 dropdown-head border-start-0 border-end-0 border-bottom border dropdown-menu-lg">
               <BRow class="align-items-center">
                 <BCol>
-                  <h6 class="m-0 fw-semibold fs-15">Web Apps</h6>
+                  <h6 class="m-0 fw-semibold fs-15">{{ $t('t-web-apps') }}</h6>
                 </BCol>
                 <BCol cols="auto">
                   <BLink href="#!" class="btn btn-sm btn-soft-primary">
-                    View All Apps
+                    {{ $t('t-view-all-apps') }}
                     <i class="ri-arrow-right-s-line align-middle"></i>
                   </BLink>
                 </BCol>
@@ -507,12 +530,12 @@ onMounted(() => {
             <div class="p-3 border-top-0 border-start-0 dropdown-head border-end-0 border-dashed border dropdown-menu-xl">
               <BRow class="align-items-center">
                 <BCol>
-                  <h6 class="m-0 fs-16 fw-semibold"> My Cart</h6>
+                  <h6 class="m-0 fs-16 fw-semibold"> {{ $t('t-my-cart') }}</h6>
                 </BCol>
                 <BCol cols="auto">
                   <BBadge variant="warning" class="bg-warning-subtle text-warning fs-13"><span
                       class="cartitem-badge"> {{ cartItems.length }} </span>
-                    items</BBadge>
+                    {{ $t('t-items') }}</BBadge>
                 </BCol>
               </BRow>
             </div>
@@ -524,8 +547,8 @@ onMounted(() => {
                       <i class="bx bx-cart"></i>
                     </div>
                   </div>
-                  <h5 class="mb-3">Your Cart is Empty!</h5>
-                  <router-link to="/ecommerce/products" class="btn btn-success w-md mb-3">Shop Now</router-link>
+                  <h5 class="mb-3">{{ $t('t-cart-empty') }}</h5>
+                  <router-link to="/ecommerce/products" class="btn btn-success w-md mb-3">{{ $t('t-shop-now') }}</router-link>
                 </div>
                 <div class="d-block dropdown-item dropdown-item-cart text-wrap px-3 py-2"
                   v-for="(item, index) in cartItems" :key="index">
@@ -536,7 +559,7 @@ onMounted(() => {
                         <router-link :to="item.productLink" class="text-reset">{{ item.productName }}</router-link>
                       </h6>
                       <p class="mb-0 fs-12 text-muted">
-                        Quantity: <span>{{ item.quantity }}</span>
+                        {{ $t('t-quantity') }}: <span>{{ item.quantity }}</span>
                       </p>
                     </div>
                     <div class="px-2">
@@ -555,14 +578,14 @@ onMounted(() => {
             <div v-if="cartItems.length" class="p-3 border-bottom-0 border-start-0 border-end-0 border-dashed border"
               id="checkout-elem">
               <div class="d-flex justify-content-between align-items-center pb-3">
-                <h5 class="m-0 text-muted">Total:</h5>
+                <h5 class="m-0 text-muted">{{ $t('t-total') }}:</h5>
                 <div class="px-2">
                   <h5 class="m-0" id="cart-item-total">${{ calculateTotalPrice }}</h5>
                 </div>
               </div>
 
               <router-link to="/ecommerce/checkout" class="btn btn-success text-center w-100">
-                Checkout
+                {{ $t('t-checkout') }}
               </router-link>
             </div>
           </BDropdown>
@@ -598,17 +621,17 @@ onMounted(() => {
                 <BRow class="align-items-center">
                   <BCol>
                     <h6 class="m-0 fs-16 fw-semibold text-white">
-                      Notifications
+                      {{ $t('t-notifications') }}
                     </h6>
                   </BCol>
                   <BCol cols="auto" class="dropdown-tabs">
-                    <BBadge variant="light" class="bg-light text-body fs-13"> 4 New</BBadge>
+                    <BBadge variant="light" class="bg-light text-body fs-13"> 4 {{ $t('t-new-notifications') }}</BBadge>
                   </BCol>
                 </BRow>
               </div>
             </div>
             <BTabs nav-class="dropdown-tabs nav-tab-custom bg-primary px-2 pt-2">
-              <BTab title=" All (4) " class="tab-pane fade py-2 ps-2 show" id="all-noti-tab" role="tabpanel">
+              <BTab :title="` ${$t('t-all')} (4) ` " class="tab-pane fade py-2 ps-2 show" id="all-noti-tab" role="tabpanel">
                 <simplebar data-simplebar style="max-height: 300px" class="pe-2">
                   <div class="text-reset notification-item d-block dropdown-item position-relative">
                     <div class="d-flex">
@@ -712,14 +735,14 @@ onMounted(() => {
 
                   <div class="my-3 text-center">
                     <BButton type="button" variant="success">
-                      View All Notifications
+                      {{ $t('t-view-all-notifications') }}
                       <i class="ri-arrow-right-line align-middle"></i>
                     </BButton>
                   </div>
                 </simplebar>
               </BTab>
 
-              <BTab title="Messages" class="tab-pane fade py-2 ps-2" id="messages-tab" role="tabpanel"
+              <BTab :title="$t('t-messages')" class="tab-pane fade py-2 ps-2" id="messages-tab" role="tabpanel"
                 aria-labelledby="messages-tab">
                 <simplebar data-simplebar style="max-height: 300px" class="pe-2">
                   <div class="text-reset notification-item d-block dropdown-item">
