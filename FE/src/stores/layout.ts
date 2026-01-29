@@ -34,16 +34,22 @@ const getInitialState = () => {
   return defaults;
 };
 
+let saveTimeout: any = null;
+
 export const useLayoutStore = defineStore('layout', {
   state: () => getInitialState(),
   actions: {
     saveToStorage() {
-      const stateToSave = { ...this.$state };
-      // Don't persist UI-only toggle states
-      delete (stateToSave as any).isMarketplaceSidebarOpen;
-      delete (stateToSave as any).isMarketplaceCartOpen;
-      delete (stateToSave as any).isMarketplaceUserOpen;
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(stateToSave));
+      if (saveTimeout) clearTimeout(saveTimeout);
+      saveTimeout = setTimeout(() => {
+        const stateToSave = { ...this.$state };
+        // Don't persist UI-only toggle states
+        delete (stateToSave as any).isMarketplaceSidebarOpen;
+        delete (stateToSave as any).isMarketplaceCartOpen;
+        delete (stateToSave as any).isMarketplaceUserOpen;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(stateToSave));
+        saveTimeout = null;
+      }, 500); // 500ms debounce
     },
     changeLayoutType(layoutType: string) {
       this.layoutType = layoutType;

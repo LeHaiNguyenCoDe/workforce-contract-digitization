@@ -90,14 +90,5 @@ layoutStore.$subscribe(() => {
       <Footer />
     </div>
     <RightBar />
-    <!-- SVG Filter to remove white background from logo -->
-    <svg style="visibility: hidden; position: absolute;" width="0" height="0" xmlns="http://www.w3.org/2000/svg" version="1.1">
-      <filter id="remove-white-bg">
-        <feColorMatrix type="matrix" values="1 0 0 0 0
-                                             0 1 0 0 0
-                                             0 0 1 0 0
-                                             -1 -1 -1 3 0" />
-      </filter>
-    </svg>
   </div>
 </template>
