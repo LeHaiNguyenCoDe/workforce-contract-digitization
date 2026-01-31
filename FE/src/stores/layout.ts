@@ -9,7 +9,7 @@ const getInitialState = () => {
     layoutWidth: 'fluid',
     sidebarSize: 'lg',
     topbar: 'light',
-    mode: 'dark',
+    mode: 'light',
     position: 'fixed',
     sidebarView: 'default',
     sidebarColor: 'gradient',

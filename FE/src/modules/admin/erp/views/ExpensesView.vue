@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue'
 import { useSwal } from '@/utils'
-import BaseModal from '@/components/BaseModal.vue'
+import BaseModal from '@/components/common/DBaseModal.vue'
 import httpClient from '@/plugins/api/httpClient'
 
 interface Category {

@@ -20,11 +20,11 @@ const typeOptions = [
             <template #actions>
                 <div class="flex gap-2">
                     <DButton variant="success" @click="openCreate('income')">
-                        <img src="@/assets/admin/icons/plus.svg" class="w-4 h-4 mr-1.5 brightness-0 invert" />
+                        <img src="@/assets/icons/plus.svg" class="w-4 h-4 mr-1.5 brightness-0 invert" />
                         Thêm danh mục Thu
                     </DButton>
                     <DButton variant="primary" @click="openCreate('expense')">
-                        <img src="@/assets/admin/icons/plus.svg" class="w-4 h-4 mr-1.5 brightness-0 invert" />
+                        <img src="@/assets/icons/plus.svg" class="w-4 h-4 mr-1.5 brightness-0 invert" />
                         Thêm danh mục Chi
                     </DButton>
                 </div>

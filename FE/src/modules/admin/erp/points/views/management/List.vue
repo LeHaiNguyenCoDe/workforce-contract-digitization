@@ -24,7 +24,7 @@ const {
         <DCard class="md:col-span-2 border-primary/20 bg-primary/5">
           <div class="flex items-center gap-4">
             <div class="w-16 h-16 rounded-2xl flex items-center justify-center shadow-inner" :style="{ backgroundColor: customerInfo.tier_color + '20', border: `1px solid ${customerInfo.tier_color}40` }">
-              <img src="@/assets/admin/icons/layers.svg" class="w-8 h-8" :style="{ filter: `drop-shadow(0 0 1px ${customerInfo.tier_color})` }" alt="Tier" />
+              <img src="@/assets/icons/layers.svg" class="w-8 h-8" :style="{ filter: `drop-shadow(0 0 1px ${customerInfo.tier_color})` }" alt="Tier" />
             </div>
             <div class="min-w-0">
               <h3 class="text-xl font-bold text-white truncate">{{ customerInfo.customer_name }}</h3>
@@ -48,12 +48,12 @@ const {
 
         <DCard class="flex flex-col justify-center relative overflow-hidden">
           <div class="absolute -right-2 -bottom-2 opacity-5">
-            <img src="@/assets/admin/icons/layers.svg" class="w-20 h-20" alt="Points" />
+            <img src="@/assets/icons/layers.svg" class="w-20 h-20" alt="Points" />
           </div>
           <p class="text-slate-500 text-[10px] font-bold uppercase tracking-widest mb-1">Tổng tích lũy</p>
           <p class="text-2xl font-bold text-success">{{ (customerInfo.total_earned || 0).toLocaleString() }}</p>
           <DButton variant="primary" size="sm" class="mt-3" @click="openRedeemModal">
-            <img src="@/assets/admin/icons/wallet.svg" class="w-3.5 h-3.5 mr-1 brightness-0 invert" alt="Redeem" />
+            <img src="@/assets/icons/wallet.svg" class="w-3.5 h-3.5 mr-1 brightness-0 invert" alt="Redeem" />
             Đổi điểm
           </DButton>
         </DCard>

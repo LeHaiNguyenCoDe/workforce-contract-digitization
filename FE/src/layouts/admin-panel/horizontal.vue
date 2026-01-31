@@ -2,10 +2,10 @@
 import { onMounted, computed } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { useLayoutStore } from '@/stores/layout';
-import NavBar from "@/components/admin-panel/nav-bar.vue";
-import Menu from "@/components/admin-panel/menu.vue";
-import RightBar from "@/components/admin-panel/right-bar.vue";
-import Footer from "@/components/admin-panel/footer.vue";
+import NavBar from "@/layouts/admin-panel/components/nav-bar.vue";
+import Menu from "@/layouts/admin-panel/components/menu.vue";
+import RightBar from "@/layouts/admin-panel/components/right-bar.vue";
+import Footer from "@/layouts/admin-panel/components/footer.vue";
 import simplebar from "simplebar-vue";
 
 const route = useRoute();
@@ -53,18 +53,18 @@ layoutStore.$subscribe(() => {
         <div class="navbar-brand-box">
           <router-link to="/" class="logo logo-dark">
             <span class="logo-sm">
-              <img src="@/assets/admin-panel/images/logo-sm.png" alt="" height="22" />
+              <img src="@/assets/theme/images/logo-sm.png" alt="" height="22" />
             </span>
             <span class="logo-lg">
-              <img src="@/assets/admin-panel/images/logo-dark.png" alt="" height="60" style="filter: url(#remove-white-bg);" />
+              <img src="@/assets/theme/images/logo-dark.png" alt="" height="60" style="filter: url(#remove-white-bg);" />
             </span>
           </router-link>
           <router-link to="/" class="logo logo-light">
             <span class="logo-sm">
-              <img src="@/assets/admin-panel/images/logo-sm.png" alt="" height="22" />
+              <img src="@/assets/theme/images/logo-sm.png" alt="" height="22" />
             </span>
             <span class="logo-lg">
-              <img src="@/assets/admin-panel/images/logo-light.png" alt="" height="60" style="filter: url(#remove-white-bg);" />
+              <img src="@/assets/theme/images/logo-light.png" alt="" height="60" style="filter: url(#remove-white-bg);" />
             </span>
           </router-link>
         </div>

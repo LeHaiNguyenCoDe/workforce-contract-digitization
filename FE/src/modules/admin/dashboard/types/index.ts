@@ -4,9 +4,9 @@ import type { DashboardAnalytics, RevenueChartData } from '@/plugins/api'
 export type { DashboardAnalytics, RevenueChartData }
 
 export type DateRange = '7d' | '30d' | '90d'
+export type DashboardTab = 'sales' | 'analytics'
 
-export const DATE_RANGES: DateRange[] = ['7d', '30d', '90d']
-export const CHART_PERIODS = ['All', '1M', '6M', '1Y'] as const
+
 
 export interface DashboardState {
     analytics: DashboardAnalytics | null
@@ -23,4 +23,12 @@ export interface StatCard {
     color: string;
     chartData: number[];
     getOptionsFunc: (color: string) => ApexCharts.ApexOptions
+}
+
+export interface TabConfig {
+    label: string
+    value: string
+    visible: boolean
+    locked?: boolean
+    count?: number
 }

@@ -1,49 +1,42 @@
 <template>
     <div class="bg-light min-h-screen">
         <!-- Header -->
-        <div class="d-flex justify-content-between align-items-center mb-4">
+        <div class="d-flex justify-content-between align-items-center mb-4 px-4 pt-4">
             <h4 class="mb-0 fw-bold text-dark">{{ $t('admin.dashboard_title') }}</h4>
             <div class="text-muted small">
                 <span class="text-primary">{{ $t('admin.dusty') }}</span> / {{ $t('admin.apps') }} / {{ $t('admin.dashboard_title') }}
             </div>
         </div>
 
-        <!-- Top Stat Cards -->
-        <b-row class="g-3 mb-4">
-            <StatCard 
-                v-for="(item, index) in dashboard.useDashboardStats" 
-                :key="index"
-                v-bind="item"
-                :get-options-func="dashboard.getSparklineOptions"   
-            />
-        </b-row>
-
-        <!-- Second Row: Categories & Sales Overtime -->
-        <SalesAnalytics 
-            :category-chart="dashboard.categoryChart" 
-            :sales-overtime-chart="dashboard.salesOvertimeChart" 
+        <!-- Tab Header -->
+        <DashboardHeader 
+            v-model="dashboard.activeTab" 
+            :tabs="dashboard.tabs" 
+            @update:model-value="dashboard.setActiveTab"
         />
 
-        <!-- Third Row: Products, Traffic, Stats -->
-        <ProductTrafficStats 
-            :top-products="dashboard.topProducts.slice(0, 5)"
-            :traffic-stats="dashboard.trafficStats"
-            :revenue-stats-chart="dashboard.revenueStatsChart"
-            :format-number="dashboard.formatNumber"
-        />
+        <div class="px-4">
+            <!-- Sales Tab Content -->
+            <SalesTab v-if="dashboard.activeTab === 'sales'" />
 
-        <!-- Fourth Row: Latest Order -->
-        <LatestOrders :orders="dashboard.latestOrdersMock" />
+            <!-- Analytics Tab Content -->
+            <AnalyticsTab v-else-if="dashboard.activeTab === 'analytics'" />
+            
+            <!-- Dynamic Custom Tabs -->
+            <div v-else class="text-center py-5">
+                <div class="text-muted mb-3">Custom Tab Content: {{ dashboard.activeTab }}</div>
+                <!-- In future, render a generic FilteredTableView component here passed with tab config -->
+            </div>
+        </div>
     </div>
 </template>
 
 <script setup lang="ts">
 import { reactive } from 'vue'
 import { useDashboard } from '../composables/useDashboard'
-import StatCard from '../components/StatCardComponent.vue'
-import SalesAnalytics from '../components/salesAnalytics.vue'
-import ProductTrafficStats from '../components/ProductTrafficStats.vue'
-import LatestOrders from '../components/LatestOrders.vue'
+import DashboardHeader from '../components/DashboardHeader.vue'
+import SalesTab from './tabs/SalesTab.vue'
+import AnalyticsTab from './tabs/AnalyticsTab.vue'
 
 const dashboard = reactive(useDashboard())
 </script>

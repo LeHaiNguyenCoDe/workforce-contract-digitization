@@ -34,7 +34,7 @@ const {
         <div class="flex items-start justify-between mb-4">
           <div class="w-14 h-14 rounded-2xl flex items-center justify-center shadow-lg transform group-hover:scale-110 transition-transform duration-300" 
             :style="{ backgroundColor: tier.color + '15', border: `1px solid ${tier.color}40` }">
-            <img src="@/assets/admin/icons/layers.svg" class="w-7 h-7" :style="{ filter: `drop-shadow(0 0 1px ${tier.color})` }" alt="Tier" />
+            <img src="@/assets/icons/layers.svg" class="w-7 h-7" :style="{ filter: `drop-shadow(0 0 1px ${tier.color})` }" alt="Tier" />
           </div>
           <div class="flex flex-col items-end">
             <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Thành viên</span>

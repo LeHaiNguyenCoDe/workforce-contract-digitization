@@ -10,7 +10,7 @@ const { roles, selectedRole, isLoading, isSaving, permissionGroups, selectRole, 
     <AdminPageHeader title="Quản lý Phân Quyền" description="Thiết lập quyền hạn chi tiết cho từng vai trò người dùng trong hệ thống">
       <template #actions>
         <DButton variant="primary" :loading="isSaving" @click="savePermissions">
-          <img src="@/assets/admin/icons/save.svg" class="w-4.5 h-4.5 mr-2 brightness-0 invert" alt="Save" />
+          <img src="@/assets/icons/save.svg" class="w-4.5 h-4.5 mr-2 brightness-0 invert" alt="Save" />
           Lưu cấu hình
         </DButton>
       </template>
@@ -32,7 +32,7 @@ const { roles, selectedRole, isLoading, isSaving, permissionGroups, selectRole, 
                 ? 'bg-primary text-white shadow-lg shadow-primary/20' 
                 : 'text-slate-400 hover:bg-white/5 hover:text-white']">
             <span class="font-bold tracking-tight">{{ role.display_name }}</span>
-            <img src="@/assets/admin/icons/chevron-right.svg" class="w-4 h-4 brightness-0 invert transition-all" 
+            <img src="@/assets/icons/chevron-right.svg" class="w-4 h-4 brightness-0 invert transition-all" 
               :class="[selectedRole?.id === role.id ? 'translate-x-0 opacity-100' : '-translate-x-2 opacity-0 group-hover:translate-x-0 group-hover:opacity-100']" alt="Select" />
           </button>
         </div>

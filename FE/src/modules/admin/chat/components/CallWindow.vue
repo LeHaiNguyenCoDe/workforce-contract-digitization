@@ -168,7 +168,7 @@ watch(() => callStore.callStatus, async (newStatus, oldStatus) => {
     }
   } else if (newStatus === 'active') {
     // Call active
-  } else if (newStatus === 'idle' && oldStatus !== 'idle') {
+  } else if (newStatus === 'idle' && oldStatus !== undefined && oldStatus !== 'idle') {
     playEndCallSound()
   }
 }, { immediate: true })

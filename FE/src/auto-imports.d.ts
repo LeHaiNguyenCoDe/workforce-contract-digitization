@@ -11,10 +11,6 @@ declare global {
   const EffectScope: typeof import('vue').EffectScope
   const acceptHMRUpdate: typeof import('pinia').acceptHMRUpdate
   const adminCategoryService: typeof import('@/plugins/api/services').adminCategoryService
-  const adminOrderService: typeof import('@/plugins/api/services').adminOrderService
-  const adminProductService: typeof import('@/plugins/api/services').adminProductService
-  const adminPromotionService: typeof import('@/plugins/api/services').adminPromotionService
-  const adminReviewService: typeof import('@/plugins/api/services').adminReviewService
   const adminUserService: typeof import('@/plugins/api/services').adminUserService
   const auditActionClasses: typeof import('./helpers/statusHelpers').auditActionClasses
   const auditActionKeys: typeof import('./helpers/statusHelpers').auditActionKeys
@@ -22,8 +18,6 @@ declare global {
   const authService: typeof import('@/plugins/api/services').authService
   const camelToSnake: typeof import('./utils/string').camelToSnake
   const capitalize: typeof import('./utils/string').capitalize
-  const cartService: typeof import('@/plugins/api/services').cartService
-  const categoryService: typeof import('@/plugins/api/services').categoryService
   const computed: typeof import('vue').computed
   const createApp: typeof import('vue').createApp
   const createPinia: typeof import('pinia').createPinia
@@ -85,14 +79,12 @@ declare global {
   const onUnmounted: typeof import('vue').onUnmounted
   const onUpdated: typeof import('vue').onUpdated
   const onWatcherCleanup: typeof import('vue').onWatcherCleanup
-  const orderService: typeof import('@/plugins/api/services').orderService
   const orderStatusClasses: typeof import('./helpers/statusHelpers').orderStatusClasses
   const orderStatusKeys: typeof import('./helpers/statusHelpers').orderStatusKeys
   const orderStatusLabels: typeof import('./helpers/statusHelpers').orderStatusLabels
   const pointTransactionClasses: typeof import('./helpers/statusHelpers').pointTransactionClasses
   const pointTransactionKeys: typeof import('./helpers/statusHelpers').pointTransactionKeys
   const pointTransactionLabels: typeof import('./helpers/statusHelpers').pointTransactionLabels
-  const productService: typeof import('@/plugins/api/services').productService
   const provide: typeof import('vue').provide
   const reactive: typeof import('vue').reactive
   const readonly: typeof import('vue').readonly
@@ -121,33 +113,20 @@ declare global {
   const truncate: typeof import('./utils/string').truncate
   const unref: typeof import('vue').unref
   const useAdminList: typeof import('./composables/useAdminList').useAdminList
-  const useAdminOrderStore: typeof import('./modules/admin/orders/store/store').useAdminOrderStore
-  const useAdminProductStore: typeof import('./modules/admin/products/store/store').useAdminProductStore
-  const useAdminPromotionStore: typeof import('./modules/admin/promotions/store/store').useAdminPromotionStore
-  const useArticleStore: typeof import('./modules/landing/articles/store/store').useArticleStore
   const useAttrs: typeof import('vue').useAttrs
   const useAuditActionLabel: typeof import('./helpers/statusHelpers').useAuditActionLabel
   const useAuthStore: typeof import('@/stores').useAuthStore
   const useAutoConnect: typeof import('./modules/admin/chat/composables/index').useAutoConnect
   const useAutoTranslate: typeof import('./composables/useAutoTranslate').default
   const useCRUD: typeof import('./composables/useCRUD').useCRUD
-  const useCartStore: typeof import('./modules/landing/cart/store/store').useCartStore
   const useConversationDetails: typeof import('./modules/admin/chat/composables/index').useConversationDetails
   const useConversationInfo: typeof import('./modules/admin/chat/composables/index').useConversationInfo
-  const useCoupons: typeof import('./modules/admin/marketing/composables/index').useCoupons
   const useCssModule: typeof import('vue').useCssModule
   const useCssVars: typeof import('vue').useCssVars
   const useErrorHandler: typeof import('./utils/useErrorHandler').useErrorHandler
-  const useHomeStore: typeof import('./modules/landing/home/store/store').useHomeStore
   const useI18n: typeof import('vue-i18n').useI18n
   const useId: typeof import('vue').useId
-  const useLandingCategoryStore: typeof import('./modules/landing/categories/store/store').useLandingCategoryStore
-  const useLandingOrderStore: typeof import('./modules/landing/orders/store/store').useLandingOrderStore
-  const useLandingProductStore: typeof import('./modules/landing/products/store/store').useLandingProductStore
-  const useLandingPromotionStore: typeof import('./modules/landing/promotions/store/store').useLandingPromotionStore
-  const useLeads: typeof import('./modules/admin/marketing/composables/index').useLeads
   const useLink: typeof import('vue-router').useLink
-  const useLoyaltyStore: typeof import('./modules/landing/loyalty/store/store').useLoyaltyStore
   const useModel: typeof import('vue').useModel
   const useOrderStatusLabel: typeof import('./helpers/statusHelpers').useOrderStatusLabel
   const usePagination: typeof import('./composables/usePagination').usePagination
@@ -156,10 +135,8 @@ declare global {
   const useReadOnlyList: typeof import('./composables/useCRUD').useReadOnlyList
   const useRealtime: typeof import('./modules/admin/chat/composables/index').useRealtime
   const useReturnStatusLabel: typeof import('./helpers/statusHelpers').useReturnStatusLabel
-  const useReviewStore: typeof import('./modules/admin/reviews/store/store').useReviewStore
   const useRoute: typeof import('vue-router').useRoute
   const useRouter: typeof import('vue-router').useRouter
-  const useSegments: typeof import('./modules/admin/marketing/composables/index').useSegments
   const useSlots: typeof import('vue').useSlots
   const useSwal: typeof import('./utils/useSwal').useSwal
   const useTemplateRef: typeof import('vue').useTemplateRef
@@ -167,12 +144,9 @@ declare global {
   const useUserStatusLabel: typeof import('./helpers/statusHelpers').useUserStatusLabel
   const useUserStore: typeof import('./modules/admin/users/store/store').useUserStore
   const useVoiceRecorder: typeof import('./modules/admin/chat/composables/index').useVoiceRecorder
-  const useWarehouseStore: typeof import('./modules/admin/warehouses/store/store').useWarehouseStore
-  const useWishlistStore: typeof import('./modules/landing/wishlist/store/store').useWishlistStore
   const userStatusClasses: typeof import('./helpers/statusHelpers').userStatusClasses
   const userStatusKeys: typeof import('./helpers/statusHelpers').userStatusKeys
   const userStatusLabels: typeof import('./helpers/statusHelpers').userStatusLabels
-  const warehouseService: typeof import('@/plugins/api/services').warehouseService
   const watch: typeof import('vue').watch
   const watchEffect: typeof import('vue').watchEffect
   const watchPostEffect: typeof import('vue').watchPostEffect
@@ -205,14 +179,8 @@ declare global {
   export type { ConversationInfo, TypingInfo, ConversationDetailsState, SharedMedia } from './modules/admin/chat/composables/index'
   import('./modules/admin/chat/composables/index')
   // @ts-ignore
-  export type { OrderItem, Order, Shipper } from './modules/admin/orders/store/store'
-  import('./modules/admin/orders/store/store')
-  // @ts-ignore
   export type { UserForm } from './modules/admin/users/store/store'
   import('./modules/admin/users/store/store')
-  // @ts-ignore
-  export type { WarehouseProduct, ProductForm, StockForm } from './modules/admin/warehouses/store/store'
-  import('./modules/admin/warehouses/store/store')
 }
 
 // for vue template auto import
@@ -225,10 +193,6 @@ declare module 'vue' {
     readonly EffectScope: UnwrapRef<typeof import('vue')['EffectScope']>
     readonly acceptHMRUpdate: UnwrapRef<typeof import('pinia')['acceptHMRUpdate']>
     readonly adminCategoryService: UnwrapRef<typeof import('@/plugins/api/services')['adminCategoryService']>
-    readonly adminOrderService: UnwrapRef<typeof import('@/plugins/api/services')['adminOrderService']>
-    readonly adminProductService: UnwrapRef<typeof import('@/plugins/api/services')['adminProductService']>
-    readonly adminPromotionService: UnwrapRef<typeof import('@/plugins/api/services')['adminPromotionService']>
-    readonly adminReviewService: UnwrapRef<typeof import('@/plugins/api/services')['adminReviewService']>
     readonly adminUserService: UnwrapRef<typeof import('@/plugins/api/services')['adminUserService']>
     readonly auditActionClasses: UnwrapRef<typeof import('./helpers/statusHelpers')['auditActionClasses']>
     readonly auditActionKeys: UnwrapRef<typeof import('./helpers/statusHelpers')['auditActionKeys']>
@@ -236,8 +200,6 @@ declare module 'vue' {
     readonly authService: UnwrapRef<typeof import('@/plugins/api/services')['authService']>
     readonly camelToSnake: UnwrapRef<typeof import('./utils/string')['camelToSnake']>
     readonly capitalize: UnwrapRef<typeof import('./utils/string')['capitalize']>
-    readonly cartService: UnwrapRef<typeof import('@/plugins/api/services')['cartService']>
-    readonly categoryService: UnwrapRef<typeof import('@/plugins/api/services')['categoryService']>
     readonly computed: UnwrapRef<typeof import('vue')['computed']>
     readonly createApp: UnwrapRef<typeof import('vue')['createApp']>
     readonly createPinia: UnwrapRef<typeof import('pinia')['createPinia']>
@@ -299,14 +261,12 @@ declare module 'vue' {
     readonly onUnmounted: UnwrapRef<typeof import('vue')['onUnmounted']>
     readonly onUpdated: UnwrapRef<typeof import('vue')['onUpdated']>
     readonly onWatcherCleanup: UnwrapRef<typeof import('vue')['onWatcherCleanup']>
-    readonly orderService: UnwrapRef<typeof import('@/plugins/api/services')['orderService']>
     readonly orderStatusClasses: UnwrapRef<typeof import('./helpers/statusHelpers')['orderStatusClasses']>
     readonly orderStatusKeys: UnwrapRef<typeof import('./helpers/statusHelpers')['orderStatusKeys']>
     readonly orderStatusLabels: UnwrapRef<typeof import('./helpers/statusHelpers')['orderStatusLabels']>
     readonly pointTransactionClasses: UnwrapRef<typeof import('./helpers/statusHelpers')['pointTransactionClasses']>
     readonly pointTransactionKeys: UnwrapRef<typeof import('./helpers/statusHelpers')['pointTransactionKeys']>
     readonly pointTransactionLabels: UnwrapRef<typeof import('./helpers/statusHelpers')['pointTransactionLabels']>
-    readonly productService: UnwrapRef<typeof import('@/plugins/api/services')['productService']>
     readonly provide: UnwrapRef<typeof import('vue')['provide']>
     readonly reactive: UnwrapRef<typeof import('vue')['reactive']>
     readonly readonly: UnwrapRef<typeof import('vue')['readonly']>
@@ -335,33 +295,20 @@ declare module 'vue' {
     readonly truncate: UnwrapRef<typeof import('./utils/string')['truncate']>
     readonly unref: UnwrapRef<typeof import('vue')['unref']>
     readonly useAdminList: UnwrapRef<typeof import('./composables/useAdminList')['useAdminList']>
-    readonly useAdminOrderStore: UnwrapRef<typeof import('./modules/admin/orders/store/store')['useAdminOrderStore']>
-    readonly useAdminProductStore: UnwrapRef<typeof import('./modules/admin/products/store/store')['useAdminProductStore']>
-    readonly useAdminPromotionStore: UnwrapRef<typeof import('./modules/admin/promotions/store/store')['useAdminPromotionStore']>
-    readonly useArticleStore: UnwrapRef<typeof import('./modules/landing/articles/store/store')['useArticleStore']>
     readonly useAttrs: UnwrapRef<typeof import('vue')['useAttrs']>
     readonly useAuditActionLabel: UnwrapRef<typeof import('./helpers/statusHelpers')['useAuditActionLabel']>
     readonly useAuthStore: UnwrapRef<typeof import('@/stores')['useAuthStore']>
     readonly useAutoConnect: UnwrapRef<typeof import('./modules/admin/chat/composables/index')['useAutoConnect']>
     readonly useAutoTranslate: UnwrapRef<typeof import('./composables/useAutoTranslate')['default']>
     readonly useCRUD: UnwrapRef<typeof import('./composables/useCRUD')['useCRUD']>
-    readonly useCartStore: UnwrapRef<typeof import('./modules/landing/cart/store/store')['useCartStore']>
     readonly useConversationDetails: UnwrapRef<typeof import('./modules/admin/chat/composables/index')['useConversationDetails']>
     readonly useConversationInfo: UnwrapRef<typeof import('./modules/admin/chat/composables/index')['useConversationInfo']>
-    readonly useCoupons: UnwrapRef<typeof import('./modules/admin/marketing/composables/index')['useCoupons']>
     readonly useCssModule: UnwrapRef<typeof import('vue')['useCssModule']>
     readonly useCssVars: UnwrapRef<typeof import('vue')['useCssVars']>
     readonly useErrorHandler: UnwrapRef<typeof import('./utils/useErrorHandler')['useErrorHandler']>
-    readonly useHomeStore: UnwrapRef<typeof import('./modules/landing/home/store/store')['useHomeStore']>
     readonly useI18n: UnwrapRef<typeof import('vue-i18n')['useI18n']>
     readonly useId: UnwrapRef<typeof import('vue')['useId']>
-    readonly useLandingCategoryStore: UnwrapRef<typeof import('./modules/landing/categories/store/store')['useLandingCategoryStore']>
-    readonly useLandingOrderStore: UnwrapRef<typeof import('./modules/landing/orders/store/store')['useLandingOrderStore']>
-    readonly useLandingProductStore: UnwrapRef<typeof import('./modules/landing/products/store/store')['useLandingProductStore']>
-    readonly useLandingPromotionStore: UnwrapRef<typeof import('./modules/landing/promotions/store/store')['useLandingPromotionStore']>
-    readonly useLeads: UnwrapRef<typeof import('./modules/admin/marketing/composables/index')['useLeads']>
     readonly useLink: UnwrapRef<typeof import('vue-router')['useLink']>
-    readonly useLoyaltyStore: UnwrapRef<typeof import('./modules/landing/loyalty/store/store')['useLoyaltyStore']>
     readonly useModel: UnwrapRef<typeof import('vue')['useModel']>
     readonly useOrderStatusLabel: UnwrapRef<typeof import('./helpers/statusHelpers')['useOrderStatusLabel']>
     readonly usePagination: UnwrapRef<typeof import('./composables/usePagination')['usePagination']>
@@ -370,10 +317,8 @@ declare module 'vue' {
     readonly useReadOnlyList: UnwrapRef<typeof import('./composables/useCRUD')['useReadOnlyList']>
     readonly useRealtime: UnwrapRef<typeof import('./modules/admin/chat/composables/index')['useRealtime']>
     readonly useReturnStatusLabel: UnwrapRef<typeof import('./helpers/statusHelpers')['useReturnStatusLabel']>
-    readonly useReviewStore: UnwrapRef<typeof import('./modules/admin/reviews/store/store')['useReviewStore']>
     readonly useRoute: UnwrapRef<typeof import('vue-router')['useRoute']>
     readonly useRouter: UnwrapRef<typeof import('vue-router')['useRouter']>
-    readonly useSegments: UnwrapRef<typeof import('./modules/admin/marketing/composables/index')['useSegments']>
     readonly useSlots: UnwrapRef<typeof import('vue')['useSlots']>
     readonly useSwal: UnwrapRef<typeof import('./utils/useSwal')['useSwal']>
     readonly useTemplateRef: UnwrapRef<typeof import('vue')['useTemplateRef']>
@@ -381,12 +326,9 @@ declare module 'vue' {
     readonly useUserStatusLabel: UnwrapRef<typeof import('./helpers/statusHelpers')['useUserStatusLabel']>
     readonly useUserStore: UnwrapRef<typeof import('./modules/admin/users/store/store')['useUserStore']>
     readonly useVoiceRecorder: UnwrapRef<typeof import('./modules/admin/chat/composables/index')['useVoiceRecorder']>
-    readonly useWarehouseStore: UnwrapRef<typeof import('./modules/admin/warehouses/store/store')['useWarehouseStore']>
-    readonly useWishlistStore: UnwrapRef<typeof import('./modules/landing/wishlist/store/store')['useWishlistStore']>
     readonly userStatusClasses: UnwrapRef<typeof import('./helpers/statusHelpers')['userStatusClasses']>
     readonly userStatusKeys: UnwrapRef<typeof import('./helpers/statusHelpers')['userStatusKeys']>
     readonly userStatusLabels: UnwrapRef<typeof import('./helpers/statusHelpers')['userStatusLabels']>
-    readonly warehouseService: UnwrapRef<typeof import('@/plugins/api/services')['warehouseService']>
     readonly watch: UnwrapRef<typeof import('vue')['watch']>
     readonly watchEffect: UnwrapRef<typeof import('vue')['watchEffect']>
     readonly watchPostEffect: UnwrapRef<typeof import('vue')['watchPostEffect']>

@@ -27,5 +27,5 @@ onMounted(async () => {
 </template>
 
 <style>
-/* Global styles are in assets/scss/main.scss */
+/* Global styles are in assets/styles/main.scss */
 </style>

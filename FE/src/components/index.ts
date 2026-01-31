@@ -7,7 +7,7 @@ export { default as DButton } from './UI/DButton.vue'
 export { default as DCard } from './UI/DCard.vue'
 export { default as DSelect } from './UI/DSelect.vue'
 export { default as DTextarea } from './UI/DTextarea.vue'
-export { default as BaseInput } from './UI/BaseInput.vue'
+export { default as BaseInput } from './UI/DInput.vue'
 
 // Data Components
 export { default as DTable } from './data/DTable.vue'

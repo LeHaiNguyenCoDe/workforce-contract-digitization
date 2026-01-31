@@ -120,7 +120,7 @@ onMounted(fetchQuotations)
         <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
             <h1 class="text-2xl font-bold text-white">Quản lý Báo giá</h1>
             <router-link to="/admin/quotations/create" class="btn-primary flex items-center gap-2">
-                <BaseIcon name="plus" :size="18" />
+                <DIcon name="plus" :size="18" />
                 Tạo báo giá
             </router-link>
         </div>
@@ -182,15 +182,15 @@ onMounted(fetchQuotations)
                             <div class="flex justify-end gap-2">
                                 <button @click="viewQuotation(q.id)"
                                     class="p-2 rounded-lg hover:bg-dark-600 text-slate-400 hover:text-white">
-                                    <BaseIcon name="eye" :size="16" />
+                                    <DIcon name="eye" :size="16" />
                                 </button>
                                 <button v-if="q.status === 'draft'" @click="sendQuotation(q.id)"
                                     class="p-2 rounded-lg hover:bg-info/20 text-info">
-                                    <BaseIcon name="send" :size="16" />
+                                    <DIcon name="send" :size="16" />
                                 </button>
                                 <button v-if="['sent', 'accepted'].includes(q.status)" @click="convertToOrder(q.id)"
                                     class="p-2 rounded-lg hover:bg-success/20 text-success">
-                                    <BaseIcon name="orders" :size="16" />
+                                    <DIcon name="orders" :size="16" />
                                 </button>
                             </div>
                         </td>
@@ -214,7 +214,7 @@ onMounted(fetchQuotations)
                 <div class="flex items-center justify-between p-4 border-b border-white/10">
                     <h3 class="text-lg font-bold text-white">Chi tiết báo giá: {{ selectedQuotation.code }}</h3>
                     <button @click="showModal = false" class="p-2 rounded-lg hover:bg-dark-700">
-                        <BaseIcon name="close" :size="20" class="text-slate-400" />
+                        <DIcon name="close" :size="20" class="text-slate-400" />
                     </button>
                 </div>
                 <div class="p-6 space-y-4 max-h-[70vh] overflow-y-auto">

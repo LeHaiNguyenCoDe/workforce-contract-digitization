@@ -4,7 +4,7 @@ import { useI18n } from 'vue-i18n'
 import { useReturnConfigs } from '../../configs/columns'
 import DetailModal from '../modals/DetailModal.vue'
 import { useReturns } from '../../composables/useReturns'
-import DSelect from '@/components/UI/DSelect.vue'
+import DSelect from '@/components/common/DSelect.vue'
 import { formatPrice, formatDateTime } from '@/utils'
 
 const { t } = useI18n()
@@ -67,7 +67,7 @@ const getItemTotal = (item: any) => {
     <AdminPageHeader :title="t('admin.returns')" :description="t('admin.manageReturns')">
       <template #actions>
         <DButton variant="primary" @click="openCreate">
-          <img src="@/assets/admin/icons/plus.svg" class="w-5 h-5 mr-2 brightness-0 invert" alt="Add" />
+          <img src="@/assets/icons/plus.svg" class="w-5 h-5 mr-2 brightness-0 invert" alt="Add" />
           {{ t('admin.createReturn') }}
         </DButton>
       </template>
@@ -83,7 +83,7 @@ const getItemTotal = (item: any) => {
             <option v-for="opt in statusOptions" :key="opt.value" :value="opt.value">{{ opt.label }}</option>
           </select>
           <DButton variant="secondary" @click="setSearch(searchQuery)" :title="t('admin.refresh')">
-            <img src="@/assets/admin/icons/refresh-cw.svg" class="w-4 h-4 brightness-0 invert opacity-70"
+            <img src="@/assets/icons/refresh-cw.svg" class="w-4 h-4 brightness-0 invert opacity-70"
               alt="Refresh" />
           </DButton>
         </div>

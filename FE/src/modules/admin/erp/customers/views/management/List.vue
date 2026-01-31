@@ -30,21 +30,21 @@ const {
     <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6 flex-shrink-0">
       <DCard class="relative overflow-hidden group">
         <div class="absolute top-0 right-0 p-3 opacity-10 group-hover:opacity-20 transition-opacity">
-          <img src="@/assets/admin/icons/users.svg" class="w-12 h-12" alt="Users" />
+          <img src="@/assets/icons/users.svg" class="w-12 h-12" alt="Users" />
         </div>
         <p class="text-slate-400 text-sm font-medium">Tổng khách hàng</p>
         <p class="text-3xl font-bold text-white mt-1">{{ stats.total }}</p>
       </DCard>
       <DCard class="relative overflow-hidden group">
         <div class="absolute top-0 right-0 p-3 opacity-10 group-hover:opacity-20 transition-opacity">
-          <img src="@/assets/admin/icons/activity.svg" class="w-12 h-12" alt="Activity" />
+          <img src="@/assets/icons/activity.svg" class="w-12 h-12" alt="Activity" />
         </div>
         <p class="text-slate-400 text-sm font-medium">Đang hoạt động</p>
         <p class="text-3xl font-bold text-success mt-1">{{ stats.active }}</p>
       </DCard>
       <DCard class="relative overflow-hidden group border-primary/20 bg-primary/5">
         <div class="absolute top-0 right-0 p-3 opacity-10 group-hover:opacity-20 transition-opacity">
-          <img src="@/assets/admin/icons/dollar-sign.svg" class="w-12 h-12" alt="Revenue" />
+          <img src="@/assets/icons/dollar-sign.svg" class="w-12 h-12" alt="Revenue" />
         </div>
         <p class="text-slate-400 text-sm font-medium">Tổng doanh thu</p>
         <p class="text-3xl font-bold text-primary-light mt-1">{{ formatPrice(stats.totalSpent) }}</p>

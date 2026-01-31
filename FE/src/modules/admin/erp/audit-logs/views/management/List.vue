@@ -102,7 +102,7 @@ function handleActionChange(event: Event) {
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div v-if="selectedLog.old_values" class="space-y-2">
             <h4 class="text-sm font-bold text-error flex items-center gap-2">
-              <img src="@/assets/admin/icons/trash.svg" class="w-3.5 h-3.5" alt="Old Data" />
+              <img src="@/assets/icons/trash.svg" class="w-3.5 h-3.5" alt="Old Data" />
               Dữ liệu trước thay đổi
             </h4>
             <div class="bg-dark-900 ring-1 ring-white/5 p-4 rounded-xl overflow-auto max-h-[300px]">
@@ -112,7 +112,7 @@ function handleActionChange(event: Event) {
           
           <div v-if="selectedLog.new_values" class="space-y-2">
             <h4 class="text-sm font-bold text-success flex items-center gap-2">
-              <img src="@/assets/admin/icons/plus.svg" class="w-3.5 h-3.5" alt="New Data" />
+              <img src="@/assets/icons/plus.svg" class="w-3.5 h-3.5" alt="New Data" />
               Dữ liệu sau thay đổi
             </h4>
             <div class="bg-dark-900 ring-1 ring-white/5 p-4 rounded-xl overflow-auto max-h-[300px]">

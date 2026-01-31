@@ -14,11 +14,11 @@ const {
       <template #actions>
         <div class="flex gap-2">
           <DButton variant="success" @click="openCreate('income')">
-            <img src="@/assets/admin/icons/plus.svg" class="w-4.5 h-4.5 mr-1.5 brightness-0 invert" alt="Income" />
+            <img src="@/assets/icons/plus.svg" class="w-4.5 h-4.5 mr-1.5 brightness-0 invert" alt="Income" />
             Ghi thu
           </DButton>
           <DButton variant="primary" @click="openCreate('expense')">
-            <img src="@/assets/admin/icons/minus.svg" class="w-4.5 h-4.5 mr-1.5 brightness-0 invert" alt="Expense" />
+            <img src="@/assets/icons/minus.svg" class="w-4.5 h-4.5 mr-1.5 brightness-0 invert" alt="Expense" />
             Ghi chi
           </DButton>
         </div>
@@ -29,7 +29,7 @@ const {
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6 flex-shrink-0 animate-fade-in">
       <DCard class="relative overflow-hidden group border-success/20 bg-success/5">
         <div class="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
-          <img src="@/assets/admin/icons/dollar-sign.svg" class="w-16 h-16" alt="Income" />
+          <img src="@/assets/icons/dollar-sign.svg" class="w-16 h-16" alt="Income" />
         </div>
         <p class="text-slate-500 text-[10px] font-bold uppercase tracking-widest mb-1">Tổng thu tháng này</p>
         <p class="text-3xl font-black text-success">{{ formatPrice(summary.total_income) }}</p>
@@ -37,7 +37,7 @@ const {
       
       <DCard class="relative overflow-hidden group border-error/20 bg-error/5">
         <div class="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
-          <img src="@/assets/admin/icons/dollar-sign.svg" class="w-16 h-16" alt="Expense" />
+          <img src="@/assets/icons/dollar-sign.svg" class="w-16 h-16" alt="Expense" />
         </div>
         <p class="text-slate-500 text-[10px] font-bold uppercase tracking-widest mb-1">Tổng chi tháng này</p>
         <p class="text-3xl font-black text-error">{{ formatPrice(summary.total_expense) }}</p>
@@ -45,7 +45,7 @@ const {
 
       <DCard class="relative overflow-hidden group border-white/10" :class="summary.net >= 0 ? 'bg-indigo-500/5' : 'bg-amber-500/5'">
         <div class="absolute top-0 right-0 p-4 opacity-10">
-          <img src="@/assets/admin/icons/activity.svg" class="w-16 h-16" alt="Balance" />
+          <img src="@/assets/icons/activity.svg" class="w-16 h-16" alt="Balance" />
         </div>
         <p class="text-slate-500 text-[10px] font-bold uppercase tracking-widest mb-1">Lợi nhuận ròng</p>
         <p class="text-3xl font-black" :class="summary.net >= 0 ? 'text-indigo-400' : 'text-amber-500'">

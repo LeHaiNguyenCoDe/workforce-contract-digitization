@@ -9,6 +9,7 @@
  * - LRUSet.ts - Memory-safe message deduplication
  */
 import { ref, onMounted, onUnmounted } from 'vue'
+import { useRoute } from 'vue-router'
 import { useChatStore } from '../stores/chatStore'
 import { useNotificationStore } from '../stores/notificationStore'
 import { useAuthStore } from '@/stores/auth'
@@ -37,6 +38,7 @@ export function useRealtime() {
   const callStore = useCallStore()
   const notificationStore = useNotificationStore()
   const { isConnected } = useRealtimeCore()
+  const route = useRoute()
 
   /**
    * Connect to the real-time server and subscribe to user channel
@@ -63,7 +65,10 @@ export function useRealtime() {
       })
       .listen('.notification.new', (data: INotification) => {
         notificationStore.handleNewNotification(data)
-        AudioHelper.playMessageSound()
+        notificationStore.handleNewNotification(data)
+        if (route.name === 'admin-chat') {
+          AudioHelper.playMessageSound()
+        }
       })
       .listen('.message.sent', async (data: IMessage) => {
         await handleUserChannelMessage(data, userId)
@@ -160,7 +165,9 @@ export function useRealtime() {
 
     // Trigger browser notification if tab is hidden
     if (document.hidden && !result.isMuted) {
-      AudioHelper.playMessageSound()
+      if (route.name === 'admin-chat') {
+        AudioHelper.playMessageSound()
+      }
       NotificationHelper.showNotification(data.user?.name || 'New Message', {
         body: typeof data.content === 'string' ? data.content : 'Sent an attachment',
         tag: `chat-${data.conversation_id}`,
@@ -205,7 +212,9 @@ export function useRealtime() {
           const conv = data.conversation
           if (conv && !chatStore.conversations.some(c => c.id === conv.id)) {
             chatStore.conversations.unshift(conv)
-            AudioHelper.playMessageSound()
+            if (route.name === 'admin-chat') {
+              AudioHelper.playMessageSound()
+            }
             dispatchGuestChatToast(conv)
           }
         })
@@ -274,7 +283,7 @@ export function useRealtime() {
 
     // Skip notification for own messages
     if (Number(data.user_id) !== Number(currentUserId.value)) {
-      if (!result.isMuted) {
+      if (!result.isMuted && route.name === 'admin-chat') {
         AudioHelper.playMessageSound()
       }
       dispatchMessageToast(data)

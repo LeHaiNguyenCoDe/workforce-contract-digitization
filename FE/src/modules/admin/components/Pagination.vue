@@ -63,7 +63,7 @@ const next = () => {
           ? 'bg-dark-700 text-white hover:bg-dark-600' 
           : 'bg-dark-800 text-slate-500 cursor-not-allowed'"
       >
-        <BaseIcon name="chevron-left" :size="16" />
+        <DIcon name="chevron-left" :size="16" />
         Trước
       </button>
       
@@ -91,7 +91,7 @@ const next = () => {
           : 'bg-dark-800 text-slate-500 cursor-not-allowed'"
       >
         Sau
-        <BaseIcon name="chevron-right" :size="16" />
+        <DIcon name="chevron-right" :size="16" />
       </button>
     </div>
   </div>

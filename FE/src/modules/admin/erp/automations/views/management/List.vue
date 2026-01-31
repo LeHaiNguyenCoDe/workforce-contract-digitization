@@ -11,7 +11,7 @@ const { automations, isLoading, showModal, editingItem, form, openCreate, openEd
     <AdminPageHeader title="Marketing Automation" description="Thiết lập các kịch bản tự động hóa để tối ưu hóa quy trình chăm sóc khách hàng">
       <template #actions>
         <DButton variant="primary" @click="openCreate">
-          <img src="@/assets/admin/icons/plus.svg" class="w-5 h-5 mr-2 brightness-0 invert" alt="Add" />
+          <img src="@/assets/icons/plus.svg" class="w-5 h-5 mr-2 brightness-0 invert" alt="Add" />
           Tạo workflow mới
         </DButton>
       </template>
@@ -40,7 +40,7 @@ const { automations, isLoading, showModal, editingItem, form, openCreate, openEd
           <div class="p-4 rounded-xl bg-dark-700/50 border border-white/5 space-y-3">
             <div class="flex items-start gap-4">
               <div class="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center text-primary-light flex-shrink-0">
-                <img src="@/assets/admin/icons/zap.svg" class="w-4 h-4" :style="{ filter: 'drop-shadow(0 0 1px currentColor)' }" alt="Trigger" />
+                <img src="@/assets/icons/zap.svg" class="w-4 h-4" :style="{ filter: 'drop-shadow(0 0 1px currentColor)' }" alt="Trigger" />
               </div>
               <div>
                 <p class="text-[10px] font-bold text-slate-500 uppercase tracking-widest leading-none mb-1.5">Sự kiện kích hoạt</p>
@@ -50,7 +50,7 @@ const { automations, isLoading, showModal, editingItem, form, openCreate, openEd
 
             <div class="border-t border-white/5 pt-3 flex items-start gap-4">
               <div class="w-8 h-8 rounded-lg bg-info/10 flex items-center justify-center text-info flex-shrink-0">
-                <img src="@/assets/admin/icons/message-square.svg" class="w-4 h-4" alt="Action" />
+                <img src="@/assets/icons/message-square.svg" class="w-4 h-4" alt="Action" />
               </div>
               <div>
                 <p class="text-[10px] font-bold text-slate-500 uppercase tracking-widest leading-none mb-1.5">Hành động thực thi</p>

@@ -2,7 +2,7 @@
 import { ref, onMounted, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import httpClient from '@/plugins/api/httpClient'
-import BaseModal from '@/components/BaseModal.vue'
+import BaseModal from '@/components/common/DBaseModal.vue'
 import { useSwal } from '@/utils'
 import { useAutoTranslate } from '@/composables/useAutoTranslate'
 

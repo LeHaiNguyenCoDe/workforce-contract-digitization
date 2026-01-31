@@ -125,7 +125,7 @@ onMounted(async () => {
     <AdminPageHeader :title="t('admin.users')" description="Quản lý tài khoản người dùng và phân quyền hệ thống">
       <template #actions>
         <DButton variant="primary" @click="openCreateModal">
-          <img src="@/assets/admin/icons/plus.svg" class="w-5 h-5 mr-2 brightness-0 invert" alt="Add" />
+          <img src="@/assets/icons/plus.svg" class="w-5 h-5 mr-2 brightness-0 invert" alt="Add" />
           Thêm người dùng
         </DButton>
       </template>

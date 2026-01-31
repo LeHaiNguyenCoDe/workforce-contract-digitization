@@ -3,18 +3,19 @@ import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
 import { reportService } from '@/plugins/api'
 import type { DashboardAnalytics, RevenueChartData } from '@/plugins/api'
-import { type DateRange, DATE_RANGES, CHART_PERIODS } from '../types'
+import { type DateRange, type DashboardTab, type TabConfig } from '../types'
+import { getInitialTabs } from '../helpers/tabUtils'
 
 export const useDashboardStore = defineStore('admin-dashboard', () => {
     // State
     const analytics = ref<DashboardAnalytics | null>(null)
     const isLoading = ref(true)
     const dateRange = ref<DateRange>('30d')
+    const activeTab = ref<DashboardTab | string>('sales')
+    const tabs = ref<TabConfig[]>(getInitialTabs())
     const currentTime = ref(new Date())
 
     // Update time every minute
-    // We can start this when store is initialized, but be careful about server usage if SSR (not case here likely)
-    // Better to have an init action or just simpler: let's keep the interval logic here for global consistency
     let timer: number | null = null
     if (typeof window !== 'undefined') {
        timer = window.setInterval(() => currentTime.value = new Date(), 60000)
@@ -25,6 +26,21 @@ export const useDashboardStore = defineStore('admin-dashboard', () => {
         dateRange.value = range as DateRange
         fetchAnalytics()
     }
+
+    function setActiveTab(tab: DashboardTab | string) {
+        activeTab.value = tab
+    }
+
+    function updateTabConfig(newTabs: TabConfig[]) {
+        tabs.value = newTabs
+        // In real app, save to localStorage/API here
+    }
+
+    function addTab(tab: TabConfig) {
+        tabs.value.push(tab)
+        setActiveTab(tab.value)
+    }
+
 
     async function fetchAnalytics() {
         isLoading.value = true
@@ -85,11 +101,18 @@ export const useDashboardStore = defineStore('admin-dashboard', () => {
         analytics,
         isLoading,
         dateRange,
+        activeTab,
         currentTime,
         
         // Actions
         setDateRange,
+        setActiveTab,
         fetchAnalytics,
+        updateTabConfig,
+        addTab,
+        
+        // Tabs
+        tabs,
         
         // Getters
         kpis,

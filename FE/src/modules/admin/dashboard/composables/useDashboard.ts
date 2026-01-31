@@ -1,13 +1,16 @@
 import { storeToRefs } from 'pinia'
 import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { useDashboardStore } from '../store'
-import { DATE_RANGES, CHART_PERIODS } from '../types'
-import { useDashboardFormatters } from './useDashboardFormatters'
+import { DATE_RANGES, CHART_PERIODS, DASHBOARD_TABS } from '../configs/constants'
+import * as formatters from '../helpers/formatters'
+import * as mockData from '../helpers/mockData'
 import { useDashboardCharts } from './useDashboardCharts'
-import { useDashboardMockData } from './useDashboardMockData'
 
 export function useDashboard() {
   const store = useDashboardStore()
+  const { t } = useI18n()
+  
   const {
     analytics,
     isLoading,
@@ -19,26 +22,18 @@ export function useDashboard() {
     topProducts,
     sampleChartData,
     chartMaxValue,
-    revenueChart
+    revenueChart,
+    activeTab,
+    tabs
   } = storeToRefs(store)
 
-  const { fetchAnalytics, setDateRange } = store
+  const { fetchAnalytics, setDateRange, setActiveTab, updateTabConfig, addTab } = store
 
   const handleRangeChange = (range: string) => {
     setDateRange(range)
   }
 
-  // Use Composable Modules
-  const {
-    formatNumber,
-    formatCurrency,
-    formatCompact,
-    formatTime,
-    formatDate,
-    getStatusColor,
-    getStatusLabel
-  } = useDashboardFormatters()
-
+  // Charts
   const {
     getSparklineOptions,
     chartOptions,
@@ -46,15 +41,14 @@ export function useDashboard() {
     categoryChart,
     salesOvertimeChart,
     revenueStatsChart
-  } = useDashboardCharts(sampleChartData, formatCurrency, formatDate)
+  } = useDashboardCharts(sampleChartData, formatters.formatCurrency, formatters.formatDate)
 
-  const {
-    sparklineData,
-    useDashboardStats,
-    trafficStats,
-    latestOrdersMock,
-    topProductsMock
-  } = useDashboardMockData()
+  // Mock Data
+  const sparklineData = computed(() => mockData.getSparklineData())
+  const useDashboardStats = mockData.getDashboardStats(t, sparklineData.value)
+  const trafficStats = computed(() => mockData.getTrafficStats())
+  const latestOrdersMock = computed(() => mockData.getLatestOrders())
+  const topProductsMock = mockData.getTopProducts(t)
 
   return {
     // State
@@ -90,14 +84,18 @@ export function useDashboard() {
     fetchAnalytics,
 
     // Formatters
-    formatNumber,
-    formatCurrency,
-    formatCompact,
-    formatTime,
-    formatDate,
-    getStatusColor,
-    getStatusLabel,
-
-    useDashboardStats
+    ...formatters,
+    getStatusColor: formatters.getStatusColor,
+    getStatusLabel: formatters.getStatusLabel,
+    
+    useDashboardStats,
+    
+    // Tabs
+    DASHBOARD_TABS, // Keep generic constant for dropdowns reference if needed, or rely on store tabs
+    activeTab,
+    tabs,
+    setActiveTab,
+    updateTabConfig,
+    addTab
   }
 }

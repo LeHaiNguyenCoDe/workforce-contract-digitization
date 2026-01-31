@@ -42,17 +42,8 @@ export default defineConfig(({ mode }) => {
             // Import services from centralized index
             '@/plugins/api/services': [
               'authService',
-              'productService',
-              'adminProductService',
-              'categoryService',
               'adminCategoryService',
-              'orderService',
-              'adminOrderService',
-              'cartService',
               'adminUserService',
-              'warehouseService',
-              'adminPromotionService',
-              'adminReviewService',
               'returnService',
               'membershipService',
               'reportService',
@@ -67,7 +58,7 @@ export default defineConfig(({ mode }) => {
       }),
       Components({
         // Folders to scan for components
-        dirs: ['src/components', 'src/shared/components', 'src/modules/landing/components', 'src/modules/admin/components'],
+        dirs: ['src/components', 'src/shared/components', 'src/modules/landing/components', 'src/modules/admin/components', 'src/layouts/admin-panel/components'],
         // Enable auto-import for Vue components
         extensions: ['vue'],
         // Generate TypeScript declarations

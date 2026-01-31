@@ -1,74 +1,24 @@
 import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router'
-import { getAdminRoutes, getLandingRoutes } from './autoRoutes'
+import { getAdminRoutes } from './autoRoutes'
 import { useAuthStore } from '@/stores'
 
 // Define routes using auto-loading
 const routes: RouteRecordRaw[] = [
-  // Page Panel - Blank Layout (No Header/Footer)
-  {
-    path: '/page-panel',
-    component: () => import('@/layouts/BlankLayout.vue'),
-    children: [
-      {
-        path: '',
-        name: 'page-panel',
-        component: () => import('@/modules/page-panel/views/index.vue'),
-        meta: { title: 'Page Panel' }
-      }
-    ]
-  },
   
-  // Marketplace Module - Independent Layout
-  {
-    path: '/marketplace',
-    component: () => import('@/layouts/marketplace/MarketplaceLayout.vue'),
-    children: [
-      {
-        path: '',
-        name: 'marketplace',
-        component: () => import('@/modules/marketplace/views/index.vue'),
-        meta: { title: 'Marketplace' }
-      },
-      {
-        path: 'shop',
-        name: 'marketplace-shop',
-        component: () => import('@/modules/marketplace/views/ShopPage.vue'),
-        meta: { title: 'Marketplace - Shop' }
-      },
-      {
-        path: 'cart',
-        name: 'marketplace-cart',
-        component: () => import('@/modules/marketplace/views/CartPage.vue'),
-        meta: { title: 'Marketplace - Cart' }
-      },
-      {
-        path: 'checkout',
-        name: 'marketplace-checkout',
-        component: () => import('@/modules/marketplace/views/CheckoutPage.vue'),
-        meta: { title: 'Marketplace - Checkout' }
-      },
-      {
-        path: 'product/:id',
-        name: 'marketplace-product',
-        component: () => import('@/modules/marketplace/views/ProductDetailPage.vue'),
-        meta: { title: 'Marketplace - Product' }
-      }
-    ]
-  },
-
-  // Landing (Frontend) routes
+  // Home page for login portal
   {
     path: '/',
-    component: () => import('@/layouts/landing/LandingLayout.vue'),
-    children: [
-      ...getLandingRoutes(),
-      // 404 for landing
-      {
-        path: ':pathMatch(.*)*',
-        name: 'not-found',
-        component: () => import('@/components/NotFound.vue')
-      }
-    ]
+    name: 'home',
+    component: () => import('@/views/HomeView.vue'),
+    meta: { guest: false }
+  },
+
+  // Login page
+  {
+    path: '/admin/auth/login',
+    name: 'login',
+    component: () => import('@/views/LoginView.vue'),
+    meta: { guest: true, title: 'Đăng nhập' }
   },
 
   // Admin routes
@@ -115,7 +65,7 @@ router.beforeEach(async (to, _from, next) => {
 
   // Redirect authenticated users from guest pages
   if (to.meta.guest && authStore.isAuthenticated) {
-    return next({ name: 'home' })
+    return next({ path: '/admin' })
   }
 
   next()

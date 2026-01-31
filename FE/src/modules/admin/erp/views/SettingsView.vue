@@ -122,7 +122,7 @@ onMounted(fetchSettings)
             <button @click="saveSettings" :disabled="isSaving"
                 class="btn-primary flex items-center gap-2">
                 <span v-if="isSaving" class="animate-spin">⏳</span>
-                <BaseIcon v-else name="check" :size="18" />
+                <DIcon v-else name="check" :size="18" />
                 {{ isSaving ? 'Đang lưu...' : 'Lưu cấu hình' }}
             </button>
         </div>
@@ -130,7 +130,7 @@ onMounted(fetchSettings)
         <!-- Success Message -->
         <div v-if="showSuccess" 
             class="mb-4 p-4 rounded-lg bg-success/20 border border-success/30 text-success flex items-center gap-2">
-            <BaseIcon name="check" :size="20" />
+            <DIcon name="check" :size="20" />
             Đã lưu cấu hình thành công!
         </div>
 
@@ -144,7 +144,7 @@ onMounted(fetchSettings)
                         ? 'bg-primary text-white'
                         : 'bg-dark-700 text-slate-400 hover:bg-dark-600'
                 ]">
-                <BaseIcon :name="tab.icon" :size="18" />
+                <DIcon :name="tab.icon" :size="18" />
                 {{ tab.label }}
             </button>
         </div>
@@ -202,7 +202,7 @@ onMounted(fetchSettings)
                             <img :src="generalForm.store_logo" alt="Logo" class="w-full h-full object-contain">
                         </div>
                         <div v-else class="w-20 h-20 rounded-lg bg-dark-600 flex items-center justify-center">
-                            <BaseIcon name="image" :size="32" class="text-slate-500" />
+                            <DIcon name="image" :size="32" class="text-slate-500" />
                         </div>
                         <label class="btn-secondary cursor-pointer">
                             <input type="file" accept="image/*" class="hidden" @change="handleLogoUpload">

@@ -6,10 +6,10 @@ import { useLayoutStore } from '@/stores/layout';
 import { useAuthStore } from '@/stores';
 import { useI18n } from 'vue-i18n';
 
-import NavBar from "@/components/admin-panel/nav-bar.vue";
-import Menu from "@/components/admin-panel/menu.vue";
-import RightBar from "@/components/admin-panel/right-bar.vue";
-import Footer from "@/components/admin-panel/footer.vue";
+import NavBar from "@/layouts/admin-panel/components/nav-bar.vue";
+import Menu from "@/layouts/admin-panel/components/menu.vue";
+import RightBar from "@/layouts/admin-panel/components/right-bar.vue";
+import Footer from "@/layouts/admin-panel/components/footer.vue";
 
 localStorage.setItem('hoverd', 'false');
 
@@ -152,19 +152,19 @@ onUnmounted(() => {
           <!-- Dark Logo-->
           <router-link to="/" class="logo logo-dark">
             <span class="logo-sm">
-              <img src="@/assets/admin-panel/images/logo-sm.png" alt="" height="22" />
+              <img src="@/assets/theme/images/logo-sm.png" alt="" height="22" />
             </span>
             <span class="logo-lg">
-              <img src="@/assets/admin-panel/images/logo-dark.png" alt="" height="100" style="filter: url(#remove-white-bg);" />
+              <img src="@/assets/theme/images/logo-dark.png" alt="" height="100" style="filter: url(#remove-white-bg);" />
             </span>
           </router-link>
           <!-- Light Logo-->
           <router-link to="/" class="logo logo-light">
             <span class="logo-sm">
-              <img src="@/assets/admin-panel/images/logo-sm.png" alt="" height="22" />
+              <img src="@/assets/theme/images/logo-sm.png" alt="" height="22" />
             </span>
             <span class="logo-lg">
-              <img src="@/assets/admin-panel/images/logo-light.png" alt="" height="100" style="filter: url(#remove-white-bg);" />
+              <img src="@/assets/theme/images/logo-light.png" alt="" height="100" style="filter: url(#remove-white-bg);" />
             </span>
           </router-link>
           <BButton size="sm" class="btn btn-sm p-0 fs-20 header-item float-end btn-vertical-sm-hover"

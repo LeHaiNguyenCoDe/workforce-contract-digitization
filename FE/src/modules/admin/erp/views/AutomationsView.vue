@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
-import BaseModal from '@/components/BaseModal.vue'
+import BaseModal from '@/components/common/DBaseModal.vue'
 
 interface Automation {
   id: number

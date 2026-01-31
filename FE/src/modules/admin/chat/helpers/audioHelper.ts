@@ -1,4 +1,4 @@
-import notificationSound from '@/assets/notification.mp3'
+import notificationSound from '@/assets/media/notification.mp3'
 
 export class AudioHelper {
   private static messageSound = new Audio(notificationSound)

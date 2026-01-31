@@ -42,11 +42,6 @@ const erpModuleRouters = import.meta.glob<ModuleExport>(
   { eager: true }
 )
 
-const landingModuleRouters = import.meta.glob<{ routes: RouteRecordRaw[]; default?: RouteRecordRaw[] }>(
-  '@/modules/landing/**/router/index.ts',
-  { eager: true }
-)
-
 const standaloneModuleRouters = import.meta.glob<ModuleExport>(
   '@/modules/!(admin|landing)/**/router/index.ts',
   { eager: true }
@@ -90,10 +85,10 @@ function collectModuleMenus(routers: Record<string, ModuleExport>): MenuItem[] {
   return menus.sort((a, b) => (a.order ?? 100) - (b.order ?? 100))
 }
 
+
 // Export auto-generated routes
 export const erpModuleRoutes = collectModuleRoutes(erpModuleRouters)
 export const adminModuleRoutes = collectModuleRoutes(adminModuleRouters)
-export const landingModuleRoutes = collectModuleRoutes(landingModuleRouters)
 export const standaloneModuleRoutes = collectModuleRoutes(standaloneModuleRouters)
 
 // Export auto-collected menus
@@ -126,11 +121,4 @@ export const specialAdminRoutes: RouteRecordRaw[] = []
  */
 export function getAdminRoutes(): RouteRecordRaw[] {
   return [...specialAdminRoutes, ...adminModuleRoutes, ...erpModuleRoutes]
-}
-
-/**
- * Get all landing routes (auto-loaded from modules)
- */
-export function getLandingRoutes(): RouteRecordRaw[] {
-  return [...landingModuleRoutes, ...standaloneModuleRoutes]
 }

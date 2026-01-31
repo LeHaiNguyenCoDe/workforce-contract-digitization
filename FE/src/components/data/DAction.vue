@@ -65,7 +65,7 @@ const getIconUrl = (iconName: string) => {
     package: 'package',
     truck: 'truck'
   }
-  return new URL(`../../assets/admin/icons/${nameMap[iconName] || iconName}.svg`, import.meta.url).href
+  return new URL(`../../assets/icons/${nameMap[iconName] || iconName}.svg`, import.meta.url).href
 }
 
 const handleClick = (e: Event) => {
