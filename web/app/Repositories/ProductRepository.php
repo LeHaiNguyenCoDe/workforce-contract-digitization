@@ -15,10 +15,12 @@ class ProductRepository implements ProductRepositoryInterface
     {
         return Product::where('category_id', $categoryId)
             ->where('is_active', true)
-            ->with(['images' => function ($q) {
-                $q->select('id', 'product_id', 'image_url', 'is_main')
-                  ->orderByDesc('is_main');
-            }])
+            ->with([
+                'images' => function ($q) {
+                    $q->select('id', 'product_id', 'image_url', 'is_main')
+                        ->orderByDesc('is_main');
+                }
+            ])
             ->select('id', 'name', 'slug', 'price', 'thumbnail', 'category_id')
             ->limit($limit)
             ->get();
@@ -54,12 +56,7 @@ class ProductRepository implements ProductRepositoryInterface
             $query->where('category_id', $categoryId);
         }
 
-        // 2.1 Active Category Filter (For Landing Page)
-        if ($filters['active_category_only'] ?? false) {
-            $query->whereHas('category', function($q) {
-                $q->where('is_active', true);
-            });
-        }
+
 
         // 3. Brand Filter (Check brand column or specs->brand)
         if ($brands = ($filters['brands'] ?? null)) {

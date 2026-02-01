@@ -6,13 +6,9 @@ use App\Exceptions\BusinessLogicException;
 use App\Exceptions\NotFoundException;
 use App\Models\Cart;
 use App\Models\CartItem;
-use App\Models\LoyaltyAccount;
-use App\Models\LoyaltyTransaction;
 use App\Models\Order;
 use App\Models\OrderItem;
-use App\Models\Promotion;
 use App\Repositories\Contracts\OrderRepositoryInterface;
-use App\Repositories\Contracts\PromotionRepositoryInterface;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -22,8 +18,7 @@ use Illuminate\Support\Str;
 class OrderService
 {
     public function __construct(
-        private OrderRepositoryInterface $orderRepository,
-        private PromotionRepositoryInterface $promotionRepository
+        private OrderRepositoryInterface $orderRepository
     ) {
     }
 
@@ -91,26 +86,11 @@ class OrderService
                 'province' => $data['province'] ?? null,
                 'payment_method' => $data['payment_method'],
                 'status' => Order::STATUS_PENDING,
-                'total_amount' => 0,
+                'total_amount' => $total, // Use total directly
                 'note' => $data['note'] ?? null,
             ]);
 
             $this->createOrderItems($order, $cart);
-
-            $discount = $this->applyPromotion($order, $total, $data['promotion_code'] ?? null);
-            $totalAfterPromotion = max($total - $discount, 0);
-
-            $loyaltyUsed = $this->applyLoyaltyPoints(
-                $order,
-                $totalAfterPromotion,
-                $userId,
-                $data['use_points'] ?? 0
-            );
-
-            $finalTotal = max($totalAfterPromotion - $loyaltyUsed, 0);
-            $this->earnLoyaltyPoints($order, $finalTotal, $userId);
-
-            $this->orderRepository->update($order, ['total_amount' => $finalTotal]);
 
             $cart->items()->delete();
         });
@@ -150,120 +130,6 @@ class OrderService
                 'qty' => $item->qty,
                 'price' => $item->price,
                 'subtotal' => $item->qty * $item->price,
-            ]);
-        }
-    }
-
-    /**
-     * Apply promotion code
-     *
-     * @param  Order  $order
-     * @param  int  $total
-     * @param  string|null  $promotionCode
-     * @return int
-     */
-    private function applyPromotion(Order $order, int $total, ?string $promotionCode): int
-    {
-        if (!$promotionCode) {
-            return 0;
-        }
-
-        $promotion = $this->promotionRepository->findByCode($promotionCode);
-        
-        // Check if promotion is active and valid
-        if ($promotion && $promotion->is_active) {
-            $now = now();
-            $isValid = (!$promotion->starts_at || $promotion->starts_at <= $now) &&
-                      (!$promotion->ends_at || $promotion->ends_at >= $now);
-            
-            if (!$isValid) {
-                $promotion = null;
-            }
-        } else {
-            $promotion = null;
-        }
-
-        if (!$promotion) {
-            return 0;
-        }
-
-        if ($promotion->type === 'percent') {
-            return intdiv($total * $promotion->value, 100);
-        }
-
-        return min($total, $promotion->value);
-    }
-
-    /**
-     * Apply loyalty points
-     *
-     * @param  Order  $order
-     * @param  int  $totalAfterPromotion
-     * @param  int|null  $userId
-     * @param  int  $usePoints
-     * @return int
-     */
-    private function applyLoyaltyPoints(Order $order, int $totalAfterPromotion, ?int $userId, int $usePoints): int
-    {
-        if (!$userId || $usePoints <= 0) {
-            return 0;
-        }
-
-        $account = LoyaltyAccount::firstOrCreate(
-            ['user_id' => $userId],
-            ['points' => 0]
-        );
-
-        $usablePoints = min($usePoints, $account->points);
-        $loyaltyDiscount = min($totalAfterPromotion, $usablePoints);
-
-        if ($loyaltyDiscount > 0) {
-            $account->decrement('points', $loyaltyDiscount);
-
-            LoyaltyTransaction::create([
-                'loyalty_account_id' => $account->id,
-                'points' => -$loyaltyDiscount,
-                'type' => 'redeem',
-                'reference_type' => 'order',
-                'reference_id' => $order->id,
-                'note' => 'Redeem points for order ' . $order->code,
-            ]);
-        }
-
-        return $loyaltyDiscount;
-    }
-
-    /**
-     * Earn loyalty points from order
-     *
-     * @param  Order  $order
-     * @param  int  $total
-     * @param  int|null  $userId
-     * @return void
-     */
-    private function earnLoyaltyPoints(Order $order, int $total, ?int $userId): void
-    {
-        if (!$userId || $total <= 0) {
-            return;
-        }
-
-        $account = LoyaltyAccount::firstOrCreate(
-            ['user_id' => $userId],
-            ['points' => 0]
-        );
-
-        $earned = intdiv($total, 100); // 1 point per 100 units
-
-        if ($earned > 0) {
-            $account->increment('points', $earned);
-
-            LoyaltyTransaction::create([
-                'loyalty_account_id' => $account->id,
-                'points' => $earned,
-                'type' => 'earn',
-                'reference_type' => 'order',
-                'reference_id' => $order->id,
-                'note' => 'Earn points from order ' . $order->code,
             ]);
         }
     }

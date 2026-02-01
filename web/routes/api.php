@@ -14,18 +14,21 @@ use Illuminate\Support\Facades\Route;
 
 $v1Groups = [
     'auth.php' => ['prefix' => 'frontend', 'middleware' => []],
-    'landing.php' => ['prefix' => 'frontend', 'middleware' => []],
     'admin.php' => [
         'prefix' => 'admin',
         'middleware' => [Authenticate::class, AdminMiddleware::class, 'throttle:admin']
     ],
     'chat.php' => [
-        'prefix' => '',
+        'prefix' => 'chat',
         'middleware' => [Authenticate::class, 'throttle:chat']
     ],
-    'marketing.php' => [
-        'prefix' => 'marketing',
-        'middleware' => [Authenticate::class, 'throttle:api']
+    'friends.php' => [
+        'prefix' => 'friends',
+        'middleware' => [Authenticate::class, 'throttle:chat']
+    ],
+    'notifications.php' => [
+        'prefix' => 'notifications',
+        'middleware' => [Authenticate::class]
     ],
 ];
 
@@ -58,17 +61,7 @@ Route::prefix('v1')->group(function () use ($v1Groups) {
 |--------------------------------------------------------------------------
 */
 Route::prefix('v1')->middleware([DeprecatedRoutes::class])->group(function () {
-    require __DIR__ . '/api/landing.php';
 
-    Route::middleware([Authenticate::class, AdminMiddleware::class])->group(function () {
-        Route::post('promotions', [\App\Http\Controllers\Modules\Admin\PromotionController::class, 'store']);
-        Route::put('promotions/{promotion}', [\App\Http\Controllers\Modules\Admin\PromotionController::class, 'update']);
-        Route::delete('promotions/{promotion}', [\App\Http\Controllers\Modules\Admin\PromotionController::class, 'destroy']);
-        Route::get('warehouses', [\App\Http\Controllers\Modules\Admin\WarehouseController::class, 'index']);
-        Route::post('warehouses', [\App\Http\Controllers\Modules\Admin\WarehouseController::class, 'store']);
-        Route::get('warehouses/{warehouse}', [\App\Http\Controllers\Modules\Admin\WarehouseController::class, 'show']);
-        Route::put('warehouses/{warehouse}', [\App\Http\Controllers\Modules\Admin\WarehouseController::class, 'update']);
-        Route::delete('warehouses/{warehouse}', [\App\Http\Controllers\Modules\Admin\WarehouseController::class, 'destroy']);
-        Route::get('warehouses/{warehouse}/stocks', [\App\Http\Controllers\Modules\Admin\WarehouseController::class, 'stocks']);
-    });
+
+
 });

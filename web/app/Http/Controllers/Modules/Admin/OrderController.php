@@ -37,7 +37,7 @@ class OrderController extends Controller
 
             // Check if request is from Admin API AND user has admin roles
             $isAdminRequest = $request->is('api/*/admin/*') || $request->is('api/v1/admin/*');
-            
+
             $adminRoles = ['admin', 'manager', 'super_admin'];
             $hasAdminRole = $user && in_array($user->role, $adminRoles);
 
@@ -46,7 +46,7 @@ class OrderController extends Controller
                 $filters = $request->only(['status', 'search']);
                 $orders = $this->orderService->getAll($perPage, $filters);
             } else {
-                // Landing page or non-admin: always sees only their own orders
+                // Non-admin: always sees only their own orders
                 $orders = $this->orderService->getByUserId(Auth::id(), $perPage);
             }
 

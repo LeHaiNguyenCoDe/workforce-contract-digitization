@@ -1,16 +1,13 @@
 <?php
 
-use App\Http\Controllers\Modules\Admin\ArticleController;
 use App\Http\Controllers\Modules\Admin\BatchController;
 use App\Http\Controllers\Modules\Admin\CategoryController;
 use App\Http\Controllers\Modules\Admin\DebtController;
 use App\Http\Controllers\Modules\Admin\ExpenseController;
 use App\Http\Controllers\Modules\Admin\FinanceController;
 use App\Http\Controllers\Modules\Admin\InventoryAlertController;
-use App\Http\Controllers\Modules\Admin\MembershipController;
 use App\Http\Controllers\Modules\Admin\OrderController;
 use App\Http\Controllers\Modules\Admin\ProductController;
-use App\Http\Controllers\Modules\Admin\PromotionController;
 use App\Http\Controllers\Modules\Admin\PurchaseRequestController;
 use App\Http\Controllers\Modules\Admin\ReportController;
 use App\Http\Controllers\Modules\Admin\ReturnController;
@@ -31,9 +28,6 @@ use App\Http\Controllers\Modules\Admin\WarrantyController;
 use App\Http\Controllers\Modules\Admin\ApiLogController;
 use App\Http\Controllers\Modules\Admin\ImportExportController;
 use App\Http\Controllers\Modules\Admin\EmailController;
-use App\Http\Controllers\Modules\Landing\CodReconciliationController;
-use App\Http\Controllers\Modules\Admin\AutomationController;
-use App\Http\Controllers\Modules\Admin\PointController;
 use App\Http\Controllers\Modules\Admin\AuditLogController;
 use App\Http\Controllers\Modules\Admin\RoleController;
 use Illuminate\Support\Facades\Route;
@@ -69,10 +63,7 @@ $modules = [
     'customers' => [
         'controller' => UserController::class, // Re-use UserController for customer logic if needed, or create CustomerController
         'custom' => function () {
-            Route::get('{id}/points', [PointController::class, 'show']);
-            Route::get('{id}/points/transactions', [PointController::class, 'transactions']);
-            Route::post('{id}/points/redeem', [PointController::class, 'redeem']);
-            Route::post('{id}/points/adjust', [PointController::class, 'adjust']);
+            // Points functionality removed
         }
     ],
     'orders' => [
@@ -110,14 +101,7 @@ $modules = [
             Route::post('payables/{payable}/pay', [DebtController::class, 'payPayable']);
         }
     ],
-    'promotions' => [
-        'controller' => PromotionController::class,
-        'resource' => true,
-        'custom' => function () {
-            Route::post('{promotion}/items', [PromotionController::class, 'addItem']);
-            Route::delete('{promotion}/items/{item}', [PromotionController::class, 'removeItem']);
-        }
-    ],
+
     'warehouses' => [
         'controller' => WarehouseController::class,
         'resource' => true,
@@ -236,15 +220,7 @@ $modules = [
             Route::get('inventory', [ReportController::class, 'inventory']);
         }
     ],
-    'cod-reconciliations' => [
-        'controller' => CodReconciliationController::class,
-        'custom' => function () {
-            Route::get('shipping-partners', [CodReconciliationController::class, 'shippingPartners']);
-            Route::apiResource('/', CodReconciliationController::class)->except(['update'])->parameters(['' => 'id']);
-            Route::put('{id}/items', [CodReconciliationController::class, 'updateItems']);
-            Route::post('{id}/reconcile', [CodReconciliationController::class, 'reconcile']);
-        }
-    ],
+
     'returns' => [
         'controller' => ReturnController::class,
         'custom' => function () {
@@ -256,38 +232,9 @@ $modules = [
             Route::post('{id}/cancel', [ReturnController::class, 'cancel']);
         }
     ],
-    'membership' => [
-        'controller' => MembershipController::class,
-        'custom' => function () {
-            Route::get('tiers', [MembershipController::class, 'tiers']);
-            Route::post('tiers', [MembershipController::class, 'createTier']);
-            Route::put('tiers/{id}', [MembershipController::class, 'updateTier']);
-            Route::delete('tiers/{id}', [MembershipController::class, 'deleteTier']);
-            Route::get('customers/{customerId}', [MembershipController::class, 'customerMembership']);
-            Route::get('customers/{customerId}/transactions', [MembershipController::class, 'transactions']);
-            Route::post('customers/{customerId}/redeem', [MembershipController::class, 'redeem']);
-            Route::post('calculate-discount', [MembershipController::class, 'calculateDiscount']);
-        }
-    ],
-    'automations' => [
-        'controller' => AutomationController::class,
-        'custom' => function () {
-            Route::get('/', [AutomationController::class, 'index']);
-            Route::post('/', [AutomationController::class, 'store']);
-            Route::put('{id}', [AutomationController::class, 'update']);
-            Route::delete('{id}', [AutomationController::class, 'destroy']);
-            Route::post('{id}/toggle', [AutomationController::class, 'toggle']);
-        }
-    ],
+
     'suppliers' => ['controller' => SupplierController::class, 'resource' => true],
-    'articles' => [
-        'controller' => ArticleController::class,
-        'resource' => true,
-        'custom' => function () {
-            Route::post('{article}/publish', [ArticleController::class, 'publish']);
-            Route::post('{article}/unpublish', [ArticleController::class, 'unpublish']);
-        }
-    ],
+
     'reviews' => [
         'controller' => ReviewController::class,
         'custom' => function () {

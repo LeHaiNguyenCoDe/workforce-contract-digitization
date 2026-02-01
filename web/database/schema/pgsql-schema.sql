@@ -183,39 +183,7 @@ CREATE SEQUENCE public.appointments_id_seq
 ALTER SEQUENCE public.appointments_id_seq OWNED BY public.appointments.id;
 
 
---
--- Name: articles; Type: TABLE; Schema: public; Owner: -
---
 
-CREATE TABLE public.articles (
-    id bigint NOT NULL,
-    title character varying(255) NOT NULL,
-    slug character varying(255) NOT NULL,
-    thumbnail character varying(255),
-    content text,
-    published_at timestamp(0) without time zone,
-    created_at timestamp(0) without time zone,
-    updated_at timestamp(0) without time zone
-);
-
-
---
--- Name: articles_id_seq; Type: SEQUENCE; Schema: public; Owner: -
---
-
-CREATE SEQUENCE public.articles_id_seq
-    START WITH 1
-    INCREMENT BY 1
-    NO MINVALUE
-    NO MAXVALUE
-    CACHE 1;
-
-
---
--- Name: articles_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
---
-
-ALTER SEQUENCE public.articles_id_seq OWNED BY public.articles.id;
 
 
 --
@@ -595,138 +563,10 @@ CREATE SEQUENCE public.categories_id_seq
 ALTER SEQUENCE public.categories_id_seq OWNED BY public.categories.id;
 
 
---
--- Name: cod_reconciliation_items; Type: TABLE; Schema: public; Owner: -
---
-
-CREATE TABLE public.cod_reconciliation_items (
-    id bigint NOT NULL,
-    reconciliation_id bigint NOT NULL,
-    order_id bigint NOT NULL,
-    tracking_number character varying(100),
-    order_amount numeric(15,2) NOT NULL,
-    cod_amount numeric(15,2),
-    difference numeric(15,2),
-    status character varying(255) DEFAULT 'pending'::character varying NOT NULL,
-    notes text,
-    created_at timestamp(0) without time zone,
-    updated_at timestamp(0) without time zone,
-    CONSTRAINT cod_reconciliation_items_status_check CHECK (((status)::text = ANY ((ARRAY['pending'::character varying, 'matched'::character varying, 'discrepancy'::character varying, 'resolved'::character varying])::text[])))
-);
 
 
---
--- Name: COLUMN cod_reconciliation_items.cod_amount; Type: COMMENT; Schema: public; Owner: -
---
-
-COMMENT ON COLUMN public.cod_reconciliation_items.cod_amount IS 'Số tiền COD từ carrier';
 
 
---
--- Name: cod_reconciliation_items_id_seq; Type: SEQUENCE; Schema: public; Owner: -
---
-
-CREATE SEQUENCE public.cod_reconciliation_items_id_seq
-    START WITH 1
-    INCREMENT BY 1
-    NO MINVALUE
-    NO MAXVALUE
-    CACHE 1;
-
-
---
--- Name: cod_reconciliation_items_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
---
-
-ALTER SEQUENCE public.cod_reconciliation_items_id_seq OWNED BY public.cod_reconciliation_items.id;
-
-
---
--- Name: cod_reconciliations; Type: TABLE; Schema: public; Owner: -
---
-
-CREATE TABLE public.cod_reconciliations (
-    id bigint NOT NULL,
-    reconciliation_code character varying(50) NOT NULL,
-    carrier_name character varying(100) NOT NULL,
-    reconciliation_date date NOT NULL,
-    period_from date NOT NULL,
-    period_to date NOT NULL,
-    total_orders integer DEFAULT 0 NOT NULL,
-    expected_amount numeric(15,2) DEFAULT '0'::numeric NOT NULL,
-    received_amount numeric(15,2) DEFAULT '0'::numeric NOT NULL,
-    difference numeric(15,2) DEFAULT '0'::numeric NOT NULL,
-    shipping_fee numeric(15,2) DEFAULT '0'::numeric NOT NULL,
-    cod_fee numeric(15,2) DEFAULT '0'::numeric NOT NULL,
-    status character varying(255) DEFAULT 'pending'::character varying NOT NULL,
-    notes text,
-    created_by bigint,
-    created_at timestamp(0) without time zone,
-    updated_at timestamp(0) without time zone,
-    deleted_at timestamp(0) without time zone,
-    CONSTRAINT cod_reconciliations_status_check CHECK (((status)::text = ANY ((ARRAY['pending'::character varying, 'matched'::character varying, 'discrepancy'::character varying, 'resolved'::character varying])::text[])))
-);
-
-
---
--- Name: COLUMN cod_reconciliations.carrier_name; Type: COMMENT; Schema: public; Owner: -
---
-
-COMMENT ON COLUMN public.cod_reconciliations.carrier_name IS 'Tên đơn vị vận chuyển';
-
-
---
--- Name: COLUMN cod_reconciliations.expected_amount; Type: COMMENT; Schema: public; Owner: -
---
-
-COMMENT ON COLUMN public.cod_reconciliations.expected_amount IS 'Số tiền kỳ vọng';
-
-
---
--- Name: COLUMN cod_reconciliations.received_amount; Type: COMMENT; Schema: public; Owner: -
---
-
-COMMENT ON COLUMN public.cod_reconciliations.received_amount IS 'Số tiền thực nhận';
-
-
---
--- Name: COLUMN cod_reconciliations.difference; Type: COMMENT; Schema: public; Owner: -
---
-
-COMMENT ON COLUMN public.cod_reconciliations.difference IS 'Chênh lệch';
-
-
---
--- Name: COLUMN cod_reconciliations.shipping_fee; Type: COMMENT; Schema: public; Owner: -
---
-
-COMMENT ON COLUMN public.cod_reconciliations.shipping_fee IS 'Phí vận chuyển';
-
-
---
--- Name: COLUMN cod_reconciliations.cod_fee; Type: COMMENT; Schema: public; Owner: -
---
-
-COMMENT ON COLUMN public.cod_reconciliations.cod_fee IS 'Phí COD';
-
-
---
--- Name: cod_reconciliations_id_seq; Type: SEQUENCE; Schema: public; Owner: -
---
-
-CREATE SEQUENCE public.cod_reconciliations_id_seq
-    START WITH 1
-    INCREMENT BY 1
-    NO MINVALUE
-    NO MAXVALUE
-    CACHE 1;
-
-
---
--- Name: cod_reconciliations_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
---
-
-ALTER SEQUENCE public.cod_reconciliations_id_seq OWNED BY public.cod_reconciliations.id;
 
 
 --
@@ -822,414 +662,25 @@ CREATE SEQUENCE public.conversations_id_seq
 ALTER SEQUENCE public.conversations_id_seq OWNED BY public.conversations.id;
 
 
---
--- Name: coupon_generation_batches; Type: TABLE; Schema: public; Owner: -
---
-
-CREATE TABLE public.coupon_generation_batches (
-    id bigint NOT NULL,
-    name character varying(100) NOT NULL,
-    prefix character varying(20) NOT NULL,
-    quantity integer NOT NULL,
-    generated_count integer DEFAULT 0 NOT NULL,
-    template json NOT NULL,
-    generated_by bigint,
-    generated_at timestamp(0) without time zone DEFAULT CURRENT_TIMESTAMP NOT NULL
-);
-
-
---
--- Name: COLUMN coupon_generation_batches.template; Type: COMMENT; Schema: public; Owner: -
---
-
-COMMENT ON COLUMN public.coupon_generation_batches.template IS 'Coupon template settings';
-
-
---
--- Name: coupon_generation_batches_id_seq; Type: SEQUENCE; Schema: public; Owner: -
---
-
-CREATE SEQUENCE public.coupon_generation_batches_id_seq
-    START WITH 1
-    INCREMENT BY 1
-    NO MINVALUE
-    NO MAXVALUE
-    CACHE 1;
-
-
---
--- Name: coupon_generation_batches_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
---
-
-ALTER SEQUENCE public.coupon_generation_batches_id_seq OWNED BY public.coupon_generation_batches.id;
-
-
---
--- Name: coupon_usages; Type: TABLE; Schema: public; Owner: -
---
-
-CREATE TABLE public.coupon_usages (
-    id bigint NOT NULL,
-    coupon_id bigint NOT NULL,
-    user_id bigint NOT NULL,
-    order_id bigint,
-    order_amount numeric(15,2) NOT NULL,
-    discount_amount numeric(15,2) NOT NULL,
-    used_at timestamp(0) without time zone DEFAULT CURRENT_TIMESTAMP NOT NULL
-);
 
 
---
--- Name: coupon_usages_id_seq; Type: SEQUENCE; Schema: public; Owner: -
---
 
-CREATE SEQUENCE public.coupon_usages_id_seq
-    START WITH 1
-    INCREMENT BY 1
-    NO MINVALUE
-    NO MAXVALUE
-    CACHE 1;
 
 
---
--- Name: coupon_usages_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
---
 
-ALTER SEQUENCE public.coupon_usages_id_seq OWNED BY public.coupon_usages.id;
 
 
---
--- Name: coupons; Type: TABLE; Schema: public; Owner: -
---
 
-CREATE TABLE public.coupons (
-    id bigint NOT NULL,
-    code character varying(50) NOT NULL,
-    name character varying(100) NOT NULL,
-    description text,
-    type character varying(255) DEFAULT 'percentage'::character varying NOT NULL,
-    value numeric(15,2) NOT NULL,
-    min_purchase_amount numeric(15,2) DEFAULT '0'::numeric NOT NULL,
-    max_discount_amount numeric(15,2),
-    usage_limit_total integer,
-    usage_limit_per_user integer,
-    usage_limit_per_day integer,
-    usage_count integer DEFAULT 0 NOT NULL,
-    applicable_products json,
-    applicable_categories json,
-    applicable_segments json,
-    excluded_products json,
-    bxgy_buy_quantity integer,
-    bxgy_get_quantity integer,
-    bxgy_get_products json,
-    stackable boolean DEFAULT false NOT NULL,
-    auto_apply boolean DEFAULT false NOT NULL,
-    first_order_only boolean DEFAULT false NOT NULL,
-    valid_from timestamp(0) without time zone,
-    valid_to timestamp(0) without time zone,
-    created_by bigint,
-    is_active boolean DEFAULT true NOT NULL,
-    created_at timestamp(0) without time zone,
-    updated_at timestamp(0) without time zone,
-    deleted_at timestamp(0) without time zone,
-    CONSTRAINT coupons_type_check CHECK (((type)::text = ANY ((ARRAY['percentage'::character varying, 'fixed'::character varying, 'bxgy'::character varying, 'free_shipping'::character varying])::text[])))
-);
 
 
---
--- Name: COLUMN coupons.value; Type: COMMENT; Schema: public; Owner: -
---
 
-COMMENT ON COLUMN public.coupons.value IS '% or fixed amount';
 
 
---
--- Name: COLUMN coupons.max_discount_amount; Type: COMMENT; Schema: public; Owner: -
---
 
-COMMENT ON COLUMN public.coupons.max_discount_amount IS 'Max discount for percentage type';
 
 
---
--- Name: COLUMN coupons.usage_limit_total; Type: COMMENT; Schema: public; Owner: -
---
 
-COMMENT ON COLUMN public.coupons.usage_limit_total IS 'Total usage limit';
 
-
---
--- Name: COLUMN coupons.usage_limit_per_user; Type: COMMENT; Schema: public; Owner: -
---
-
-COMMENT ON COLUMN public.coupons.usage_limit_per_user IS 'Per user limit';
-
-
---
--- Name: COLUMN coupons.usage_limit_per_day; Type: COMMENT; Schema: public; Owner: -
---
-
-COMMENT ON COLUMN public.coupons.usage_limit_per_day IS 'Per day limit';
-
-
---
--- Name: COLUMN coupons.applicable_products; Type: COMMENT; Schema: public; Owner: -
---
-
-COMMENT ON COLUMN public.coupons.applicable_products IS 'Product IDs';
-
-
---
--- Name: COLUMN coupons.applicable_categories; Type: COMMENT; Schema: public; Owner: -
---
-
-COMMENT ON COLUMN public.coupons.applicable_categories IS 'Category IDs';
-
-
---
--- Name: COLUMN coupons.applicable_segments; Type: COMMENT; Schema: public; Owner: -
---
-
-COMMENT ON COLUMN public.coupons.applicable_segments IS 'Segment IDs';
-
-
---
--- Name: COLUMN coupons.stackable; Type: COMMENT; Schema: public; Owner: -
---
-
-COMMENT ON COLUMN public.coupons.stackable IS 'Can combine with other coupons';
-
-
---
--- Name: COLUMN coupons.auto_apply; Type: COMMENT; Schema: public; Owner: -
---
-
-COMMENT ON COLUMN public.coupons.auto_apply IS 'Auto apply if conditions met';
-
-
---
--- Name: coupons_id_seq; Type: SEQUENCE; Schema: public; Owner: -
---
-
-CREATE SEQUENCE public.coupons_id_seq
-    START WITH 1
-    INCREMENT BY 1
-    NO MINVALUE
-    NO MAXVALUE
-    CACHE 1;
-
-
---
--- Name: coupons_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
---
-
-ALTER SEQUENCE public.coupons_id_seq OWNED BY public.coupons.id;
-
-
---
--- Name: customer_memberships; Type: TABLE; Schema: public; Owner: -
---
-
-CREATE TABLE public.customer_memberships (
-    id bigint NOT NULL,
-    user_id bigint NOT NULL,
-    tier_id bigint NOT NULL,
-    total_spent numeric(15,2) DEFAULT '0'::numeric NOT NULL,
-    total_orders integer DEFAULT 0 NOT NULL,
-    tier_achieved_at date,
-    tier_expires_at date,
-    created_at timestamp(0) without time zone,
-    updated_at timestamp(0) without time zone
-);
-
-
---
--- Name: customer_memberships_id_seq; Type: SEQUENCE; Schema: public; Owner: -
---
-
-CREATE SEQUENCE public.customer_memberships_id_seq
-    START WITH 1
-    INCREMENT BY 1
-    NO MINVALUE
-    NO MAXVALUE
-    CACHE 1;
-
-
---
--- Name: customer_memberships_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
---
-
-ALTER SEQUENCE public.customer_memberships_id_seq OWNED BY public.customer_memberships.id;
-
-
---
--- Name: customer_points; Type: TABLE; Schema: public; Owner: -
---
-
-CREATE TABLE public.customer_points (
-    id bigint NOT NULL,
-    user_id bigint NOT NULL,
-    available_points integer DEFAULT 0 NOT NULL,
-    used_points integer DEFAULT 0 NOT NULL,
-    expired_points integer DEFAULT 0 NOT NULL,
-    total_earned integer DEFAULT 0 NOT NULL,
-    created_at timestamp(0) without time zone,
-    updated_at timestamp(0) without time zone
-);
-
-
---
--- Name: customer_points_id_seq; Type: SEQUENCE; Schema: public; Owner: -
---
-
-CREATE SEQUENCE public.customer_points_id_seq
-    START WITH 1
-    INCREMENT BY 1
-    NO MINVALUE
-    NO MAXVALUE
-    CACHE 1;
-
-
---
--- Name: customer_points_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
---
-
-ALTER SEQUENCE public.customer_points_id_seq OWNED BY public.customer_points.id;
-
-
---
--- Name: customer_segments; Type: TABLE; Schema: public; Owner: -
---
-
-CREATE TABLE public.customer_segments (
-    id bigint NOT NULL,
-    name character varying(100) NOT NULL,
-    description text,
-    type character varying(255) DEFAULT 'dynamic'::character varying NOT NULL,
-    conditions json,
-    customer_count integer DEFAULT 0 NOT NULL,
-    color character varying(20),
-    icon character varying(50),
-    created_by bigint,
-    is_active boolean DEFAULT true NOT NULL,
-    last_calculated_at timestamp(0) without time zone,
-    created_at timestamp(0) without time zone,
-    updated_at timestamp(0) without time zone,
-    CONSTRAINT customer_segments_type_check CHECK (((type)::text = ANY ((ARRAY['static'::character varying, 'dynamic'::character varying])::text[])))
-);
-
-
---
--- Name: COLUMN customer_segments.type; Type: COMMENT; Schema: public; Owner: -
---
-
-COMMENT ON COLUMN public.customer_segments.type IS 'Static = manual add, Dynamic = auto by conditions';
-
-
---
--- Name: COLUMN customer_segments.conditions; Type: COMMENT; Schema: public; Owner: -
---
-
-COMMENT ON COLUMN public.customer_segments.conditions IS 'Query conditions for dynamic segments';
-
-
---
--- Name: COLUMN customer_segments.color; Type: COMMENT; Schema: public; Owner: -
---
-
-COMMENT ON COLUMN public.customer_segments.color IS 'Display color';
-
-
---
--- Name: customer_segments_id_seq; Type: SEQUENCE; Schema: public; Owner: -
---
-
-CREATE SEQUENCE public.customer_segments_id_seq
-    START WITH 1
-    INCREMENT BY 1
-    NO MINVALUE
-    NO MAXVALUE
-    CACHE 1;
-
-
---
--- Name: customer_segments_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
---
-
-ALTER SEQUENCE public.customer_segments_id_seq OWNED BY public.customer_segments.id;
-
-
---
--- Name: customer_value_tracking; Type: TABLE; Schema: public; Owner: -
---
-
-CREATE TABLE public.customer_value_tracking (
-    id bigint NOT NULL,
-    user_id bigint NOT NULL,
-    first_order_date date,
-    last_order_date date,
-    total_orders integer DEFAULT 0 NOT NULL,
-    total_spent numeric(15,2) DEFAULT '0'::numeric NOT NULL,
-    average_order_value numeric(15,2) DEFAULT '0'::numeric NOT NULL,
-    days_since_first_order integer DEFAULT 0 NOT NULL,
-    days_since_last_order integer DEFAULT 0 NOT NULL,
-    purchase_frequency numeric(10,2) DEFAULT '0'::numeric NOT NULL,
-    clv_actual numeric(15,2) DEFAULT '0'::numeric NOT NULL,
-    clv_predicted numeric(15,2) DEFAULT '0'::numeric NOT NULL,
-    is_churned boolean DEFAULT false NOT NULL,
-    churn_probability numeric(5,2) DEFAULT '0'::numeric NOT NULL,
-    acquisition_source character varying(100),
-    acquisition_cost numeric(15,2) DEFAULT '0'::numeric NOT NULL,
-    last_calculated_at timestamp(0) without time zone NOT NULL,
-    created_at timestamp(0) without time zone,
-    updated_at timestamp(0) without time zone
-);
-
-
---
--- Name: COLUMN customer_value_tracking.purchase_frequency; Type: COMMENT; Schema: public; Owner: -
---
-
-COMMENT ON COLUMN public.customer_value_tracking.purchase_frequency IS 'Orders per month';
-
-
---
--- Name: COLUMN customer_value_tracking.clv_actual; Type: COMMENT; Schema: public; Owner: -
---
-
-COMMENT ON COLUMN public.customer_value_tracking.clv_actual IS 'Actual Customer Lifetime Value';
-
-
---
--- Name: COLUMN customer_value_tracking.clv_predicted; Type: COMMENT; Schema: public; Owner: -
---
-
-COMMENT ON COLUMN public.customer_value_tracking.clv_predicted IS 'Predicted CLV';
-
-
---
--- Name: COLUMN customer_value_tracking.churn_probability; Type: COMMENT; Schema: public; Owner: -
---
-
-COMMENT ON COLUMN public.customer_value_tracking.churn_probability IS '%';
-
-
---
--- Name: customer_value_tracking_id_seq; Type: SEQUENCE; Schema: public; Owner: -
---
-
-CREATE SEQUENCE public.customer_value_tracking_id_seq
-    START WITH 1
-    INCREMENT BY 1
-    NO MINVALUE
-    NO MAXVALUE
-    CACHE 1;
-
-
---
--- Name: customer_value_tracking_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
---
-
-ALTER SEQUENCE public.customer_value_tracking_id_seq OWNED BY public.customer_value_tracking.id;
 
 
 --
@@ -1271,43 +722,7 @@ CREATE SEQUENCE public.debt_payments_id_seq
 ALTER SEQUENCE public.debt_payments_id_seq OWNED BY public.debt_payments.id;
 
 
---
--- Name: email_campaigns; Type: TABLE; Schema: public; Owner: -
---
 
-CREATE TABLE public.email_campaigns (
-    id bigint NOT NULL,
-    name character varying(255) NOT NULL,
-    subject character varying(255) NOT NULL,
-    content_html text NOT NULL,
-    status character varying(255) DEFAULT 'draft'::character varying NOT NULL,
-    recipients json,
-    scheduled_at timestamp(0) without time zone,
-    sent_at timestamp(0) without time zone,
-    stats json,
-    user_id bigint NOT NULL,
-    created_at timestamp(0) without time zone,
-    updated_at timestamp(0) without time zone
-);
-
-
---
--- Name: email_campaigns_id_seq; Type: SEQUENCE; Schema: public; Owner: -
---
-
-CREATE SEQUENCE public.email_campaigns_id_seq
-    START WITH 1
-    INCREMENT BY 1
-    NO MINVALUE
-    NO MAXVALUE
-    CACHE 1;
-
-
---
--- Name: email_campaigns_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
---
-
-ALTER SEQUENCE public.email_campaigns_id_seq OWNED BY public.email_campaigns.id;
 
 
 --
@@ -1662,38 +1077,7 @@ CREATE SEQUENCE public.finance_transactions_id_seq
 ALTER SEQUENCE public.finance_transactions_id_seq OWNED BY public.finance_transactions.id;
 
 
---
--- Name: friendships; Type: TABLE; Schema: public; Owner: -
---
 
-CREATE TABLE public.friendships (
-    id bigint NOT NULL,
-    user_id bigint NOT NULL,
-    friend_id bigint NOT NULL,
-    status character varying(255) DEFAULT 'pending'::character varying NOT NULL,
-    created_at timestamp(0) without time zone,
-    updated_at timestamp(0) without time zone,
-    CONSTRAINT friendships_status_check CHECK (((status)::text = ANY ((ARRAY['pending'::character varying, 'accepted'::character varying, 'blocked'::character varying])::text[])))
-);
-
-
---
--- Name: friendships_id_seq; Type: SEQUENCE; Schema: public; Owner: -
---
-
-CREATE SEQUENCE public.friendships_id_seq
-    START WITH 1
-    INCREMENT BY 1
-    NO MINVALUE
-    NO MAXVALUE
-    CACHE 1;
-
-
---
--- Name: friendships_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
---
-
-ALTER SEQUENCE public.friendships_id_seq OWNED BY public.friendships.id;
 
 
 --
@@ -2114,443 +1498,16 @@ CREATE TABLE public.lead_activities (
 );
 
 
---
--- Name: lead_activities_id_seq; Type: SEQUENCE; Schema: public; Owner: -
---
 
-CREATE SEQUENCE public.lead_activities_id_seq
-    START WITH 1
-    INCREMENT BY 1
-    NO MINVALUE
-    NO MAXVALUE
-    CACHE 1;
 
 
---
--- Name: lead_activities_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
---
 
-ALTER SEQUENCE public.lead_activities_id_seq OWNED BY public.lead_activities.id;
 
 
---
--- Name: lead_score_histories; Type: TABLE; Schema: public; Owner: -
---
 
-CREATE TABLE public.lead_score_histories (
-    id bigint NOT NULL,
-    lead_id bigint NOT NULL,
-    score_before integer NOT NULL,
-    score_after integer NOT NULL,
-    score_change integer NOT NULL,
-    reason character varying(255) NOT NULL,
-    changed_at timestamp(0) without time zone NOT NULL
-);
 
 
---
--- Name: lead_score_histories_id_seq; Type: SEQUENCE; Schema: public; Owner: -
---
 
-CREATE SEQUENCE public.lead_score_histories_id_seq
-    START WITH 1
-    INCREMENT BY 1
-    NO MINVALUE
-    NO MAXVALUE
-    CACHE 1;
-
-
---
--- Name: lead_score_histories_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
---
-
-ALTER SEQUENCE public.lead_score_histories_id_seq OWNED BY public.lead_score_histories.id;
-
-
---
--- Name: leads; Type: TABLE; Schema: public; Owner: -
---
-
-CREATE TABLE public.leads (
-    id bigint NOT NULL,
-    full_name character varying(100) NOT NULL,
-    email character varying(100),
-    phone character varying(20),
-    company character varying(100),
-    source character varying(255) DEFAULT 'website'::character varying NOT NULL,
-    source_detail character varying(255),
-    score integer DEFAULT 0 NOT NULL,
-    status character varying(255) DEFAULT 'new'::character varying NOT NULL,
-    temperature character varying(255) DEFAULT 'cold'::character varying NOT NULL,
-    assigned_to bigint,
-    assigned_at timestamp(0) without time zone,
-    converted_user_id bigint,
-    converted_order_id bigint,
-    converted_at timestamp(0) without time zone,
-    last_contacted_at timestamp(0) without time zone,
-    expected_close_date date,
-    estimated_value numeric(15,2),
-    metadata json,
-    notes text,
-    created_at timestamp(0) without time zone,
-    updated_at timestamp(0) without time zone,
-    deleted_at timestamp(0) without time zone,
-    CONSTRAINT leads_source_check CHECK (((source)::text = ANY ((ARRAY['website'::character varying, 'facebook'::character varying, 'google'::character varying, 'instagram'::character varying, 'tiktok'::character varying, 'referral'::character varying, 'event'::character varying, 'cold_call'::character varying, 'landing_page'::character varying, 'other'::character varying])::text[]))),
-    CONSTRAINT leads_status_check CHECK (((status)::text = ANY ((ARRAY['new'::character varying, 'contacted'::character varying, 'qualified'::character varying, 'proposal'::character varying, 'negotiation'::character varying, 'converted'::character varying, 'lost'::character varying, 'disqualified'::character varying])::text[]))),
-    CONSTRAINT leads_temperature_check CHECK (((temperature)::text = ANY ((ARRAY['cold'::character varying, 'warm'::character varying, 'hot'::character varying])::text[])))
-);
-
-
---
--- Name: COLUMN leads.source_detail; Type: COMMENT; Schema: public; Owner: -
---
-
-COMMENT ON COLUMN public.leads.source_detail IS 'Campaign name, referrer name, etc';
-
-
---
--- Name: COLUMN leads.score; Type: COMMENT; Schema: public; Owner: -
---
-
-COMMENT ON COLUMN public.leads.score IS 'Lead score 0-100';
-
-
---
--- Name: leads_id_seq; Type: SEQUENCE; Schema: public; Owner: -
---
-
-CREATE SEQUENCE public.leads_id_seq
-    START WITH 1
-    INCREMENT BY 1
-    NO MINVALUE
-    NO MAXVALUE
-    CACHE 1;
-
-
---
--- Name: leads_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
---
-
-ALTER SEQUENCE public.leads_id_seq OWNED BY public.leads.id;
-
-
---
--- Name: loyalty_accounts; Type: TABLE; Schema: public; Owner: -
---
-
-CREATE TABLE public.loyalty_accounts (
-    id bigint NOT NULL,
-    user_id bigint NOT NULL,
-    points bigint DEFAULT '0'::bigint NOT NULL,
-    created_at timestamp(0) without time zone,
-    updated_at timestamp(0) without time zone
-);
-
-
---
--- Name: loyalty_accounts_id_seq; Type: SEQUENCE; Schema: public; Owner: -
---
-
-CREATE SEQUENCE public.loyalty_accounts_id_seq
-    START WITH 1
-    INCREMENT BY 1
-    NO MINVALUE
-    NO MAXVALUE
-    CACHE 1;
-
-
---
--- Name: loyalty_accounts_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
---
-
-ALTER SEQUENCE public.loyalty_accounts_id_seq OWNED BY public.loyalty_accounts.id;
-
-
---
--- Name: loyalty_transactions; Type: TABLE; Schema: public; Owner: -
---
-
-CREATE TABLE public.loyalty_transactions (
-    id bigint NOT NULL,
-    loyalty_account_id bigint NOT NULL,
-    points bigint NOT NULL,
-    type character varying(255) NOT NULL,
-    reference_type character varying(255),
-    reference_id bigint,
-    note character varying(255),
-    created_at timestamp(0) without time zone,
-    updated_at timestamp(0) without time zone
-);
-
-
---
--- Name: loyalty_transactions_id_seq; Type: SEQUENCE; Schema: public; Owner: -
---
-
-CREATE SEQUENCE public.loyalty_transactions_id_seq
-    START WITH 1
-    INCREMENT BY 1
-    NO MINVALUE
-    NO MAXVALUE
-    CACHE 1;
-
-
---
--- Name: loyalty_transactions_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
---
-
-ALTER SEQUENCE public.loyalty_transactions_id_seq OWNED BY public.loyalty_transactions.id;
-
-
---
--- Name: marketing_automations; Type: TABLE; Schema: public; Owner: -
---
-
-CREATE TABLE public.marketing_automations (
-    id bigint NOT NULL,
-    name character varying(100) NOT NULL,
-    trigger_type character varying(255) NOT NULL,
-    delay_days integer DEFAULT 0 NOT NULL,
-    delay_hours integer DEFAULT 0 NOT NULL,
-    action_type character varying(255) NOT NULL,
-    email_template_id bigint,
-    conditions text,
-    is_active boolean DEFAULT true NOT NULL,
-    created_at timestamp(0) without time zone,
-    updated_at timestamp(0) without time zone,
-    CONSTRAINT marketing_automations_action_type_check CHECK (((action_type)::text = ANY ((ARRAY['email'::character varying, 'sms'::character varying, 'notification'::character varying, 'coupon'::character varying])::text[]))),
-    CONSTRAINT marketing_automations_trigger_type_check CHECK (((trigger_type)::text = ANY ((ARRAY['order_placed'::character varying, 'order_shipped'::character varying, 'order_delivered'::character varying, 'cart_abandoned'::character varying, 'inactive_customer'::character varying, 'birthday'::character varying, 'tier_upgraded'::character varying, 'custom'::character varying])::text[])))
-);
-
-
---
--- Name: COLUMN marketing_automations.delay_days; Type: COMMENT; Schema: public; Owner: -
---
-
-COMMENT ON COLUMN public.marketing_automations.delay_days IS 'Delay sau trigger';
-
-
---
--- Name: COLUMN marketing_automations.conditions; Type: COMMENT; Schema: public; Owner: -
---
-
-COMMENT ON COLUMN public.marketing_automations.conditions IS 'JSON conditions';
-
-
---
--- Name: marketing_automations_id_seq; Type: SEQUENCE; Schema: public; Owner: -
---
-
-CREATE SEQUENCE public.marketing_automations_id_seq
-    START WITH 1
-    INCREMENT BY 1
-    NO MINVALUE
-    NO MAXVALUE
-    CACHE 1;
-
-
---
--- Name: marketing_automations_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
---
-
-ALTER SEQUENCE public.marketing_automations_id_seq OWNED BY public.marketing_automations.id;
-
-
---
--- Name: marketing_kpis; Type: TABLE; Schema: public; Owner: -
---
-
-CREATE TABLE public.marketing_kpis (
-    id bigint NOT NULL,
-    date date NOT NULL,
-    channel character varying(255) DEFAULT 'all'::character varying NOT NULL,
-    campaign_id bigint,
-    total_sends integer DEFAULT 0 NOT NULL,
-    total_deliveries integer DEFAULT 0 NOT NULL,
-    total_bounces integer DEFAULT 0 NOT NULL,
-    total_opens integer DEFAULT 0 NOT NULL,
-    total_clicks integer DEFAULT 0 NOT NULL,
-    total_unsubscribes integer DEFAULT 0 NOT NULL,
-    total_conversions integer DEFAULT 0 NOT NULL,
-    total_revenue numeric(15,2) DEFAULT '0'::numeric NOT NULL,
-    total_cost numeric(15,2) DEFAULT '0'::numeric NOT NULL,
-    open_rate numeric(5,2) DEFAULT '0'::numeric NOT NULL,
-    click_rate numeric(5,2) DEFAULT '0'::numeric NOT NULL,
-    conversion_rate numeric(5,2) DEFAULT '0'::numeric NOT NULL,
-    roi numeric(10,2) DEFAULT '0'::numeric NOT NULL,
-    calculated_at timestamp(0) without time zone NOT NULL,
-    created_at timestamp(0) without time zone,
-    updated_at timestamp(0) without time zone,
-    CONSTRAINT marketing_kpis_channel_check CHECK (((channel)::text = ANY ((ARRAY['email'::character varying, 'sms'::character varying, 'push'::character varying, 'social'::character varying, 'all'::character varying])::text[])))
-);
-
-
---
--- Name: COLUMN marketing_kpis.open_rate; Type: COMMENT; Schema: public; Owner: -
---
-
-COMMENT ON COLUMN public.marketing_kpis.open_rate IS '%';
-
-
---
--- Name: COLUMN marketing_kpis.click_rate; Type: COMMENT; Schema: public; Owner: -
---
-
-COMMENT ON COLUMN public.marketing_kpis.click_rate IS '%';
-
-
---
--- Name: COLUMN marketing_kpis.conversion_rate; Type: COMMENT; Schema: public; Owner: -
---
-
-COMMENT ON COLUMN public.marketing_kpis.conversion_rate IS '%';
-
-
---
--- Name: COLUMN marketing_kpis.roi; Type: COMMENT; Schema: public; Owner: -
---
-
-COMMENT ON COLUMN public.marketing_kpis.roi IS 'Return on Investment';
-
-
---
--- Name: marketing_kpis_id_seq; Type: SEQUENCE; Schema: public; Owner: -
---
-
-CREATE SEQUENCE public.marketing_kpis_id_seq
-    START WITH 1
-    INCREMENT BY 1
-    NO MINVALUE
-    NO MAXVALUE
-    CACHE 1;
-
-
---
--- Name: marketing_kpis_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
---
-
-ALTER SEQUENCE public.marketing_kpis_id_seq OWNED BY public.marketing_kpis.id;
-
-
---
--- Name: marketing_sources; Type: TABLE; Schema: public; Owner: -
---
-
-CREATE TABLE public.marketing_sources (
-    id bigint NOT NULL,
-    name character varying(100) NOT NULL,
-    type character varying(255) DEFAULT 'organic'::character varying NOT NULL,
-    utm_source character varying(100),
-    utm_medium character varying(100),
-    utm_campaign character varying(255),
-    total_sessions integer DEFAULT 0 NOT NULL,
-    total_users integer DEFAULT 0 NOT NULL,
-    total_conversions integer DEFAULT 0 NOT NULL,
-    total_revenue numeric(15,2) DEFAULT '0'::numeric NOT NULL,
-    cost_spent numeric(15,2) DEFAULT '0'::numeric NOT NULL,
-    conversion_rate numeric(5,2) DEFAULT '0'::numeric NOT NULL,
-    roi numeric(10,2) DEFAULT '0'::numeric NOT NULL,
-    cpa numeric(15,2) DEFAULT '0'::numeric NOT NULL,
-    last_updated_at timestamp(0) without time zone NOT NULL,
-    created_at timestamp(0) without time zone,
-    updated_at timestamp(0) without time zone,
-    CONSTRAINT marketing_sources_type_check CHECK (((type)::text = ANY ((ARRAY['paid'::character varying, 'organic'::character varying, 'referral'::character varying, 'direct'::character varying, 'social'::character varying, 'email'::character varying])::text[])))
-);
-
-
---
--- Name: COLUMN marketing_sources.cpa; Type: COMMENT; Schema: public; Owner: -
---
-
-COMMENT ON COLUMN public.marketing_sources.cpa IS 'Cost Per Acquisition';
-
-
---
--- Name: marketing_sources_id_seq; Type: SEQUENCE; Schema: public; Owner: -
---
-
-CREATE SEQUENCE public.marketing_sources_id_seq
-    START WITH 1
-    INCREMENT BY 1
-    NO MINVALUE
-    NO MAXVALUE
-    CACHE 1;
-
-
---
--- Name: marketing_sources_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
---
-
-ALTER SEQUENCE public.marketing_sources_id_seq OWNED BY public.marketing_sources.id;
-
-
---
--- Name: membership_tiers; Type: TABLE; Schema: public; Owner: -
---
-
-CREATE TABLE public.membership_tiers (
-    id bigint NOT NULL,
-    name character varying(50) NOT NULL,
-    code character varying(20) NOT NULL,
-    min_points integer DEFAULT 0 NOT NULL,
-    max_points integer,
-    discount_percent numeric(8,2) NOT NULL,
-    point_multiplier numeric(8,2) NOT NULL,
-    sort_order integer DEFAULT 0 NOT NULL,
-    color character varying(20),
-    icon character varying(100),
-    benefits text,
-    is_active boolean DEFAULT true NOT NULL,
-    created_at timestamp(0) without time zone,
-    updated_at timestamp(0) without time zone
-);
-
-
---
--- Name: COLUMN membership_tiers.min_points; Type: COMMENT; Schema: public; Owner: -
---
-
-COMMENT ON COLUMN public.membership_tiers.min_points IS 'Chi tiêu tối thiểu để đạt hạng';
-
-
---
--- Name: COLUMN membership_tiers.max_points; Type: COMMENT; Schema: public; Owner: -
---
-
-COMMENT ON COLUMN public.membership_tiers.max_points IS 'Chi tiêu tối đa của hạng';
-
-
---
--- Name: COLUMN membership_tiers.color; Type: COMMENT; Schema: public; Owner: -
---
-
-COMMENT ON COLUMN public.membership_tiers.color IS 'Màu badge';
-
-
---
--- Name: COLUMN membership_tiers.benefits; Type: COMMENT; Schema: public; Owner: -
---
-
-COMMENT ON COLUMN public.membership_tiers.benefits IS 'Quyền lợi (JSON)';
-
-
---
--- Name: membership_tiers_id_seq; Type: SEQUENCE; Schema: public; Owner: -
---
-
-CREATE SEQUENCE public.membership_tiers_id_seq
-    START WITH 1
-    INCREMENT BY 1
-    NO MINVALUE
-    NO MAXVALUE
-    CACHE 1;
-
-
---
--- Name: membership_tiers_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
---
-
-ALTER SEQUENCE public.membership_tiers_id_seq OWNED BY public.membership_tiers.id;
 
 
 --
@@ -2981,51 +1938,7 @@ CREATE SEQUENCE public.picking_lists_id_seq
 ALTER SEQUENCE public.picking_lists_id_seq OWNED BY public.picking_lists.id;
 
 
---
--- Name: point_transactions; Type: TABLE; Schema: public; Owner: -
---
 
-CREATE TABLE public.point_transactions (
-    id bigint NOT NULL,
-    user_id bigint NOT NULL,
-    type character varying(255) NOT NULL,
-    points integer NOT NULL,
-    balance_after integer NOT NULL,
-    reference_type character varying(50),
-    reference_id bigint,
-    description text,
-    expires_at date,
-    created_by bigint,
-    created_at timestamp(0) without time zone,
-    updated_at timestamp(0) without time zone,
-    CONSTRAINT point_transactions_type_check CHECK (((type)::text = ANY ((ARRAY['earn'::character varying, 'redeem'::character varying, 'expire'::character varying, 'refund'::character varying, 'adjust'::character varying])::text[])))
-);
-
-
---
--- Name: COLUMN point_transactions.reference_type; Type: COMMENT; Schema: public; Owner: -
---
-
-COMMENT ON COLUMN public.point_transactions.reference_type IS 'order, return, adjustment';
-
-
---
--- Name: point_transactions_id_seq; Type: SEQUENCE; Schema: public; Owner: -
---
-
-CREATE SEQUENCE public.point_transactions_id_seq
-    START WITH 1
-    INCREMENT BY 1
-    NO MINVALUE
-    NO MAXVALUE
-    CACHE 1;
-
-
---
--- Name: point_transactions_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
---
-
-ALTER SEQUENCE public.point_transactions_id_seq OWNED BY public.point_transactions.id;
 
 
 --
@@ -3294,75 +2207,10 @@ CREATE SEQUENCE public.products_id_seq
 ALTER SEQUENCE public.products_id_seq OWNED BY public.products.id;
 
 
---
--- Name: promotion_items; Type: TABLE; Schema: public; Owner: -
---
-
-CREATE TABLE public.promotion_items (
-    id bigint NOT NULL,
-    promotion_id bigint NOT NULL,
-    product_id bigint,
-    category_id bigint,
-    min_qty integer DEFAULT 1 NOT NULL,
-    created_at timestamp(0) without time zone,
-    updated_at timestamp(0) without time zone
-);
 
 
---
--- Name: promotion_items_id_seq; Type: SEQUENCE; Schema: public; Owner: -
---
-
-CREATE SEQUENCE public.promotion_items_id_seq
-    START WITH 1
-    INCREMENT BY 1
-    NO MINVALUE
-    NO MAXVALUE
-    CACHE 1;
 
 
---
--- Name: promotion_items_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
---
-
-ALTER SEQUENCE public.promotion_items_id_seq OWNED BY public.promotion_items.id;
-
-
---
--- Name: promotions; Type: TABLE; Schema: public; Owner: -
---
-
-CREATE TABLE public.promotions (
-    id bigint NOT NULL,
-    name character varying(255) NOT NULL,
-    code character varying(255),
-    type character varying(255) NOT NULL,
-    value integer NOT NULL,
-    starts_at timestamp(0) without time zone,
-    ends_at timestamp(0) without time zone,
-    is_active boolean DEFAULT true NOT NULL,
-    created_at timestamp(0) without time zone,
-    updated_at timestamp(0) without time zone
-);
-
-
---
--- Name: promotions_id_seq; Type: SEQUENCE; Schema: public; Owner: -
---
-
-CREATE SEQUENCE public.promotions_id_seq
-    START WITH 1
-    INCREMENT BY 1
-    NO MINVALUE
-    NO MAXVALUE
-    CACHE 1;
-
-
---
--- Name: promotions_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
---
-
-ALTER SEQUENCE public.promotions_id_seq OWNED BY public.promotions.id;
 
 
 --
@@ -3813,70 +2661,10 @@ CREATE SEQUENCE public.roles_id_seq
 ALTER SEQUENCE public.roles_id_seq OWNED BY public.roles.id;
 
 
---
--- Name: segment_customers; Type: TABLE; Schema: public; Owner: -
---
-
-CREATE TABLE public.segment_customers (
-    id bigint NOT NULL,
-    segment_id bigint NOT NULL,
-    user_id bigint NOT NULL,
-    source character varying(255) DEFAULT 'auto'::character varying NOT NULL,
-    added_at timestamp(0) without time zone DEFAULT CURRENT_TIMESTAMP NOT NULL,
-    CONSTRAINT segment_customers_source_check CHECK (((source)::text = ANY ((ARRAY['manual'::character varying, 'auto'::character varying])::text[])))
-);
 
 
---
--- Name: segment_customers_id_seq; Type: SEQUENCE; Schema: public; Owner: -
---
-
-CREATE SEQUENCE public.segment_customers_id_seq
-    START WITH 1
-    INCREMENT BY 1
-    NO MINVALUE
-    NO MAXVALUE
-    CACHE 1;
 
 
---
--- Name: segment_customers_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
---
-
-ALTER SEQUENCE public.segment_customers_id_seq OWNED BY public.segment_customers.id;
-
-
---
--- Name: segment_histories; Type: TABLE; Schema: public; Owner: -
---
-
-CREATE TABLE public.segment_histories (
-    id bigint NOT NULL,
-    segment_id bigint NOT NULL,
-    customer_count integer NOT NULL,
-    customers_added integer DEFAULT 0 NOT NULL,
-    customers_removed integer DEFAULT 0 NOT NULL,
-    calculated_at timestamp(0) without time zone NOT NULL
-);
-
-
---
--- Name: segment_histories_id_seq; Type: SEQUENCE; Schema: public; Owner: -
---
-
-CREATE SEQUENCE public.segment_histories_id_seq
-    START WITH 1
-    INCREMENT BY 1
-    NO MINVALUE
-    NO MAXVALUE
-    CACHE 1;
-
-
---
--- Name: segment_histories_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
---
-
-ALTER SEQUENCE public.segment_histories_id_seq OWNED BY public.segment_histories.id;
 
 
 --
@@ -5322,20 +4110,7 @@ ALTER TABLE ONLY public.appointments
     ADD CONSTRAINT appointments_pkey PRIMARY KEY (id);
 
 
---
--- Name: articles articles_pkey; Type: CONSTRAINT; Schema: public; Owner: -
---
 
-ALTER TABLE ONLY public.articles
-    ADD CONSTRAINT articles_pkey PRIMARY KEY (id);
-
-
---
--- Name: articles articles_slug_unique; Type: CONSTRAINT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.articles
-    ADD CONSTRAINT articles_slug_unique UNIQUE (slug);
 
 
 --
@@ -5434,156 +4209,7 @@ ALTER TABLE ONLY public.categories
     ADD CONSTRAINT categories_slug_unique UNIQUE (slug);
 
 
---
--- Name: cod_reconciliation_items cod_reconciliation_items_pkey; Type: CONSTRAINT; Schema: public; Owner: -
---
 
-ALTER TABLE ONLY public.cod_reconciliation_items
-    ADD CONSTRAINT cod_reconciliation_items_pkey PRIMARY KEY (id);
-
-
---
--- Name: cod_reconciliation_items cod_reconciliation_items_reconciliation_id_order_id_unique; Type: CONSTRAINT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.cod_reconciliation_items
-    ADD CONSTRAINT cod_reconciliation_items_reconciliation_id_order_id_unique UNIQUE (reconciliation_id, order_id);
-
-
---
--- Name: cod_reconciliations cod_reconciliations_pkey; Type: CONSTRAINT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.cod_reconciliations
-    ADD CONSTRAINT cod_reconciliations_pkey PRIMARY KEY (id);
-
-
---
--- Name: cod_reconciliations cod_reconciliations_reconciliation_code_unique; Type: CONSTRAINT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.cod_reconciliations
-    ADD CONSTRAINT cod_reconciliations_reconciliation_code_unique UNIQUE (reconciliation_code);
-
-
---
--- Name: content_translations content_trans_unique; Type: CONSTRAINT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.content_translations
-    ADD CONSTRAINT content_trans_unique UNIQUE (translatable_type, translatable_id, field, locale);
-
-
---
--- Name: content_translations content_translations_pkey; Type: CONSTRAINT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.content_translations
-    ADD CONSTRAINT content_translations_pkey PRIMARY KEY (id);
-
-
---
--- Name: conversation_user conversation_user_pkey; Type: CONSTRAINT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.conversation_user
-    ADD CONSTRAINT conversation_user_pkey PRIMARY KEY (conversation_id, user_id);
-
-
---
--- Name: conversations conversations_pkey; Type: CONSTRAINT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.conversations
-    ADD CONSTRAINT conversations_pkey PRIMARY KEY (id);
-
-
---
--- Name: coupon_generation_batches coupon_generation_batches_pkey; Type: CONSTRAINT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.coupon_generation_batches
-    ADD CONSTRAINT coupon_generation_batches_pkey PRIMARY KEY (id);
-
-
---
--- Name: coupon_usages coupon_usages_pkey; Type: CONSTRAINT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.coupon_usages
-    ADD CONSTRAINT coupon_usages_pkey PRIMARY KEY (id);
-
-
---
--- Name: coupons coupons_code_unique; Type: CONSTRAINT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.coupons
-    ADD CONSTRAINT coupons_code_unique UNIQUE (code);
-
-
---
--- Name: coupons coupons_pkey; Type: CONSTRAINT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.coupons
-    ADD CONSTRAINT coupons_pkey PRIMARY KEY (id);
-
-
---
--- Name: customer_memberships customer_memberships_pkey; Type: CONSTRAINT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.customer_memberships
-    ADD CONSTRAINT customer_memberships_pkey PRIMARY KEY (id);
-
-
---
--- Name: customer_memberships customer_memberships_user_id_unique; Type: CONSTRAINT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.customer_memberships
-    ADD CONSTRAINT customer_memberships_user_id_unique UNIQUE (user_id);
-
-
---
--- Name: customer_points customer_points_pkey; Type: CONSTRAINT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.customer_points
-    ADD CONSTRAINT customer_points_pkey PRIMARY KEY (id);
-
-
---
--- Name: customer_points customer_points_user_id_unique; Type: CONSTRAINT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.customer_points
-    ADD CONSTRAINT customer_points_user_id_unique UNIQUE (user_id);
-
-
---
--- Name: customer_segments customer_segments_pkey; Type: CONSTRAINT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.customer_segments
-    ADD CONSTRAINT customer_segments_pkey PRIMARY KEY (id);
-
-
---
--- Name: customer_value_tracking customer_value_tracking_pkey; Type: CONSTRAINT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.customer_value_tracking
-    ADD CONSTRAINT customer_value_tracking_pkey PRIMARY KEY (id);
-
-
---
--- Name: customer_value_tracking customer_value_tracking_user_id_unique; Type: CONSTRAINT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.customer_value_tracking
-    ADD CONSTRAINT customer_value_tracking_user_id_unique UNIQUE (user_id);
 
 
 --
@@ -5594,12 +4220,7 @@ ALTER TABLE ONLY public.debt_payments
     ADD CONSTRAINT debt_payments_pkey PRIMARY KEY (id);
 
 
---
--- Name: email_campaigns email_campaigns_pkey; Type: CONSTRAINT; Schema: public; Owner: -
---
 
-ALTER TABLE ONLY public.email_campaigns
-    ADD CONSTRAINT email_campaigns_pkey PRIMARY KEY (id);
 
 
 --
@@ -5714,20 +4335,7 @@ ALTER TABLE ONLY public.finance_transactions
     ADD CONSTRAINT finance_transactions_transaction_code_unique UNIQUE (transaction_code);
 
 
---
--- Name: friendships friendships_pkey; Type: CONSTRAINT; Schema: public; Owner: -
---
 
-ALTER TABLE ONLY public.friendships
-    ADD CONSTRAINT friendships_pkey PRIMARY KEY (id);
-
-
---
--- Name: friendships friendships_user_id_friend_id_unique; Type: CONSTRAINT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.friendships
-    ADD CONSTRAINT friendships_user_id_friend_id_unique UNIQUE (user_id, friend_id);
 
 
 --
@@ -5858,92 +4466,7 @@ ALTER TABLE ONLY public.languages
     ADD CONSTRAINT languages_pkey PRIMARY KEY (id);
 
 
---
--- Name: lead_activities lead_activities_pkey; Type: CONSTRAINT; Schema: public; Owner: -
---
 
-ALTER TABLE ONLY public.lead_activities
-    ADD CONSTRAINT lead_activities_pkey PRIMARY KEY (id);
-
-
---
--- Name: lead_score_histories lead_score_histories_pkey; Type: CONSTRAINT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.lead_score_histories
-    ADD CONSTRAINT lead_score_histories_pkey PRIMARY KEY (id);
-
-
---
--- Name: leads leads_pkey; Type: CONSTRAINT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.leads
-    ADD CONSTRAINT leads_pkey PRIMARY KEY (id);
-
-
---
--- Name: loyalty_accounts loyalty_accounts_pkey; Type: CONSTRAINT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.loyalty_accounts
-    ADD CONSTRAINT loyalty_accounts_pkey PRIMARY KEY (id);
-
-
---
--- Name: loyalty_transactions loyalty_transactions_pkey; Type: CONSTRAINT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.loyalty_transactions
-    ADD CONSTRAINT loyalty_transactions_pkey PRIMARY KEY (id);
-
-
---
--- Name: marketing_automations marketing_automations_pkey; Type: CONSTRAINT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.marketing_automations
-    ADD CONSTRAINT marketing_automations_pkey PRIMARY KEY (id);
-
-
---
--- Name: marketing_kpis marketing_kpis_date_channel_campaign_id_unique; Type: CONSTRAINT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.marketing_kpis
-    ADD CONSTRAINT marketing_kpis_date_channel_campaign_id_unique UNIQUE (date, channel, campaign_id);
-
-
---
--- Name: marketing_kpis marketing_kpis_pkey; Type: CONSTRAINT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.marketing_kpis
-    ADD CONSTRAINT marketing_kpis_pkey PRIMARY KEY (id);
-
-
---
--- Name: marketing_sources marketing_sources_pkey; Type: CONSTRAINT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.marketing_sources
-    ADD CONSTRAINT marketing_sources_pkey PRIMARY KEY (id);
-
-
---
--- Name: membership_tiers membership_tiers_code_unique; Type: CONSTRAINT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.membership_tiers
-    ADD CONSTRAINT membership_tiers_code_unique UNIQUE (code);
-
-
---
--- Name: membership_tiers membership_tiers_pkey; Type: CONSTRAINT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.membership_tiers
-    ADD CONSTRAINT membership_tiers_pkey PRIMARY KEY (id);
 
 
 --
@@ -6298,28 +4821,10 @@ ALTER TABLE ONLY public.roles
     ADD CONSTRAINT roles_pkey PRIMARY KEY (id);
 
 
---
--- Name: segment_customers segment_customers_pkey; Type: CONSTRAINT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.segment_customers
-    ADD CONSTRAINT segment_customers_pkey PRIMARY KEY (id);
 
 
---
--- Name: segment_customers segment_customers_segment_id_user_id_unique; Type: CONSTRAINT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.segment_customers
-    ADD CONSTRAINT segment_customers_segment_id_user_id_unique UNIQUE (segment_id, user_id);
 
 
---
--- Name: segment_histories segment_histories_pkey; Type: CONSTRAINT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.segment_histories
-    ADD CONSTRAINT segment_histories_pkey PRIMARY KEY (id);
 
 
 --
@@ -6711,53 +5216,16 @@ CREATE INDEX conversation_user_user_id_is_pinned_updated_at_index ON public.conv
 CREATE INDEX conversations_type_created_at_index ON public.conversations USING btree (type, created_at);
 
 
---
--- Name: coupon_usages_coupon_id_used_at_index; Type: INDEX; Schema: public; Owner: -
---
-
-CREATE INDEX coupon_usages_coupon_id_used_at_index ON public.coupon_usages USING btree (coupon_id, used_at);
 
 
---
--- Name: coupon_usages_user_id_coupon_id_index; Type: INDEX; Schema: public; Owner: -
---
-
-CREATE INDEX coupon_usages_user_id_coupon_id_index ON public.coupon_usages USING btree (user_id, coupon_id);
 
 
---
--- Name: coupons_code_index; Type: INDEX; Schema: public; Owner: -
---
-
-CREATE INDEX coupons_code_index ON public.coupons USING btree (code);
 
 
---
--- Name: coupons_is_active_valid_from_valid_to_index; Type: INDEX; Schema: public; Owner: -
---
-
-CREATE INDEX coupons_is_active_valid_from_valid_to_index ON public.coupons USING btree (is_active, valid_from, valid_to);
 
 
---
--- Name: customer_segments_is_active_index; Type: INDEX; Schema: public; Owner: -
---
-
-CREATE INDEX customer_segments_is_active_index ON public.customer_segments USING btree (is_active);
 
 
---
--- Name: customer_segments_type_index; Type: INDEX; Schema: public; Owner: -
---
-
-CREATE INDEX customer_segments_type_index ON public.customer_segments USING btree (type);
-
-
---
--- Name: customer_value_tracking_clv_predicted_is_churned_index; Type: INDEX; Schema: public; Owner: -
---
-
-CREATE INDEX customer_value_tracking_clv_predicted_is_churned_index ON public.customer_value_tracking USING btree (clv_predicted, is_churned);
 
 
 --
@@ -6809,18 +5277,7 @@ CREATE INDEX finance_transactions_fund_id_transaction_date_index ON public.finan
 CREATE INDEX finance_transactions_reference_type_reference_id_index ON public.finance_transactions USING btree (reference_type, reference_id);
 
 
---
--- Name: friendships_friend_id_status_created_at_index; Type: INDEX; Schema: public; Owner: -
---
 
-CREATE INDEX friendships_friend_id_status_created_at_index ON public.friendships USING btree (friend_id, status, created_at);
-
-
---
--- Name: friendships_user_id_status_index; Type: INDEX; Schema: public; Owner: -
---
-
-CREATE INDEX friendships_user_id_status_index ON public.friendships USING btree (user_id, status);
 
 
 --
@@ -6865,67 +5322,19 @@ CREATE INDEX languages_code_index ON public.languages USING btree (code);
 CREATE INDEX languages_is_active_index ON public.languages USING btree (is_active);
 
 
---
--- Name: lead_activities_lead_id_created_at_index; Type: INDEX; Schema: public; Owner: -
---
-
-CREATE INDEX lead_activities_lead_id_created_at_index ON public.lead_activities USING btree (lead_id, created_at);
 
 
---
--- Name: lead_activities_type_index; Type: INDEX; Schema: public; Owner: -
---
-
-CREATE INDEX lead_activities_type_index ON public.lead_activities USING btree (type);
 
 
---
--- Name: lead_score_histories_lead_id_changed_at_index; Type: INDEX; Schema: public; Owner: -
---
-
-CREATE INDEX lead_score_histories_lead_id_changed_at_index ON public.lead_score_histories USING btree (lead_id, changed_at);
 
 
---
--- Name: leads_email_index; Type: INDEX; Schema: public; Owner: -
---
-
-CREATE INDEX leads_email_index ON public.leads USING btree (email);
 
 
---
--- Name: leads_phone_index; Type: INDEX; Schema: public; Owner: -
---
-
-CREATE INDEX leads_phone_index ON public.leads USING btree (phone);
 
 
---
--- Name: leads_score_temperature_index; Type: INDEX; Schema: public; Owner: -
---
-
-CREATE INDEX leads_score_temperature_index ON public.leads USING btree (score, temperature);
 
 
---
--- Name: leads_status_assigned_to_index; Type: INDEX; Schema: public; Owner: -
---
 
-CREATE INDEX leads_status_assigned_to_index ON public.leads USING btree (status, assigned_to);
-
-
---
--- Name: marketing_kpis_date_index; Type: INDEX; Schema: public; Owner: -
---
-
-CREATE INDEX marketing_kpis_date_index ON public.marketing_kpis USING btree (date);
-
-
---
--- Name: marketing_sources_utm_source_utm_medium_utm_campaign_index; Type: INDEX; Schema: public; Owner: -
---
-
-CREATE INDEX marketing_sources_utm_source_utm_medium_utm_campaign_index ON public.marketing_sources USING btree (utm_source, utm_medium, utm_campaign);
 
 
 --
@@ -6977,11 +5386,7 @@ CREATE INDEX orders_user_id_index ON public.orders USING btree (user_id);
 CREATE INDEX permissions_module_index ON public.permissions USING btree (module);
 
 
---
--- Name: point_transactions_user_id_created_at_index; Type: INDEX; Schema: public; Owner: -
---
 
-CREATE INDEX point_transactions_user_id_created_at_index ON public.point_transactions USING btree (user_id, created_at);
 
 
 --
@@ -7040,18 +5445,10 @@ CREATE INDEX quotations_status_index ON public.quotations USING btree (status);
 CREATE INDEX quotations_valid_until_index ON public.quotations USING btree (valid_until);
 
 
---
--- Name: segment_customers_user_id_index; Type: INDEX; Schema: public; Owner: -
---
-
-CREATE INDEX segment_customers_user_id_index ON public.segment_customers USING btree (user_id);
 
 
---
--- Name: segment_histories_segment_id_calculated_at_index; Type: INDEX; Schema: public; Owner: -
---
 
-CREATE INDEX segment_histories_segment_id_calculated_at_index ON public.segment_histories USING btree (segment_id, calculated_at);
+
 
 
 --
@@ -7276,28 +5673,10 @@ ALTER TABLE ONLY public.categories
     ADD CONSTRAINT categories_parent_id_foreign FOREIGN KEY (parent_id) REFERENCES public.categories(id) ON DELETE SET NULL;
 
 
---
--- Name: cod_reconciliation_items cod_reconciliation_items_order_id_foreign; Type: FK CONSTRAINT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.cod_reconciliation_items
-    ADD CONSTRAINT cod_reconciliation_items_order_id_foreign FOREIGN KEY (order_id) REFERENCES public.orders(id) ON DELETE CASCADE;
 
 
---
--- Name: cod_reconciliation_items cod_reconciliation_items_reconciliation_id_foreign; Type: FK CONSTRAINT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.cod_reconciliation_items
-    ADD CONSTRAINT cod_reconciliation_items_reconciliation_id_foreign FOREIGN KEY (reconciliation_id) REFERENCES public.cod_reconciliations(id) ON DELETE CASCADE;
 
 
---
--- Name: cod_reconciliations cod_reconciliations_created_by_foreign; Type: FK CONSTRAINT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.cod_reconciliations
-    ADD CONSTRAINT cod_reconciliations_created_by_foreign FOREIGN KEY (created_by) REFERENCES public.users(id) ON DELETE SET NULL;
 
 
 --
@@ -7332,84 +5711,25 @@ ALTER TABLE ONLY public.conversations
     ADD CONSTRAINT conversations_created_by_foreign FOREIGN KEY (created_by) REFERENCES public.users(id);
 
 
---
--- Name: coupon_generation_batches coupon_generation_batches_generated_by_foreign; Type: FK CONSTRAINT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.coupon_generation_batches
-    ADD CONSTRAINT coupon_generation_batches_generated_by_foreign FOREIGN KEY (generated_by) REFERENCES public.users(id) ON DELETE SET NULL;
 
 
---
--- Name: coupon_usages coupon_usages_coupon_id_foreign; Type: FK CONSTRAINT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.coupon_usages
-    ADD CONSTRAINT coupon_usages_coupon_id_foreign FOREIGN KEY (coupon_id) REFERENCES public.coupons(id) ON DELETE CASCADE;
 
 
---
--- Name: coupon_usages coupon_usages_order_id_foreign; Type: FK CONSTRAINT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.coupon_usages
-    ADD CONSTRAINT coupon_usages_order_id_foreign FOREIGN KEY (order_id) REFERENCES public.orders(id) ON DELETE SET NULL;
 
 
---
--- Name: coupon_usages coupon_usages_user_id_foreign; Type: FK CONSTRAINT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.coupon_usages
-    ADD CONSTRAINT coupon_usages_user_id_foreign FOREIGN KEY (user_id) REFERENCES public.users(id) ON DELETE CASCADE;
 
 
---
--- Name: coupons coupons_created_by_foreign; Type: FK CONSTRAINT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.coupons
-    ADD CONSTRAINT coupons_created_by_foreign FOREIGN KEY (created_by) REFERENCES public.users(id) ON DELETE SET NULL;
 
 
---
--- Name: customer_memberships customer_memberships_tier_id_foreign; Type: FK CONSTRAINT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.customer_memberships
-    ADD CONSTRAINT customer_memberships_tier_id_foreign FOREIGN KEY (tier_id) REFERENCES public.membership_tiers(id) ON DELETE CASCADE;
 
 
---
--- Name: customer_memberships customer_memberships_user_id_foreign; Type: FK CONSTRAINT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.customer_memberships
-    ADD CONSTRAINT customer_memberships_user_id_foreign FOREIGN KEY (user_id) REFERENCES public.users(id) ON DELETE CASCADE;
 
 
---
--- Name: customer_points customer_points_user_id_foreign; Type: FK CONSTRAINT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.customer_points
-    ADD CONSTRAINT customer_points_user_id_foreign FOREIGN KEY (user_id) REFERENCES public.users(id) ON DELETE CASCADE;
 
 
---
--- Name: customer_segments customer_segments_created_by_foreign; Type: FK CONSTRAINT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.customer_segments
-    ADD CONSTRAINT customer_segments_created_by_foreign FOREIGN KEY (created_by) REFERENCES public.users(id) ON DELETE SET NULL;
 
 
---
--- Name: customer_value_tracking customer_value_tracking_user_id_foreign; Type: FK CONSTRAINT; Schema: public; Owner: -
---
 
-ALTER TABLE ONLY public.customer_value_tracking
-    ADD CONSTRAINT customer_value_tracking_user_id_foreign FOREIGN KEY (user_id) REFERENCES public.users(id) ON DELETE CASCADE;
 
 
 --
@@ -7428,12 +5748,7 @@ ALTER TABLE ONLY public.debt_payments
     ADD CONSTRAINT debt_payments_finance_transaction_id_foreign FOREIGN KEY (finance_transaction_id) REFERENCES public.finance_transactions(id) ON DELETE SET NULL;
 
 
---
--- Name: email_campaigns email_campaigns_user_id_foreign; Type: FK CONSTRAINT; Schema: public; Owner: -
---
 
-ALTER TABLE ONLY public.email_campaigns
-    ADD CONSTRAINT email_campaigns_user_id_foreign FOREIGN KEY (user_id) REFERENCES public.users(id) ON DELETE CASCADE;
 
 
 --
@@ -7524,20 +5839,7 @@ ALTER TABLE ONLY public.finance_transactions
     ADD CONSTRAINT finance_transactions_warehouse_id_foreign FOREIGN KEY (warehouse_id) REFERENCES public.warehouses(id) ON DELETE SET NULL;
 
 
---
--- Name: friendships friendships_friend_id_foreign; Type: FK CONSTRAINT; Schema: public; Owner: -
---
 
-ALTER TABLE ONLY public.friendships
-    ADD CONSTRAINT friendships_friend_id_foreign FOREIGN KEY (friend_id) REFERENCES public.users(id) ON DELETE CASCADE;
-
-
---
--- Name: friendships friendships_user_id_foreign; Type: FK CONSTRAINT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.friendships
-    ADD CONSTRAINT friendships_user_id_foreign FOREIGN KEY (user_id) REFERENCES public.users(id) ON DELETE CASCADE;
 
 
 --
@@ -7708,84 +6010,25 @@ ALTER TABLE ONLY public.inventory_settings
     ADD CONSTRAINT inventory_settings_warehouse_id_foreign FOREIGN KEY (warehouse_id) REFERENCES public.warehouses(id) ON DELETE SET NULL;
 
 
---
--- Name: lead_activities lead_activities_created_by_foreign; Type: FK CONSTRAINT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.lead_activities
-    ADD CONSTRAINT lead_activities_created_by_foreign FOREIGN KEY (created_by) REFERENCES public.users(id) ON DELETE SET NULL;
 
 
---
--- Name: lead_activities lead_activities_lead_id_foreign; Type: FK CONSTRAINT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.lead_activities
-    ADD CONSTRAINT lead_activities_lead_id_foreign FOREIGN KEY (lead_id) REFERENCES public.leads(id) ON DELETE CASCADE;
 
 
---
--- Name: lead_score_histories lead_score_histories_lead_id_foreign; Type: FK CONSTRAINT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.lead_score_histories
-    ADD CONSTRAINT lead_score_histories_lead_id_foreign FOREIGN KEY (lead_id) REFERENCES public.leads(id) ON DELETE CASCADE;
 
 
---
--- Name: leads leads_assigned_to_foreign; Type: FK CONSTRAINT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.leads
-    ADD CONSTRAINT leads_assigned_to_foreign FOREIGN KEY (assigned_to) REFERENCES public.users(id) ON DELETE SET NULL;
 
 
---
--- Name: leads leads_converted_order_id_foreign; Type: FK CONSTRAINT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.leads
-    ADD CONSTRAINT leads_converted_order_id_foreign FOREIGN KEY (converted_order_id) REFERENCES public.orders(id) ON DELETE SET NULL;
 
 
---
--- Name: leads leads_converted_user_id_foreign; Type: FK CONSTRAINT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.leads
-    ADD CONSTRAINT leads_converted_user_id_foreign FOREIGN KEY (converted_user_id) REFERENCES public.users(id) ON DELETE SET NULL;
 
 
---
--- Name: loyalty_accounts loyalty_accounts_user_id_foreign; Type: FK CONSTRAINT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.loyalty_accounts
-    ADD CONSTRAINT loyalty_accounts_user_id_foreign FOREIGN KEY (user_id) REFERENCES public.users(id) ON DELETE CASCADE;
 
 
---
--- Name: loyalty_transactions loyalty_transactions_loyalty_account_id_foreign; Type: FK CONSTRAINT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.loyalty_transactions
-    ADD CONSTRAINT loyalty_transactions_loyalty_account_id_foreign FOREIGN KEY (loyalty_account_id) REFERENCES public.loyalty_accounts(id) ON DELETE CASCADE;
 
 
---
--- Name: marketing_automations marketing_automations_email_template_id_foreign; Type: FK CONSTRAINT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.marketing_automations
-    ADD CONSTRAINT marketing_automations_email_template_id_foreign FOREIGN KEY (email_template_id) REFERENCES public.email_templates(id) ON DELETE SET NULL;
 
 
---
--- Name: marketing_kpis marketing_kpis_campaign_id_foreign; Type: FK CONSTRAINT; Schema: public; Owner: -
---
 
-ALTER TABLE ONLY public.marketing_kpis
-    ADD CONSTRAINT marketing_kpis_campaign_id_foreign FOREIGN KEY (campaign_id) REFERENCES public.email_campaigns(id) ON DELETE SET NULL;
 
 
 --
@@ -7948,20 +6191,7 @@ ALTER TABLE ONLY public.picking_lists
     ADD CONSTRAINT picking_lists_warehouse_id_foreign FOREIGN KEY (warehouse_id) REFERENCES public.warehouses(id) ON DELETE SET NULL;
 
 
---
--- Name: point_transactions point_transactions_created_by_foreign; Type: FK CONSTRAINT; Schema: public; Owner: -
---
 
-ALTER TABLE ONLY public.point_transactions
-    ADD CONSTRAINT point_transactions_created_by_foreign FOREIGN KEY (created_by) REFERENCES public.users(id) ON DELETE SET NULL;
-
-
---
--- Name: point_transactions point_transactions_user_id_foreign; Type: FK CONSTRAINT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.point_transactions
-    ADD CONSTRAINT point_transactions_user_id_foreign FOREIGN KEY (user_id) REFERENCES public.users(id) ON DELETE CASCADE;
 
 
 --
@@ -8044,28 +6274,7 @@ ALTER TABLE ONLY public.products
     ADD CONSTRAINT products_supplier_id_foreign FOREIGN KEY (supplier_id) REFERENCES public.suppliers(id) ON DELETE SET NULL;
 
 
---
--- Name: promotion_items promotion_items_category_id_foreign; Type: FK CONSTRAINT; Schema: public; Owner: -
---
 
-ALTER TABLE ONLY public.promotion_items
-    ADD CONSTRAINT promotion_items_category_id_foreign FOREIGN KEY (category_id) REFERENCES public.categories(id) ON DELETE SET NULL;
-
-
---
--- Name: promotion_items promotion_items_product_id_foreign; Type: FK CONSTRAINT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.promotion_items
-    ADD CONSTRAINT promotion_items_product_id_foreign FOREIGN KEY (product_id) REFERENCES public.products(id) ON DELETE SET NULL;
-
-
---
--- Name: promotion_items promotion_items_promotion_id_foreign; Type: FK CONSTRAINT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.promotion_items
-    ADD CONSTRAINT promotion_items_promotion_id_foreign FOREIGN KEY (promotion_id) REFERENCES public.promotions(id) ON DELETE CASCADE;
 
 
 --
@@ -8300,28 +6509,10 @@ ALTER TABLE ONLY public.role_right
     ADD CONSTRAINT role_right_role_id_foreign FOREIGN KEY (role_id) REFERENCES public.roles(id) ON DELETE CASCADE;
 
 
---
--- Name: segment_customers segment_customers_segment_id_foreign; Type: FK CONSTRAINT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.segment_customers
-    ADD CONSTRAINT segment_customers_segment_id_foreign FOREIGN KEY (segment_id) REFERENCES public.customer_segments(id) ON DELETE CASCADE;
 
 
---
--- Name: segment_customers segment_customers_user_id_foreign; Type: FK CONSTRAINT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.segment_customers
-    ADD CONSTRAINT segment_customers_user_id_foreign FOREIGN KEY (user_id) REFERENCES public.users(id) ON DELETE CASCADE;
 
 
---
--- Name: segment_histories segment_histories_segment_id_foreign; Type: FK CONSTRAINT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.segment_histories
-    ADD CONSTRAINT segment_histories_segment_id_foreign FOREIGN KEY (segment_id) REFERENCES public.customer_segments(id) ON DELETE CASCADE;
 
 
 --
@@ -8548,20 +6739,7 @@ ALTER TABLE ONLY public.warranty_claims
     ADD CONSTRAINT warranty_claims_warranty_id_foreign FOREIGN KEY (warranty_id) REFERENCES public.warranties(id) ON DELETE CASCADE;
 
 
---
--- Name: wishlist_items wishlist_items_product_id_foreign; Type: FK CONSTRAINT; Schema: public; Owner: -
---
 
-ALTER TABLE ONLY public.wishlist_items
-    ADD CONSTRAINT wishlist_items_product_id_foreign FOREIGN KEY (product_id) REFERENCES public.products(id) ON DELETE CASCADE;
-
-
---
--- Name: wishlist_items wishlist_items_user_id_foreign; Type: FK CONSTRAINT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.wishlist_items
-    ADD CONSTRAINT wishlist_items_user_id_foreign FOREIGN KEY (user_id) REFERENCES public.users(id) ON DELETE CASCADE;
 
 
 --
@@ -8603,7 +6781,6 @@ COPY public.migrations (id, migration, batch) FROM stdin;
 5	2024_12_30_100001_create_messages_table	1
 6	2024_12_30_100002_create_friendships_table	1
 7	2024_12_30_100003_create_notifications_table	1
-8	2024_12_30_200000_create_guest_chat_sessions_table	1
 9	2024_12_30_201000_make_messages_user_id_nullable	1
 10	2025_12_07_000001_add_language_to_users_table	1
 11	2025_12_07_000002_create_languages_table	1
@@ -8613,9 +6790,6 @@ COPY public.migrations (id, migration, batch) FROM stdin;
 15	2025_12_19_000002_create_orders_tables	1
 16	2025_12_19_000003_create_roles_and_rights_tables	1
 17	2025_12_19_000004_create_inventory_tables	1
-18	2025_12_19_000005_create_promotions_tables	1
-19	2025_12_19_000006_create_wishlists_table	1
-20	2025_12_19_000007_create_loyalty_tables	1
 21	2025_12_19_000008_create_payments_and_shipments_tables	1
 22	2025_12_25_072124_add_reply_fields_to_reviews_table	1
 23	2025_12_25_100000_update_warehouse_v2_tables	1
@@ -8629,7 +6803,6 @@ COPY public.migrations (id, migration, batch) FROM stdin;
 31	2025_12_26_160000_create_warehouse_erp_tables	1
 32	2025_12_26_160100_create_finance_erp_tables	1
 33	2025_12_26_160200_create_order_management_tables	1
-34	2025_12_26_160300_create_crm_marketing_tables	1
 35	2025_12_26_160400_create_hr_permissions_tables	1
 36	2025_12_27_000001_create_finance_core_tables	1
 37	2025_12_27_000002_update_orders_for_brd	1
@@ -8640,8 +6813,6 @@ COPY public.migrations (id, migration, batch) FROM stdin;
 42	2026_01_15_131745_create_quotations_table	1
 43	2026_01_15_132107_create_quotation_items_table	1
 44	2026_01_18_000001_create_settings_table	1
-45	2026_01_18_000002_create_advanced_modules_tables	1
-46	2026_01_18_143929_create_email_campaigns_table	1
 47	2026_01_18_143938_create_email_templates_table	1
 48	2026_01_19_040304_add_new_fields_to_products_table_v2	1
 49	2026_01_19_092620_add_is_active_to_categories_table	1
@@ -8652,13 +6823,7 @@ COPY public.migrations (id, migration, batch) FROM stdin;
 54	2026_01_26_143636_create_audit_logs_table	1
 55	2026_01_27_071445_add_extra_settings_to_chat_tables	1
 56	2026_01_27_074430_add_last_read_message_id_to_conversation_user_table	1
-57	2026_01_28_020854_rename_membership_tiers_spent_to_points	1
-58	2026_01_28_022041_increase_membership_tiers_numeric_precision	1
-59	2026_01_28_024800_create_marketing_automations_table	1
-60	2026_01_28_080000_create_customer_segmentation_tables	1
-61	2026_01_28_080100_create_advanced_coupons_tables	1
-62	2026_01_28_080200_create_lead_management_tables	1
-63	2026_01_28_080300_create_marketing_analytics_tables	1
+
 \.
 
 

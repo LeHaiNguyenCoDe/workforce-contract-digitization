@@ -2,11 +2,14 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class GuestChatSession extends Model
 {
+    use HasFactory;
+
     protected $fillable = [
         'session_token',
         'guest_name',
@@ -23,7 +26,7 @@ class GuestChatSession extends Model
     ];
 
     /**
-     * Get the conversation for this session.
+     * Get the conversation associated with this session.
      */
     public function conversation(): BelongsTo
     {
@@ -31,7 +34,7 @@ class GuestChatSession extends Model
     }
 
     /**
-     * Get the assigned staff member.
+     * Get the staff member assigned to this session.
      */
     public function assignedStaff(): BelongsTo
     {
@@ -39,35 +42,18 @@ class GuestChatSession extends Model
     }
 
     /**
-     * Check if session is active.
-     */
-    public function isActive(): bool
-    {
-        return $this->status === 'active';
-    }
-
-    /**
-     * Close the session.
-     */
-    public function close(): void
-    {
-        $this->update(['status' => 'closed']);
-    }
-
-    /**
-     * Update last activity.
-     */
-    public function updateActivity(): bool
-    {
-        $this->last_activity_at = now();
-        return $this->save();
-    }
-
-    /**
-     * Scope for active sessions.
+     * Scope: Get active sessions.
      */
     public function scopeActive($query)
     {
         return $query->where('status', 'active');
+    }
+
+    /**
+     * Scope: Get closed sessions.
+     */
+    public function scopeClosed($query)
+    {
+        return $query->where('status', 'closed');
     }
 }
