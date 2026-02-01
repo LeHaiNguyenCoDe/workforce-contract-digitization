@@ -4,11 +4,11 @@
         <b-col lg="4">
             <b-card no-body class="border-0 shadow-sm h-100 p-0 overflow-hidden">
                 <b-card-header class="bg-transparent border-bottom-dashed py-3">
-                    <h6 class="fw-bold mb-0 text-dark">{{ $t('admin.top_selling_product') }}</h6>
+                    <h6 class="fw-bold mb-0 text-dark">{{ $t('dashboard.top_selling_product') }}</h6>
                 </b-card-header>
                 <DTable 
                     :columns="productColumns" 
-                    :data="topProducts"
+                    :data="props.topProducts"
                     hoverable
                     class="border-0"
                 >
@@ -20,16 +20,16 @@
                             </div>
                             <div class="overflow-hidden">
                                 <h6 class="fw-bold text-dark mb-0 text-truncate fs-13">{{ item.name }}</h6>
-                                <p class="text-muted small mb-0">{{ formatNumber(item.total_qty) }} {{ $t('admin.sales_label') }}</p>
+                                <p class="text-muted small mb-0">{{ props.formatNumber(item.total_qty) }} {{ $t('dashboard.sales_label') }}</p>
                             </div>
                         </div>
                     </template>
                     <template #cell-status="{ item }">
                         <div class="text-end">
                             <p class="text-success small fw-bold mb-0">
-                                <span class="fs-10 me-1">●</span> {{ $t('admin.available_status') }}
+                                <span class="fs-10 me-1">●</span> {{ $t('dashboard.available_status') }}
                             </p>
-                            <p class="text-muted small mb-0">{{ item.stocks }} {{ $t('admin.stocks_label') }}</p>
+                            <p class="text-muted small mb-0">{{ item.stocks }} {{ $t('dashboard.stocks_label') }}</p>
                         </div>
                     </template>
                 </DTable>
@@ -40,9 +40,9 @@
         <b-col lg="4">
             <b-card no-body class="border-0 shadow-sm h-100 p-0 overflow-hidden">
                 <b-card-header class="bg-transparent border-bottom-dashed py-3 d-flex justify-content-between align-items-center">
-                    <h6 class="fw-bold mb-0 text-dark">{{ $t('admin.traffic_analytic') }}</h6>
+                    <h6 class="fw-bold mb-0 text-dark">{{ $t('dashboard.traffic_analytic') }}</h6>
                     <b-button size="sm" variant="light" class="text-primary bg-primary-subtle border-0 py-1">
-                        {{ $t('admin.viewAll') }} <i class="ri-arrow-down-s-line"></i>
+                        {{ $t('dashboard.viewAll') }} <i class="ri-arrow-down-s-line"></i>
                     </b-button>
                 </b-card-header>
                 <b-card-body class="pb-0">
@@ -52,11 +52,11 @@
                             <i class="ri-arrow-up-line align-middle"></i> 17%
                         </span>
                     </div>
-                    <p class="text-muted small mb-3">{{ $t('admin.total_views_platform', { count: 4 }) }}</p>
+                    <p class="text-muted small mb-3">{{ $t('dashboard.total_views_platform', { count: 4 }) }}</p>
                 </b-card-body>
                 <DTable 
                     :columns="trafficColumns" 
-                    :data="trafficStats"
+                    :data="props.trafficStats"
                     class="border-0"
                 >
                     <template #cell-platform="{ item }">
@@ -70,7 +70,7 @@
                                        :style="{ color: getPlatformIcon(item.platformKey).color }" 
                                        class="fs-16"></i>
                                 </div>
-                                <span class="fw-bold text-dark fs-13">{{ $t(`admin.platform_${item.platformKey}`) }}</span>
+                                <span class="fw-bold text-dark fs-13">{{ $t(`dashboard.platform_${item.platformKey}`) }}</span>
                             </div>
                         </div>
                     </template>
@@ -85,22 +85,22 @@
         <b-col lg="4">
             <b-card no-body class="border-0 shadow-sm h-100 p-0 overflow-hidden">
                 <b-card-header class="bg-transparent border-bottom-dashed py-3 d-flex justify-content-between align-items-center">
-                    <h6 class="fw-bold mb-0 text-dark">{{ $t('admin.revenue_statistics') }}</h6>
+                    <h6 class="fw-bold mb-0 text-dark">{{ $t('dashboard.revenue_statistics') }}</h6>
                     <b-button size="sm" variant="light" class="text-primary bg-primary-subtle border-0 py-1">
-                        {{ $t('admin.viewAll') }} <i class="ri-arrow-down-s-line"></i>
+                        {{ $t('dashboard.viewAll') }} <i class="ri-arrow-down-s-line"></i>
                     </b-button>
                 </b-card-header>
                 <b-card-body>
-                    <apexchart type="bar" height="280" :options="revenueStatsChart.options" :series="revenueStatsChart.series"></apexchart>
+                    <apexchart type="bar" height="280" :options="props.revenueStatsChart.options" :series="props.revenueStatsChart.series"></apexchart>
 
                     <div class="bg-transparent border border-dashed rounded p-0 d-flex justify-content-between overflow-hidden">
                         <div class="text-center w-50 py-3 border-end border-dashed">
                             <h5 class="fw-bold mb-1 text-dark">$12,4658</h5>
-                            <div class="text-muted small">{{ $t('admin.total_revenue_label') }} <span class="text-success"><i class="ri-arrow-up-line ms-1"></i></span></div>
+                            <div class="text-muted small">{{ $t('dashboard.total_revenue_label') }} <span class="text-success"><i class="ri-arrow-up-line ms-1"></i></span></div>
                         </div>
                          <div class="text-center w-50 py-3">
                             <h5 class="fw-bold mb-1 text-dark">$8,4658</h5>
-                            <div class="text-muted small">{{ $t('admin.total_profit_label') }} <span class="text-danger"><i class="ri-arrow-down-line ms-1"></i></span></div>
+                            <div class="text-muted small">{{ $t('dashboard.total_profit_label') }} <span class="text-danger"><i class="ri-arrow-down-line ms-1"></i></span></div>
                         </div>
                     </div>
                 </b-card-body>
@@ -109,21 +109,19 @@
     </b-row>
 </template>
 
-<script lang="ts">
-export default {
-    name: 'ProductTrafficStats'
-}
-</script>
-
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { ApexOptions } from 'apexcharts'
 import type { TopProduct } from '../../../../plugins/api/services/ReportService'
 
+defineOptions({
+    name: 'ProductTrafficStats'
+})
+
 const { t } = useI18n()
 
-defineProps<{
+const props = defineProps<{
     topProducts: TopProduct[],
     trafficStats: any[],
     revenueStatsChart: { options: ApexOptions, series: any[] },
@@ -131,13 +129,13 @@ defineProps<{
 }>()
 
 const productColumns = computed(() => [
-    { key: 'product', label: t('admin.product_label') },
-    { key: 'status', label: t('admin.stocks_label'), align: 'right' as const }
+    { key: 'product', label: t('dashboard.product_label') },
+    { key: 'status', label: t('dashboard.stocks_label'), align: 'right' as const }
 ])
 
 const trafficColumns = computed(() => [
-    { key: 'platformKey', label: t('admin.platform_label') },
-    { key: 'users', label: t('admin.views_label'), align: 'right' as const }
+    { key: 'platformKey', label: t('dashboard.platform_label') },
+    { key: 'users', label: t('dashboard.views_label'), align: 'right' as const }
 ])
 
 /**

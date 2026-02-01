@@ -1,0 +1,13 @@
+{
+  "warehouseList": "Warehouse list",
+  "warehouseManagement": "Warehouse Management",
+  "exportWarehouse": "Export warehouse",
+  "importWarehouse": "Import warehouse",
+  "updateInventorySuccess": "Updated inventory successfully!",
+  "updateInventoryFailed": "Failed to update inventory!",
+  "updateReceiptSuccess": "Updated receipt successfully!",
+  "createReceiptSuccess": "Created receipt successfully!",
+  "cancelReceiptSuccess": "Cancelled receipt successfully!",
+  "exportOrder": "Export 5 products for order",
+  "receiving": "Receiving"
+}

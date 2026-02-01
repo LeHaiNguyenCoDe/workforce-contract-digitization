@@ -4,7 +4,7 @@
         <div v-if="replyTo && !isRecording"
             class="mb-3 p-3 bg-gray-50 rounded-lg border-l-2 border-teal-500 flex items-start justify-between gap-2">
             <div class="min-w-0">
-                <p class="text-xs font-medium text-teal-600 mb-0.5">{{ t('common.chat.replying_to') }} {{
+                <p class="text-xs font-medium text-teal-600 mb-0.5">{{ t('chat.replying_to') }} {{
                     replyTo.user?.name }}
                 </p>
                 <p class="text-sm text-gray-500 truncate">{{ replyTo.content }}</p>
@@ -67,11 +67,11 @@
                         <line x1="15" y1="9" x2="9" y2="15" />
                     </svg>
                 </div>
-                <p class="text-[11px] text-gray-500 font-medium m-0">{{ t(`common.chat.${friendshipStatus}`) }}</p>
+                <p class="text-[11px] text-gray-500 font-medium m-0">{{ t(`chat.${friendshipStatus}`) }}</p>
             </div>
             <button @click="$emit('unblock')"
                 class="text-[11px] text-teal-600 hover:text-teal-700 font-bold px-2 py-1 rounded hover:bg-teal-50 transition-colors">
-                {{ t('common.chat.details.unblock') }}
+                {{ t('chat.details.unblock') }}
             </button>
         </div>
 
@@ -140,7 +140,7 @@
             <div class="flex-1 relative">
                 <input ref="inputRef" v-model="message" @keydown.enter.exact.prevent="handleSend" @input="handleTyping"
                     @paste="handlePaste"
-                    type="text" :placeholder="t('common.chat.type_message')"
+                    type="text" :placeholder="t('chat.type_message')"
                     class="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-full text-sm text-gray-700 placeholder-gray-400 focus:outline-none focus:border-teal-400 focus:ring-2 focus:ring-teal-100 transition-all" />
             </div>
 

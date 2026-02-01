@@ -1,0 +1,22 @@
+{
+  "featuredProducts": "Featured Products",
+  "categories": "Categories",
+  "selectCategory": "Select category",
+  "noCategory": "None (Root category)",
+  "addToCartFailed": "Failed to add to cart!",
+  "updateProductSuccess": "Updated product successfully!",
+  "createProductSuccess": "Created product successfully!",
+  "saveProductFailed": "Failed to save product!",
+  "noCategories": "No categories yet",
+  "noProducts": "No products yet",
+  "noProductsFound": "No products found",
+  "productReceived": "Product Received",
+  "priceLowHigh": "Price: Low to High",
+  "priceHighLow": "Price: High to Low",
+  "mostPopular": "Most Popular",
+  "under100k": "Under 100k",
+  "range100k500k": "100k - 500k",
+  "range500k1m": "500k - 1M",
+  "range1m5m": "1M - 5M",
+  "above5m": "Above 5M"
+}

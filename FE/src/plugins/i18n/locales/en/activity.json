@@ -1,0 +1,77 @@
+{
+  "activity_timeline": "Activity Timeline",
+  "add_activity": "Add Activity",
+  "all": "All",
+  "activities": "Activities",
+  "quick_stats": "Quick Stats",
+  "created": "Created",
+  "last_updated": "Last Updated",
+  "coming_soon": "Coming Soon",
+  
+  "activity": {
+    "email": "Email",
+    "call": "Call",
+    "meeting": "Meeting",
+    "note": "Note",
+    "task": "Task",
+    "system": "System",
+    "no_activities": "No activities found",
+    
+    "log_email": "Log Email",
+    "log_call": "Log Call",
+    "schedule_meeting": "Schedule Meeting",
+    "create_note": "Create Note",
+    
+    "direction": "Direction",
+    "inbound": "Inbound",
+    "outbound": "Outbound",
+    
+    "from": "From",
+    "to": "To",
+    "cc": "CC",
+    "bcc": "BCC",
+    "subject": "Subject",
+    "body": "Body",
+    
+    "phone_number": "Phone Number",
+    "duration": "Duration",
+    "outcome": "Outcome",
+    "outcome_connected": "Connected",
+    "outcome_voicemail": "Voicemail",
+    "outcome_no_answer": "No Answer",
+    "outcome_busy": "Busy",
+    "outcome_failed": "Failed",
+    "notes": "Notes",
+    
+    "meeting_title": "Meeting Title",
+    "start_time": "Start Time",
+    "end_time": "End Time",
+    "location": "Location",
+    "meeting_url": "Meeting URL",
+    "attendees": "Attendees",
+    "attendees_hint": "Separate multiple emails with commas",
+    "description": "Description",
+    "schedule": "Schedule",
+    "scheduled": "Scheduled",
+    
+    "note_title": "Note Title",
+    "note_content": "Note Content",
+    "tags": "Tags",
+    "tags_hint": "Separate tags with commas"
+  },
+  
+  "opportunity": {
+    "details": "Opportunity Details",
+    "fields": {
+      "name": "Opportunity Name",
+      "amount": "Amount",
+      "close_date": "Expected Close Date",
+      "stage": "Stage"
+    },
+    "stage": {
+      "qualification": "Qualification",
+      "proposal": "Proposal",
+      "negotiation": "Negotiation"
+    }
+  }
+}

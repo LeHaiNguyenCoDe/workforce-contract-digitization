@@ -1,0 +1,55 @@
+{
+  "title": "리드",
+  "subtitle": "잠재 고객 관리",
+  "create": "리드 생성",
+  "search_placeholder": "이름, 회사, 이메일로 검색...",
+  "no_leads": "리드를 찾을 수 없습니다",
+  "convert_lead": "리드 전환",
+  "converting": "전환 중",
+  "conversion_options": "전환 옵션",
+  "create_account": "계정 생성",
+  "create_contact": "연락처 생성",
+  "create_opportunity": "기회 생성",
+  "status_after_conversion": "전환 후 상태",
+  "convert": "전환",
+  
+  "fields": {
+    "name": "이름",
+    "company_name": "회사명",
+    "title": "직함",
+    "email": "이메일",
+    "phone": "전화",
+    "source": "출처",
+    "status": "상태",
+    "score": "점수",
+    "estimated_value": "예상 가치",
+    "industry": "산업",
+    "assigned_to": "담당자"
+  },
+  
+  "source": {
+    "website": "웹사이트",
+    "referral": "추천",
+    "social_media": "소셜 미디어",
+    "email_campaign": "이메일 캠페인",
+    "cold_call": "콜드 콜",
+    "trade_show": "전시회",
+    "partner": "파트너",
+    "other": "기타"
+  },
+  
+  "status": {
+    "new": "신규",
+    "contacted": "연락됨",
+    "qualified": "적격",
+    "unqualified": "부적격",
+    "converted": "전환됨",
+    "lost": "손실"
+  },
+  
+  "bulk": {
+    "assign": "담당자 할당",
+    "update_status": "상태 업데이트",
+    "update_source": "출처 업데이트"
+  }
+}

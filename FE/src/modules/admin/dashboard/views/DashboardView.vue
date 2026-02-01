@@ -2,9 +2,9 @@
     <div class="bg-light min-h-screen">
         <!-- Header -->
         <div class="d-flex justify-content-between align-items-center mb-4 px-4 pt-4">
-            <h4 class="mb-0 fw-bold text-dark">{{ $t('admin.dashboard_title') }}</h4>
+            <h4 class="mb-0 fw-bold text-dark">{{ $t('dashboard.dashboard_title') }}</h4>
             <div class="text-muted small">
-                <span class="text-primary">{{ $t('admin.dusty') }}</span> / {{ $t('admin.apps') }} / {{ $t('admin.dashboard_title') }}
+                <span class="text-primary">{{ $t('dashboard.dusty') }}</span> / {{ $t('dashboard.apps') }} / {{ $t('dashboard.dashboard_title') }}
             </div>
         </div>
 
@@ -37,6 +37,10 @@ import { useDashboard } from '../composables/useDashboard'
 import DashboardHeader from '../components/DashboardHeader.vue'
 import SalesTab from './tabs/SalesTab.vue'
 import AnalyticsTab from './tabs/AnalyticsTab.vue'
+
+defineOptions({
+    name: 'DashboardView'
+})
 
 const dashboard = reactive(useDashboard())
 </script>

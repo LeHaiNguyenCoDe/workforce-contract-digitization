@@ -4,13 +4,13 @@
         <b-col cols="12" md="12" lg="4">
             <b-card no-body class="border-0 shadow-sm p-0 h-100">
                 <div class="card-header align-items-center d-flex border-bottom-dashed bg-transparent">
-                        <h6 class="fw-bold mb-0 text-dark">{{ $t('admin.top_selling_categories') }}</h6>
+                        <h6 class="fw-bold mb-0 text-dark">{{ $t('dashboard.top_selling_categories') }}</h6>
                 </div>
                 <b-card-body class="p-4">
                     <div class="d-flex justify-content-center position-relative donut-container">
-                        <apexchart type="donut" height="350" class="p-0" :options="categoryChart.options" :series="categoryChart.series"></apexchart>
+                        <apexchart type="donut" height="350" class="p-0" :options="props.categoryChart.options" :series="props.categoryChart.series"></apexchart>
                         <div class="position-absolute text-center donut-center-text">
-                            <p class="text-muted mb-0 small fw-semibold text-uppercase">{{ $t('admin.total_sales_label') }}</p>
+                            <p class="text-muted mb-0 small fw-semibold text-uppercase">{{ $t('dashboard.total_sales_label') }}</p>
                             <h3 class="fw-bold text-dark mb-0">15,685</h3>
                         </div>
                     </div>
@@ -37,10 +37,10 @@
         <b-col cols="12" md="12" lg="8">
             <b-card no-body class="border-0 shadow-sm p-0 h-100">
                 <div class="card-header align-items-center d-flex justify-content-between border-bottom-dashed p-3 bg-transparent">
-                    <h6 class="fw-bold mb-0 text-dark">{{ $t('admin.sales_overtime') }}</h6>
+                    <h6 class="fw-bold mb-0 text-dark">{{ $t('dashboard.sales_overtime') }}</h6>
                 </div>
                 <b-card-body class="p-0">
-                    <apexchart type="area" width="100%" height="280" :options="salesOvertimeChart.options" :series="salesOvertimeChart.series"></apexchart>
+                    <apexchart type="area" width="100%" height="280" :options="props.salesOvertimeChart.options" :series="props.salesOvertimeChart.series"></apexchart>
                 </b-card-body>
             </b-card>
         </b-col>
@@ -65,29 +65,27 @@
 }
 </style>
 
-<script lang="ts">
-export default {
-    name: 'SalesAnalytics'
-}
-</script>
-
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { ApexOptions } from 'apexcharts'
 
+defineOptions({
+    name: 'SalesAnalytics'
+})
+
 const { t } = useI18n()
 
-defineProps<{
+const props = defineProps<{
     categoryChart: { options: ApexOptions, series: number[] },
     salesOvertimeChart: { options: ApexOptions, series: any[] }
 }>()
 
 const legendItems = computed(() => [
-    { label: t('admin.fashion'), value: 12.48, color: 'var(--bs-primary)' },
-    { label: t('admin.electronics'), value: 5.23, color: 'var(--bs-success)' },
-    { label: t('admin.automobiles'), value: 15.58, color: '#9f1239' },
-    { label: t('admin.property'), value: 14.15, color: 'var(--bs-info)' }
+    { label: t('dashboard.fashion'), value: 12.48, color: 'var(--bs-primary)' },
+    { label: t('dashboard.electronics'), value: 5.23, color: 'var(--bs-success)' },
+    { label: t('dashboard.automobiles'), value: 15.58, color: '#9f1239' },
+    { label: t('dashboard.property'), value: 14.15, color: 'var(--bs-info)' }
 ])
 </script>
 

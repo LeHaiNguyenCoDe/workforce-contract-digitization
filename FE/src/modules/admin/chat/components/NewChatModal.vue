@@ -3,7 +3,7 @@
         <div class="bg-white rounded-2xl w-[95%] sm:w-[480px] max-h-[85vh] flex flex-col shadow-2xl">
             <!-- Header -->
             <header class="flex justify-between items-center px-5 py-4 border-b border-gray-100">
-                <h2 class="text-lg font-semibold text-gray-800">{{ t('common.chat.new_conversation') }}</h2>
+                <h2 class="text-lg font-semibold text-gray-800">{{ t('chat.new_conversation') }}</h2>
                 <button @click="$emit('close')"
                     class="w-8 h-8 rounded-lg flex items-center justify-center text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-all">
                     <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
@@ -19,14 +19,14 @@
                 <button :class="['flex-1 py-3 text-sm font-medium transition-all relative',
                     activeTab === 'private' ? 'text-teal-600' : 'text-gray-400 hover:text-gray-600']"
                     @click="activeTab = 'private'">
-                    {{ t('common.chat.private_chat') }}
+                    {{ t('chat.private_chat') }}
                     <span v-if="activeTab === 'private'"
                         class="absolute bottom-0 left-0 right-0 h-0.5 bg-teal-500 rounded-t" />
                 </button>
                 <button :class="['flex-1 py-3 text-sm font-medium transition-all relative',
                     activeTab === 'group' ? 'text-teal-600' : 'text-gray-400 hover:text-gray-600']"
                     @click="activeTab = 'group'">
-                    {{ t('common.chat.create_group') }}
+                    {{ t('chat.create_group') }}
                     <span v-if="activeTab === 'group'"
                         class="absolute bottom-0 left-0 right-0 h-0.5 bg-teal-500 rounded-t" />
                 </button>
@@ -41,7 +41,7 @@
                         <circle cx="11" cy="11" r="8" />
                         <path d="m21 21-4.35-4.35" />
                     </svg>
-                    <input v-model="searchQuery" type="text" :placeholder="t('common.chat.search_users')"
+                    <input v-model="searchQuery" type="text" :placeholder="t('chat.search_users')"
                         class="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-lg text-sm text-gray-700 placeholder-gray-400 focus:outline-none focus:border-teal-400 focus:ring-2 focus:ring-teal-100 transition-all" />
                 </div>
 
@@ -50,7 +50,7 @@
                         <div class="w-6 h-6 border-2 border-gray-200 border-t-teal-500 rounded-full animate-spin" />
                     </div>
                     <div v-else-if="searchResults.length === 0" class="text-center py-8 text-gray-400 text-sm">
-                        {{ t('common.chat.no_users_found') }}
+                        {{ t('chat.no_users_found') }}
                     </div>
                     <div v-for="user in searchResults" :key="user.id" @click="$emit('start-chat', user.id)"
                         class="flex items-center gap-3 p-3 rounded-xl cursor-pointer hover:bg-gray-50 transition-all">
@@ -73,14 +73,14 @@
             <!-- Group Chat Tab -->
             <div v-if="activeTab === 'group'" class="flex-1 overflow-hidden flex flex-col p-4">
                 <div class="mb-4">
-                    <label class="block text-sm font-medium text-gray-600 mb-2">{{ t('common.chat.group_name')
+                    <label class="block text-sm font-medium text-gray-600 mb-2">{{ t('chat.group_name')
                         }}</label>
-                    <input v-model="groupName" type="text" :placeholder="t('common.chat.enter_group_name')"
+                    <input v-model="groupName" type="text" :placeholder="t('chat.enter_group_name')"
                         class="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-lg text-sm text-gray-700 placeholder-gray-400 focus:outline-none focus:border-teal-400 focus:ring-2 focus:ring-teal-100 transition-all" />
                 </div>
 
                 <div class="mb-4">
-                    <label class="block text-sm font-medium text-gray-600 mb-2">{{ t('common.chat.add_members')
+                    <label class="block text-sm font-medium text-gray-600 mb-2">{{ t('chat.add_members')
                         }}</label>
                     <div class="relative">
                         <svg xmlns="http://www.w3.org/2000/svg"
@@ -89,7 +89,7 @@
                             <circle cx="11" cy="11" r="8" />
                             <path d="m21 21-4.35-4.35" />
                         </svg>
-                        <input v-model="memberSearchQuery" type="text" :placeholder="t('common.chat.search_to_add')"
+                        <input v-model="memberSearchQuery" type="text" :placeholder="t('chat.search_to_add')"
                             class="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-lg text-sm text-gray-700 placeholder-gray-400 focus:outline-none focus:border-teal-400 focus:ring-2 focus:ring-teal-100 transition-all" />
                     </div>
                 </div>
@@ -141,7 +141,7 @@
                 <button @click="handleCreateGroup" :disabled="!canCreateGroup" class="w-full mt-4 py-3 rounded-xl text-sm font-medium transition-all
                            bg-teal-500 text-white hover:bg-teal-600
                            disabled:opacity-50 disabled:cursor-not-allowed shadow-sm">
-                    {{ t('common.chat.create') }}
+                    {{ t('chat.create') }}
                 </button>
             </div>
         </div>

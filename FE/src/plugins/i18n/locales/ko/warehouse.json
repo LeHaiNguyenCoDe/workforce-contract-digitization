@@ -1,0 +1,13 @@
+{
+  "warehouseList": "창고 목록",
+  "warehouseManagement": "창고 관리",
+  "exportWarehouse": "출고",
+  "importWarehouse": "입고",
+  "updateInventorySuccess": "재고가 성공적으로 업데이트되었습니다!",
+  "updateInventoryFailed": "재고 업데이트 실패!",
+  "updateReceiptSuccess": "입고 전표가 업데이트되었습니다!",
+  "createReceiptSuccess": "입고 전표가 생성되었습니다!",
+  "cancelReceiptSuccess": "입고 전표가 취소되었습니다!",
+  "exportOrder": "주문 상품 5개 출고",
+  "receiving": "수령 중"
+}

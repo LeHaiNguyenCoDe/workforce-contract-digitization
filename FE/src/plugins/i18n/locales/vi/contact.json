@@ -1,0 +1,58 @@
+{
+  "title": "Liên hệ",
+  "subtitle": "Quản lý liên hệ cá nhân",
+  "create": "Tạo liên hệ",
+  "search_placeholder": "Tìm kiếm theo tên, email...",
+  "no_contacts": "Không tìm thấy liên hệ",
+  
+  "fields": {
+    "name": "Tên",
+    "first_name": "Tên",
+    "last_name": "Họ",
+    "title": "Chức danh",
+    "account": "Tài khoản",
+    "role": "Vai trò",
+    "email": "Email",
+    "phone": "Điện thoại",
+    "mobile": "Di động",
+    "department": "Phòng ban",
+    "is_primary": "Liên hệ chính",
+    "primary": "Chính",
+    "linkedin": "LinkedIn",
+    "communication_preferences": "Tùy chọn liên lạc"
+  },
+  
+  "role": {
+    "decision_maker": "Người quyết định",
+    "decision_maker_desc": "Quyền quyết định cuối cùng",
+    "influencer": "Người ảnh hưởng",
+    "influencer_desc": "Ảnh hưởng đến quyết định",
+    "end_user": "Người dùng cuối",
+    "end_user_desc": "Sử dụng sản phẩm/dịch vụ",
+    "champion": "Người ủng hộ",
+    "champion_desc": "Người ủng hộ nội bộ",
+    "blocker": "Người cản trở",
+    "blocker_desc": "Phản đối thỏa thuận"
+  },
+  
+  "comm": {
+    "email": "Email",
+    "phone": "Điện thoại",
+    "sms": "SMS",
+    "whatsapp": "WhatsApp"
+  },
+  
+  "time": {
+    "morning": "Buổi sáng",
+    "afternoon": "Buổi chiều",
+    "evening": "Buổi tối",
+    "anytime": "Bất kỳ lúc nào"
+  },
+  
+  "has_email": "Có Email",
+  "has_phone": "Có điện thoại",
+  
+  "bulk": {
+    "assign_role": "Phân công vai trò"
+  }
+}

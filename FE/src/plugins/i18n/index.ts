@@ -3,8 +3,7 @@ import { nextTick } from 'vue'
 
 // All 20 supported locales matching backend
 export const SUPPORTED_LOCALES = [
-  'vi', 'en', 'ar', 'cs', 'de', 'es', 'fr', 'hi', 'id', 'it',
-  'ja', 'ko', 'nl', 'pl', 'pt', 'ru', 'sv', 'th', 'tr', 'zh'
+  'vi', 'en', 'ja', 'ko'
 ] as const
 
 export type Locale = typeof SUPPORTED_LOCALES[number]
@@ -38,7 +37,25 @@ export const i18nInstance = i18n
 /**
  * Categories for locale files
  */
-const LOCALE_CATEGORIES = ['common', 'nav', 'auth', 'admin', 'validation', 'admin-panel'] as const
+const LOCALE_CATEGORIES = [
+  'common',
+  'nav',
+  'auth',
+  'validation',
+  'menu',
+  'chat',
+  'friend',
+  'notification',
+  'order',
+  'product',
+  'warehouse',
+  'dashboard',
+  // CRM modules
+  'lead',
+  'account',
+  'contact',
+  'activity'
+] as const
 
 /**
  * Load locale messages dynamically from folder structure
@@ -56,13 +73,10 @@ export async function loadLocaleMessages(locale: Locale): Promise<void> {
     LOCALE_CATEGORIES.map(async (category) => {
       try {
         const module = await import(`./locales/${locale}/${category}.json`)
-        if (category === 'admin-panel') {
-          Object.assign(messages, module.default)
-        } else {
-          messages[category] = module.default
-        }
+        // All categories are now namespaced by category name
+        messages[category] = module.default
       } catch (e) {
-        console.warn(`Failed to load ${locale}/${category}.json`)
+        // Skip missing files silently to avoid console spam for minor modules
       }
     })
   )

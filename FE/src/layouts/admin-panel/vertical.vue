@@ -139,6 +139,42 @@ onUnmounted(() => {
   window.removeEventListener("resize", updateSidebarSize);
 });
 </script>
+
+<style>
+/* Sidebar Flex Layout for proper scrolling */
+:root {
+    --vz-vertical-menu-width: 290px !important; /* Increase sidebar width from default 250px */
+}
+
+[data-layout="vertical"][data-sidebar-size="sm-hover"] .app-menu:hover {
+    width: 290px !important;
+}
+
+.app-menu.navbar-menu {
+    display: flex;
+    flex-direction: column;
+}
+
+#scrollbar {
+    flex: 1 1 auto !important;
+    height: 1px !important; /* Forces flex child to grow/shrink and be scrollable */
+}
+
+/* Force simplebar scrollbar to stay visible */
+.simplebar-scrollbar:before {
+    background: #a2adb7 !important;
+    opacity: 0.5 !important;
+}
+
+.simplebar-track.simplebar-vertical {
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+.simplebar-scrollbar.simplebar-visible:before {
+    opacity: 0.8 !important;
+}
+</style>
   
 <template>
   <div id="layout-wrapper">
@@ -155,7 +191,7 @@ onUnmounted(() => {
               <img src="@/assets/theme/images/logo-sm.png" alt="" height="22" />
             </span>
             <span class="logo-lg">
-              <img src="@/assets/theme/images/logo-dark.png" alt="" height="100" style="filter: url(#remove-white-bg);" />
+              <img src="@/assets/theme/images/logo-dark.png" alt="" height="30" />
             </span>
           </router-link>
           <!-- Light Logo-->
@@ -164,7 +200,7 @@ onUnmounted(() => {
               <img src="@/assets/theme/images/logo-sm.png" alt="" height="22" />
             </span>
             <span class="logo-lg">
-              <img src="@/assets/theme/images/logo-light.png" alt="" height="100" style="filter: url(#remove-white-bg);" />
+              <img src="@/assets/theme/images/logo-light.png" alt="" height="30" />
             </span>
           </router-link>
           <BButton size="sm" class="btn btn-sm p-0 fs-20 header-item float-end btn-vertical-sm-hover"
@@ -196,31 +232,31 @@ onUnmounted(() => {
               </span>
             </span>
           </template>
-          <h6 class="dropdown-header">{{ t('t-welcome') }}, {{ userName }}!</h6>
+          <h6 class="dropdown-header">{{ t('menu.t-welcome') }}, {{ userName }}!</h6>
           <router-link class="dropdown-item" to="/admin/profile">
             <i class="mdi mdi-account-circle text-muted fs-16 align-middle me-1"></i>
-            <span class="align-middle">{{ t('t-profile') }}</span>
+            <span class="align-middle">{{ t('menu.t-profile') }}</span>
           </router-link>
           <router-link class="dropdown-item" to="/admin/chat">
             <i class="mdi mdi-message-text-outline text-muted fs-16 align-middle me-1"></i>
-            <span class="align-middle">{{ t('t-messages') }}</span>
+            <span class="align-middle">{{ t('menu.t-messages') }}</span>
           </router-link>
           <router-link class="dropdown-item" to="/admin/tasks">
             <i class="mdi mdi-calendar-check-outline text-muted fs-16 align-middle me-1"></i>
-            <span class="align-middle">{{ t('t-taskboard') }}</span>
+            <span class="align-middle">{{ t('menu.t-taskboard') }}</span>
           </router-link>
           <div class="dropdown-divider"></div>
           <router-link class="dropdown-item" to="/admin/settings">
             <i class="mdi mdi-cog-outline text-muted fs-16 align-middle me-1"></i>
-            <span class="align-middle">{{ t('t-settings') }}</span>
+            <span class="align-middle">{{ t('menu.t-settings') }}</span>
           </router-link>
           <BLink class="dropdown-item" @click="handleLogout">
             <i class="mdi mdi-logout text-muted fs-16 align-middle me-1"></i>
-            <span class="align-middle">{{ t('t-logout') }}</span>
+            <span class="align-middle">{{ t('menu.t-logout') }}</span>
           </BLink>
         </BDropdown>
 
-        <simplebar id="scrollbar" class="h-100" ref="scrollbar">
+        <simplebar id="scrollbar" ref="scrollbar">
           <Menu></Menu>
         </simplebar>
         <div class="sidebar-background"></div>

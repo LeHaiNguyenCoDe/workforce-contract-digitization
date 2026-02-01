@@ -1,0 +1,58 @@
+{
+  "title": "Accounts",
+  "subtitle": "Manage company accounts and relationships",
+  "create": "Create Account",
+  "search_placeholder": "Search accounts by name, industry...",
+  "no_accounts": "No accounts found",
+  
+  "fields": {
+    "name": "Account Name",
+    "type": "Type",
+    "industry": "Industry",
+    "health_score": "Health Score",
+    "lifecycle_stage": "Lifecycle Stage",
+    "revenue": "Revenue",
+    "website": "Website",
+    "description": "Description",
+    "annual_revenue": "Annual Revenue",
+    "employee_count": "Employee Count",
+    "parent_account": "Parent Account",
+    "account_manager": "Account Manager",
+    "payment_terms": "Payment Terms",
+    "credit_limit": "Credit Limit",
+    "billing_address": "Billing Address",
+    "shipping_address": "Shipping Address"
+  },
+  
+  "type": {
+    "prospect": "Prospect",
+    "customer": "Customer",
+    "partner": "Partner",
+    "competitor": "Competitor"
+  },
+  
+  "lifecycle": {
+    "lead": "Lead",
+    "opportunity": "Opportunity",
+    "customer": "Customer",
+    "at_risk": "At Risk",
+    "churned": "Churned"
+  },
+  
+  "health": {
+    "healthy": "Healthy",
+    "at_risk": "At Risk",
+    "critical": "Critical"
+  },
+  
+  "primary_contact": "Primary Contact",
+  "manager": "Account Manager",
+  "health_score_range": "Health Score Range",
+  "revenue_range": "Revenue Range",
+  
+  "bulk": {
+    "assign": "Assign to Manager",
+    "update_stage": "Update Stage",
+    "update_type": "Update Type"
+  }
+}

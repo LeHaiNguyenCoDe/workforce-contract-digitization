@@ -4,7 +4,7 @@
         <div v-if="hasMore" class="flex justify-center mb-4">
             <button @click="$emit('load-more')" :disabled="loading"
                 class="px-4 py-1.5 text-xs text-gray-400 hover:text-gray-600 bg-white hover:bg-gray-50 rounded-full shadow-sm border border-gray-100 transition-all disabled:opacity-50">
-                {{ loading ? '...' : t('common.chat.load_more') }}
+                {{ loading ? '...' : t('chat.load_more') }}
             </button>
         </div>
 
@@ -89,8 +89,8 @@ function formatDate(dateStr: string): string {
     const yesterday = new Date(today)
     yesterday.setDate(yesterday.getDate() - 1)
 
-    if (date.toDateString() === today.toDateString()) return t('common.chat.today')
-    if (date.toDateString() === yesterday.toDateString()) return t('common.chat.yesterday')
+    if (date.toDateString() === today.toDateString()) return t('chat.today')
+    if (date.toDateString() === yesterday.toDateString()) return t('chat.yesterday')
     return date.toLocaleDateString([], { month: 'long', day: 'numeric', year: 'numeric' })
 }
 

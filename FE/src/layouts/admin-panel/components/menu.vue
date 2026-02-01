@@ -1,22 +1,90 @@
 <script setup lang="ts">
-import { computed, onMounted, ref, watch } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
+import { computed, onMounted, ref, watch, provide } from 'vue'
+import { useRoute } from 'vue-router'
 import { useLayoutStore } from '@/stores/layout'
 import { useI18n } from 'vue-i18n'
 import { getAdminMenus, type MenuItem } from '@/router/autoRoutes'
+import MenuItemComponent from './menu-item.vue'
 
 const { t } = useI18n()
 const route = useRoute()
-const router = useRouter()
 const layoutStore = useLayoutStore()
 
-const layoutType = computed(() => layoutStore.layoutType)
-const menuItems = computed(() => getAdminMenus())
+const layoutType = computed(() => layoutStore.layoutType || 'vertical')
+const menuItems = computed(() => getAdminMenus()) 
 
 // Currently expanded menu IDs
 const expandedMenuIds = ref<string[]>([])
 // Currently active menu path IDs
 const currentlyActivePath = ref<string[]>([])
+
+// Helper to get parents of a menu item
+const getMenuPath = (menuId: string, items: MenuItem[] = menuItems.value, path: string[] = []): string[] | null => {
+  for (const item of items) {
+    if (item.id === menuId) return [...path, item.id]
+    if (item.children) {
+      const found = getMenuPath(menuId, item.children, [...path, item.id])
+      if (found) return found
+    }
+  }
+  return null
+}
+
+// Toggle menu expansion state (Strict Accordion)
+const toggleMenu = (menuId: string, event?: Event) => {
+  if (event) event.preventDefault()
+
+  const path = getMenuPath(menuId)
+  if (!path) return
+
+  const isCurrentlyExpanded = expandedMenuIds.value.includes(menuId)
+
+  if (isCurrentlyExpanded) {
+    // Collapse: Keep only parents of the clicked item
+    const index = path.indexOf(menuId)
+    if (index > -1) {
+        expandedMenuIds.value = path.slice(0, index)
+    }
+  } else {
+    // Expand: Strict Accordion (Replace entire Expanded list with new path)
+    expandedMenuIds.value = [...path]
+  }
+}
+
+// Provide context to all menu items
+provide('menuContext', {
+  isExpanded: (itemId: string) => expandedMenuIds.value.includes(itemId),
+  toggleMenu,
+  activePath: currentlyActivePath
+})
+
+// Dashboard item computed
+const dashboardItem = computed(() => menuItems.value.find(item => item.id === 'dashboard'))
+
+const groupedMenus = computed(() => {
+    const menus = menuItems.value
+    const groups = {
+        workplace: [] as MenuItem[],
+        hrm: [] as MenuItem[],
+        crm: [] as MenuItem[],
+        finance: [] as MenuItem[],
+        advance: [] as MenuItem[],
+        other: [] as MenuItem[]
+    }
+
+    menus.forEach(item => {
+        if (item.id === 'dashboard') return // Skip dashboard as it is hardcoded at top
+
+        if (item.group === 'workplace') groups.workplace.push(item)
+        else if (item.group === 'hrm') groups.hrm.push(item)
+        else if (item.group === 'crm') groups.crm.push(item)
+        else if (item.group === 'finance') groups.finance.push(item)
+        else if (item.group === 'advance' || item.group === 'system') groups.advance.push(item)
+        else groups.other.push(item)
+    })
+    
+    return groups
+})
 
 // Check if menu item or any of its children matches current route
 const isActive = (item: MenuItem): boolean => {
@@ -33,67 +101,6 @@ const isActive = (item: MenuItem): boolean => {
 
   // Exact match or sub-path match
   return currentPath === item.to || currentPath.startsWith(item.to + '/')
-}
-
-// Check if a menu group should be shown/expanded
-const isExpanded = (itemId: string): boolean => {
-  return expandedMenuIds.value.includes(itemId)
-}
-
-// Helper to get parents of a menu item
-const getMenuPath = (menuId: string, items: MenuItem[] = menuItems.value, path: string[] = []): string[] | null => {
-  for (const item of items) {
-    if (item.id === menuId) return [...path, item.id]
-    if (item.children) {
-      const found = getMenuPath(menuId, item.children, [...path, item.id])
-      if (found) return found
-    }
-  }
-  return null
-}
-
-// Toggle menu expansion state (accordion style - only one sibling open at a time)
-const toggleMenu = (menuId: string, event?: Event) => {
-  if (event) event.preventDefault()
-
-  const path = getMenuPath(menuId)
-  if (!path) return
-
-  const isCurrentlyExpanded = expandedMenuIds.value.includes(menuId)
-
-  if (isCurrentlyExpanded) {
-    // If clicking the active parent, don't collapse (keep it open for the active route)
-    if (currentlyActivePath.value.includes(menuId)) return
-
-    // If collapsing, remove this ID and all its children from expanded list
-    // We need to check if each item is a descendant in the hierarchy
-    expandedMenuIds.value = expandedMenuIds.value.filter(id => {
-      const idPath = getMenuPath(id)
-      return !idPath?.includes(menuId)
-    })
-  } else {
-    // If expanding:
-    // 1. Keep all parents of the clicked menu open
-    // 2. Close all menus that are NOT parents of this menu (at the same level)
-    
-    const currentPath = path
-    expandedMenuIds.value = expandedMenuIds.value.filter(id => {
-      const idPath = getMenuPath(id)
-      if (!idPath) return false
-      // Keep if it's in the current path
-      if (currentPath.includes(id)) return true
-      
-      // Close siblings (items at same depth with same parent)
-      if (idPath.length === currentPath.length) {
-        const idParent = idPath.slice(0, -1).join('-')
-        const currentParent = currentPath.slice(0, -1).join('-')
-        return idParent !== currentParent
-      }
-      return true
-    })
-    
-    expandedMenuIds.value.push(menuId)
-  }
 }
 
 // Find the best matching path for the current route
@@ -126,7 +133,7 @@ const findBestActivePath = (items: MenuItem[]): string[] | null => {
 onMounted(() => {
   const activePath = findBestActivePath(menuItems.value)
   if (activePath) {
-    expandedMenuIds.value = activePath
+    expandedMenuIds.value = [...activePath]
     currentlyActivePath.value = activePath
   }
 
@@ -141,116 +148,72 @@ onMounted(() => {
 // Auto-expand menu when route changes and close sidebar on mobile
 watch(() => route.path, () => {
   const activePath = findBestActivePath(menuItems.value)
-  if (activePath) {
-    const newExpanded = [...new Set([...expandedMenuIds.value, ...activePath])]
-    expandedMenuIds.value = newExpanded
-    currentlyActivePath.value = activePath
-  }
-  document.body.classList.remove('sidebar-enable')
+  // Strict sync: Only expand the path leading to the active route
+  expandedMenuIds.value = activePath ? [...activePath] : []
+  currentlyActivePath.value = activePath || []
+  document.body.classList.remove('sidebar-enable', 'vertical-sidebar-enable')
 })
+
+// Collapse all menus (used when clicking dashboard or other root links)
+const collapseAll = () => {
+  expandedMenuIds.value = []
+}
 
 </script>
 
 <template>
-  <BContainer fluid>
+  <div class="menu-content-wrapper">
     <div id="two-column-menu"></div>
+    <ul class="navbar-nav" id="navbar-nav">
+        
+        <!-- Dashboard Item (Dynamic) -->
+        <MenuItemComponent v-if="dashboardItem" :item="dashboardItem" />
 
-    <template v-if="['vertical', 'semibox', 'horizontal'].includes(layoutType)">
-      <ul class="navbar-nav h-100" id="navbar-nav">
-        <!-- Menu Title -->
-        <li class="menu-title">
-          <span>{{ t('admin.menuTitle') }}</span>
-        </li>
-
-        <!-- Auto-generated Menu Items -->
-        <li v-for="item in menuItems" :key="item.id" class="nav-item">
-          <!-- Parent with children -->
-          <template v-if="item.children && item.children.length > 0">
-            <BLink
-              class="nav-link menu-link"
-              :class="{ active: currentlyActivePath.includes(item.id) }"
-              role="button"
-              :aria-expanded="isExpanded(item.id)"
-              @click="toggleMenu(item.id, $event)"
-            >
-              <i v-if="item.icon" :class="item.icon"></i>
-              <span>{{ t(item.label) }}</span>
-              <span v-if="item.badge" class="badge ms-auto" :class="`bg-${item.badge.variant}`">
-                {{ t(item.badge.text) }}
-              </span>
-            </BLink>
-            <div 
-              class="collapse menu-dropdown" 
-              :class="{ show: isExpanded(item.id) }" 
-              :id="`sidebar${item.id}`"
-            >
-              <ul class="nav nav-sm flex-column">
-                <li v-for="child in item.children" :key="child.id" class="nav-item">
-                  <!-- Nested submenu (level 2) -->
-                  <template v-if="child.children && child.children.length > 0">
-                    <BLink
-                      class="nav-link"
-                      :class="{ active: currentlyActivePath.includes(child.id) }"
-                      role="button"
-                      :aria-expanded="isExpanded(child.id)"
-                      @click="toggleMenu(child.id, $event)"
-                    >
-                      {{ t(child.label) }}
-                    </BLink>
-                    <div 
-                      class="collapse menu-dropdown" 
-                      :class="{ show: isExpanded(child.id) }" 
-                      :id="`sidebar${child.id}`"
-                    >
-                      <ul class="nav nav-sm flex-column">
-                        <li v-for="subChild in child.children" :key="subChild.id" class="nav-item">
-                          <router-link 
-                            :to="subChild.to ?? '#'" 
-                            class="nav-link"
-                            :class="{ active: currentlyActivePath.includes(subChild.id) }"
-                          >
-                            {{ t(subChild.label) }}
-                            <span v-if="subChild.badge" class="badge badge-pill ms-1" :class="`bg-${subChild.badge.variant}`">
-                              {{ t(subChild.badge.text) }}
-                            </span>
-                          </router-link>
-                        </li>
-                      </ul>
-                    </div>
-                  </template>
-                  <!-- Direct link (level 1 child) -->
-                  <template v-else>
-                    <router-link 
-                      :to="child.to ?? '#'" 
-                      class="nav-link"
-                      :class="{ active: currentlyActivePath.includes(child.id) }"
-                    >
-                      {{ t(child.label) }}
-                      <span v-if="child.badge" class="badge badge-pill ms-1" :class="`bg-${child.badge.variant}`">
-                        {{ t(child.badge.text) }}
-                      </span>
-                    </router-link>
-                  </template>
-                </li>
-              </ul>
-            </div>
-          </template>
-          <!-- Direct link (no children) -->
-          <template v-else>
+        <!-- Fallback if dashboardItem missing (should not happen) -->
+        <li v-else class="nav-item">
             <router-link 
-              :to="item.to ?? '#'" 
-              class="nav-link menu-link"
-              :class="{ active: currentlyActivePath.includes(item.id) }"
+                to="/admin" 
+                class="nav-link menu-link" 
+                :class="{ active: route.path === '/admin' }"
+                @click="collapseAll"
             >
-              <i v-if="item.icon" :class="item.icon"></i>
-              <span>{{ t(item.label) }}</span>
-              <span v-if="item.badge" class="badge ms-auto" :class="`bg-${item.badge.variant}`">
-                {{ t(item.badge.text) }}
-              </span>
+                <i class="ri-dashboard-2-line"></i> <span>{{ t('menu.t-dashboards') }}</span>
             </router-link>
-          </template>
         </li>
-      </ul>
-    </template>
-  </BContainer>
+
+      <!-- Group: WORKPLACE -->
+      <li class="menu-title"><span>{{ t('menu.t-workplace') }}</span></li>
+      <MenuItemComponent v-for="item in groupedMenus.workplace" :key="item.id" :item="item" />
+
+      <!-- Group: HRM -->
+      <li class="menu-title"><span>{{ t('menu.t-hrm') }}</span></li>
+      <MenuItemComponent v-for="item in groupedMenus.hrm" :key="item.id" :item="item" />
+
+      <!-- Group: CRM -->
+      <li class="menu-title"><span>{{ t('menu.t-crm') }}</span></li>
+      <MenuItemComponent v-for="item in groupedMenus.crm" :key="item.id" :item="item" />
+
+      <!-- Group: FINANCE -->
+      <li class="menu-title"><span>{{ t('menu.t-finance') }}</span></li>
+      <MenuItemComponent v-for="item in groupedMenus.finance" :key="item.id" :item="item" />
+
+      <!-- Group: ADVANCE -->
+      <li class="menu-title"><span>{{ t('menu.t-advance') }}</span></li>
+      <MenuItemComponent v-for="item in groupedMenus.advance" :key="item.id" :item="item" />
+
+      <!-- Others -->
+       <template v-if="groupedMenus.other.length">
+          <li class="menu-title"><span>{{ t('menu.t-others') }}</span></li>
+          <MenuItemComponent v-for="item in groupedMenus.other" :key="item.id" :item="item" />
+      </template>
+
+    </ul>
+  </div>
 </template>
+
+<style scoped>
+.menu-content-wrapper {
+    /* Large padding bottom ensures the very last items can be scrolled into full view */
+    padding-bottom: 80px;
+}
+</style>

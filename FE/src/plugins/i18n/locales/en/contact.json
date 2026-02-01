@@ -1,0 +1,58 @@
+{
+  "title": "Contacts",
+  "subtitle": "Manage individual contacts",
+  "create": "Create Contact",
+  "search_placeholder": "Search contacts by name, email...",
+  "no_contacts": "No contacts found",
+  
+  "fields": {
+    "name": "Name",
+    "first_name": "First Name",
+    "last_name": "Last Name",
+    "title": "Title",
+    "account": "Account",
+    "role": "Role",
+    "email": "Email",
+    "phone": "Phone",
+    "mobile": "Mobile",
+    "department": "Department",
+    "is_primary": "Primary Contact",
+    "primary": "Primary",
+    "linkedin": "LinkedIn",
+    "communication_preferences": "Communication Preferences"
+  },
+  
+  "role": {
+    "decision_maker": "Decision Maker",
+    "decision_maker_desc": "Final decision authority",
+    "influencer": "Influencer",
+    "influencer_desc": "Influences decision",
+    "end_user": "End User",
+    "end_user_desc": "Uses the product/service",
+    "champion": "Champion",
+    "champion_desc": "Internal advocate",
+    "blocker": "Blocker",
+    "blocker_desc": "Opposes the deal"
+  },
+  
+  "comm": {
+    "email": "Email",
+    "phone": "Phone",
+    "sms": "SMS",
+    "whatsapp": "WhatsApp"
+  },
+  
+  "time": {
+    "morning": "Morning",
+    "afternoon": "Afternoon",
+    "evening": "Evening",
+    "anytime": "Anytime"
+  },
+  
+  "has_email": "Has Email",
+  "has_phone": "Has Phone",
+  
+  "bulk": {
+    "assign_role": "Assign Role"
+  }
+}

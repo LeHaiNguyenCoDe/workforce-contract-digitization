@@ -62,7 +62,7 @@ class ApiLogController extends Controller
             // Requests by hour
             $byHour = ApiLog::where('created_at', '>=', $since)
                 ->select(
-                    DB::raw('DATE_FORMAT(created_at, "%Y-%m-%d %H:00:00") as hour'),
+                    DB::raw("TO_CHAR(created_at, 'YYYY-MM-DD HH24:00:00') as hour"),
                     DB::raw('COUNT(*) as count'),
                     DB::raw('AVG(duration_ms) as avg_duration')
                 )

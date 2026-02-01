@@ -1,0 +1,58 @@
+{
+  "title": "連絡先",
+  "subtitle": "個人連絡先を管理",
+  "create": "連絡先作成",
+  "search_placeholder": "名前、メールで検索...",
+  "no_contacts": "連絡先が見つかりません",
+  
+  "fields": {
+    "name": "名前",
+    "first_name": "名",
+    "last_name": "姓",
+    "title": "役職",
+    "account": "アカウント",
+    "role": "役割",
+    "email": "メール",
+    "phone": "電話",
+    "mobile": "携帯電話",
+    "department": "部署",
+    "is_primary": "主要連絡先",
+    "primary": "主要",
+    "linkedin": "LinkedIn",
+    "communication_preferences": "コミュニケーション設定"
+  },
+  
+  "role": {
+    "decision_maker": "意思決定者",
+    "decision_maker_desc": "最終決定権限",
+    "influencer": "影響者",
+    "influencer_desc": "意思決定に影響",
+    "end_user": "エンドユーザー",
+    "end_user_desc": "製品/サービスを使用",
+    "champion": "チャンピオン",
+    "champion_desc": "社内支持者",
+    "blocker": "ブロッカー",
+    "blocker_desc": "取引に反対"
+  },
+  
+  "comm": {
+    "email": "メール",
+    "phone": "電話",
+    "sms": "SMS",
+    "whatsapp": "WhatsApp"
+  },
+  
+  "time": {
+    "morning": "午前",
+    "afternoon": "午後",
+    "evening": "夕方",
+    "anytime": "いつでも"
+  },
+  
+  "has_email": "メールあり",
+  "has_phone": "電話あり",
+  
+  "bulk": {
+    "assign_role": "役割を割り当て"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "title": "Bạn bè",
+  "add_friend": "Thêm bạn",
+  "friend_requests": "Lời mời kết bạn",
+  "pending": "Đang chờ",
+  "accept": "Chấp nhận",
+  "reject": "Từ chối",
+  "unfriend": "Hủy kết bạn",
+  "block": "Chặn",
+  "no_friends": "Chưa có bạn bè",
+  "search_friends": "Tìm kiếm bạn bè...",
+  "request_sent": "Đã gửi lời mời kết bạn",
+  "accepted_msg": "Đã chấp nhận lời mời",
+  "rejected_msg": "Đã từ chối lời mời",
+  "cancelled_msg": "Đã hủy lời mời",
+  "unfriended_msg": "Đã hủy kết bạn",
+  "blocked_msg": "Đã chặn người dùng",
+  "cannot_add_self": "Không thể tự kết bạn",
+  "already_friends": "Đã là bạn bè",
+  "request_pending": "Lời mời đang chờ"
+}

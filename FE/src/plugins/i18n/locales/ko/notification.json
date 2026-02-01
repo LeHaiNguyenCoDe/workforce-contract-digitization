@@ -1,0 +1,12 @@
+{
+  "title": "알림",
+  "mark_all_read": "모두 읽음으로 표시",
+  "empty": "알림이 없습니다",
+  "view_all": "모든 알림 보기",
+  "new_notification": "새로운 알림",
+  "friend_request": "{name}님이 친구 요청을 보냈습니다",
+  "friend_accepted": "{name}님이 친구 요청을 수락했습니다",
+  "new_message": "{name}님이 메시지를 보냈습니다",
+  "group_invite": "{name}님이 {group} 그룹에 초대했습니다",
+  "generic": "새로운 알림이 있습니다"
+}

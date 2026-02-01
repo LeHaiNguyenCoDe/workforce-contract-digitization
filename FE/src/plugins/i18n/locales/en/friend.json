@@ -1,0 +1,21 @@
+{
+  "title": "Friends",
+  "add_friend": "Add Friend",
+  "friend_requests": "Friend Requests",
+  "pending": "Pending",
+  "accept": "Accept",
+  "reject": "Reject",
+  "unfriend": "Unfriend",
+  "block": "Block",
+  "no_friends": "No friends yet",
+  "search_friends": "Search friends...",
+  "request_sent": "Friend request sent",
+  "accepted_msg": "Friend request accepted",
+  "rejected_msg": "Friend request rejected",
+  "cancelled_msg": "Friend request cancelled",
+  "unfriended_msg": "Unfriended",
+  "blocked_msg": "User blocked",
+  "cannot_add_self": "Cannot add yourself as friend",
+  "already_friends": "Already friends",
+  "request_pending": "Request already pending"
+}

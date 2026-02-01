@@ -1,0 +1,230 @@
+{
+  "t-menu": "メニュー",
+  "t-dashboards": "ダッシュボード",
+  "t-analytics": "分析",
+  "t-crm": "CRM",
+  "t-ecommerce": "Eコマース",
+  "t-crypto": "暗号資産",
+  "t-projects": "プロジェクト",
+  "t-nft": "NFT",
+  "t-job": "求人",
+  "t-apps": "アプリ",
+  "t-calendar": "カレンダー",
+  "t-chat": "チャット",
+  "t-email": "Eメール",
+  "t-products": "商品",
+  "t-orders": "注文",
+  "t-customers": "顧客",
+  "t-tasks": "タスク",
+  "t-contacts": "連絡先",
+  "t-invoices": "請求書",
+  "t-marketplace": "マーケットプレイス",
+  "t-file-manager": "ファイル管理",
+  "t-to-do": "ToDo",
+  "t-jobs": "求人一覧",
+  "t-pages": "ページ",
+  "t-authentication": "認証",
+  "t-logout": "ログアウト",
+  "t-profile": "プロフィール",
+  "t-settings": "設定",
+  "t-notifications": "通知",
+  "t-welcome": "ようこそ",
+  "t-messages": "メッセージ",
+  "t-taskboard": "タスクボード",
+  "t-search": "検索...",
+  "t-recent-searches": "最近の検索",
+  "t-analytics-dashboard": "分析ダッシュボード",
+  "t-help-center": "ヘルプセンター",
+  "t-account-settings": "アカウント設定",
+  "t-members": "メンバー",
+  "t-web-apps": "Webアプリ",
+  "t-view-all-apps": "すべてのアプリを表示",
+  "t-view-all-notifications": "すべての通知を表示",
+  "t-new-notifications": "新規",
+  "t-all": "すべて",
+  "t-admin": "管理者",
+  "t-workplace": "ワークプレイス",
+  "t-hrm": "人事管理",
+  "t-finance": "財務",
+  "t-advance": "高度な設定",
+  "t-others": "その他",
+  "admin": {
+    "users": "ユーザー",
+    "business_settings": {
+      "title": "ビジネス設定",
+      "general": "一般情報 & ロゴ",
+      "currencies": "通貨 & タイムゾーン",
+      "shipping": "配送パートナー",
+      "email": "メール設定",
+      "workflows": "承認ワークフロー"
+    },
+    "system_admin": {
+      "title": "システム管理",
+      "users": "ユーザー & 権限",
+      "modules": "モジュール管理 (Apps)",
+      "security": {
+        "title": "セキュリティ",
+        "2fa": "二要素認証 (2FA)",
+        "ip_whitelist": "IPホワイトリスト",
+        "audit_logs": "監査ログ"
+      },
+      "monitor": "システム監視"
+    },
+    "employees": {
+      "title": "従業員管理",
+      "hr_records": "従業員記録",
+      "user_accounts": "ユーザーアカウント",
+      "timekeeping": {
+        "title": "勤怠 & 休暇",
+        "leave": "休暇管理",
+        "benefits": "福利厚生 & 保険"
+      },
+      "payroll": {
+        "title": "給与計算",
+        "table": "給与テーブル",
+        "payslips": "給与明細",
+        "structure": "給与体系",
+        "advances": "給与前払い",
+        "tax_insurance": "税金 & 保険"
+      },
+      "performance": {
+        "title": "パフォーマンス評価",
+        "review_360": "360度評価",
+        "career_dev": "キャリア開発"
+      },
+      "schedule_tasks": "スケジュール & タスク",
+      "skills": {
+        "title": "スキル管理",
+        "tracking": "スキル追跡",
+        "assessment": "スキル評価"
+      }
+    },
+    "sales": {
+      "title": "販売",
+      "dashboard": "概要",
+      "quotations": "見積書",
+      "orders": "注文",
+      "invoices": "請求書",
+      "returns": "返品 (RMA)",
+      "warranties": "保証",
+      "reports": "販売レポート"
+    },
+    "marketing": {
+      "title": "マーケティング",
+      "campaigns": "キャンペーン",
+      "automations": "マーケティング自動化",
+      "analytics": "キャンペーン分析"
+    },
+    "purchasing": {
+      "title": "購買",
+      "suppliers": "サプライヤー",
+      "orders": "発注書"
+    },
+    "finance": {
+      "title": "財務",
+      "dashboard": "概要",
+      "receivables": "売掛金",
+      "payables": "買掛金",
+      "reports": "財務レポート",
+      "pnl_report": "損益計算書 (PnL)",
+      "forecasting": {
+        "title": "財務予測",
+        "revenue": "収益予測",
+        "expenses": "費用予測"
+      }
+    },
+    "crm": {
+      "title": "CRM",
+      "leads": "リード管理",
+      "customers": "顧客管理",
+      "customer_service": "カスタマーサービス",
+      "marketing_campaign": "マーケティングキャンペーン",
+      "marketing_automation": "マーケティング自動化",
+      "customer_analytics": "顧客分析",
+      "customer_management": {
+        "title": "顧客管理",
+        "customer_info": "顧客情報",
+        "segmentation": "顧客セグメンテーション",
+        "interaction_history": "対応履歴",
+        "support": "カスタマーサポート",
+        "reporting_analytics": "レポート & 分析"
+      },
+      "accounts": "企業アカウント",
+      "contacts": "連絡先"
+    },
+    "customers": {
+      "title": "顧客",
+      "list": "顧客一覧",
+      "reviews": "レビュー & フィードバック"
+    },
+    "calendar": {
+      "title": "カレンダー"
+    },
+    "catalog": {
+      "title": "商品管理",
+      "list": "全商品",
+      "categories": "カテゴリー",
+      "attributes": "商品属性",
+      "attribute_sets": "属性セット",
+      "product_info": "商品情報",
+      "pricing": "価格管理",
+      "status": "商品ステータス",
+      "history_trends": "履歴 & トレンド",
+      "promotions": "プロモーション & オファー"
+    },
+    "inventory": {
+      "title": "物流管理",
+      "receipts": "入庫",
+      "stocktakes": "棚卸し",
+      "batches": "バッチ",
+      "transfers": "移動",
+      "shipment": "出荷管理"
+    },
+    "tasks": {
+      "title": "タスク"
+    },
+    "chat": {
+      "title": "ディスカッション"
+    },
+    "workspace": {
+      "projects": {
+        "title": "プロジェクト管理",
+        "tasks": "タスク割り当て",
+        "progress": "進捗追跡",
+        "realtime": "リアルタイム管理"
+      },
+      "collaboration": {
+        "title": "チームコラボレーション",
+        "documents": "ドキュメント共有",
+        "notes": "ノート & コメント"
+      }
+    },
+    "dashboard": {
+      "title": "ダッシュボード",
+      "personalize": "ダッシュボードのカスタマイズ",
+      "analytics": "分析 & 予測",
+      "notifications": "通知 & アラート"
+    }
+  },
+  "Dashboard": "ダッシュボード",
+  "Đơn hàng": "注文",
+  "Trả hàng/RMA": "返品/RMA",
+  "Khách hàng": "顧客",
+  "Sản phẩm": "商品",
+  "Danh mục": "カテゴリー",
+  "Quản lý kho": "倉庫管理",
+  "Nhà cung cấp": "サプライヤー",
+  "Tài chính": "財務",
+  "Phải thu": "売掛金",
+  "Phải trả": "買掛金",
+  "Hạng thành viên": "会員ランク",
+  "Khuyến mãi": "プロモーション",
+  "Điểm thưởng": "リワードポイント",
+  "Bài viết": "記事",
+  "Báo cáo": "レポート",
+  "Nhân sự": "人事",
+  "Phân quyền": "権限",
+  "Chi nhánh/Kho": "支店/倉庫",
+  "Cài đặt hệ thống": "システム設定",
+  "Nhật ký hệ thống": "システムログ"
+}

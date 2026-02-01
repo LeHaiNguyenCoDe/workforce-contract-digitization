@@ -1,0 +1,232 @@
+{
+  "t-menu": "Danh mục",
+  "t-dashboards": "Bảng điều khiển",
+  "t-analytics": "Phân tích",
+  "t-crm": "CRM",
+  "t-ecommerce": "Thương mại điện tử",
+  "t-crypto": "Tiền điện tử",
+  "t-projects": "Dự án",
+  "t-nft": "NFT",
+  "t-job": "Việc làm",
+  "t-apps": "Ứng dụng",
+  "t-calendar": "Lịch",
+  "t-chat": "Trò chuyện",
+  "t-email": "Email",
+  "t-products": "Sản phẩm",
+  "t-orders": "Đơn hàng",
+  "t-customers": "Khách hàng",
+  "t-tasks": "Công việc",
+  "t-contacts": "Liên hệ",
+  "t-invoices": "Hóa đơn",
+  "t-marketplace": "Thị trường",
+  "t-file-manager": "Quản lý tệp",
+  "t-to-do": "Việc cần làm",
+  "t-jobs": "Việc làm",
+  "t-pages": "Trang",
+  "t-authentication": "Xác thực",
+  "t-logout": "Đăng xuất",
+  "t-profile": "Hồ sơ",
+  "t-settings": "Cài đặt",
+  "t-notifications": "Thông báo",
+  "t-welcome": "Chào mừng",
+  "t-messages": "Tin nhắn",
+  "t-taskboard": "Bảng công việc",
+  "t-search": "Tìm kiếm...",
+  "t-recent-searches": "Tìm kiếm gần đây",
+  "t-analytics-dashboard": "Bảng điều khiển phân tích",
+  "t-help-center": "Trung tâm hỗ trợ",
+  "t-account-settings": "Cài đặt tài khoản",
+  "t-members": "Thành viên",
+  "t-web-apps": "Ứng dụng Web",
+  "t-view-all-apps": "Xem tất cả ứng dụng",
+  "t-view-all-notifications": "Xem tất cả thông báo",
+  "t-new-notifications": "Mới",
+  "t-all": "Tất cả",
+  "t-admin": "Quản trị viên",
+  "t-workplace": "Không gian làm việc",
+  "t-hrm": "Quản lý nhân viên",
+  "t-finance": "Tài chính",
+  "t-advance": "Cấu hình nâng cao",
+  "t-others": "Khác",
+  "admin": {
+
+    "users": "Người dùng",
+    "business_settings": {
+      "title": "Thiết lập Doanh nghiệp",
+      "general": "Thông tin chung & Logo",
+      "currencies": "Tiền tệ & Múi giờ",
+      "shipping": "Đối tác vận chuyển",
+      "email": "Cấu hình Email",
+      "workflows": "Quy trình phê duyệt"
+    },
+    "system_admin": {
+      "title": "Quản trị Hệ thống",
+      "users": "Người dùng & Phân quyền",
+      "modules": "Quản lý Module (Apps)",
+      "security": {
+        "title": "An ninh & Bảo mật",
+        "2fa": "Xác thực hai yếu tố (2FA)",
+        "ip_whitelist": "Danh sách IP cho phép",
+        "audit_logs": "Nhật ký hoạt động"
+      },
+      "monitor": "Giám sát hệ thống"
+    },
+    "employees": {
+      "title": "Quản lý Nhân viên",
+      "hr_records": "Quản lý hồ sơ nhân viên",
+      "user_accounts": "Quản lý tài khoản người dùng",
+      "timekeeping": {
+        "title": "Chấm công & Nghỉ phép",
+        "leave": "Nghỉ phép có lương và không lương",
+        "benefits": "Phúc lợi và bảo hiểm"
+      },
+      "payroll": {
+        "title": "Bảng lương",
+        "table": "Bảng tính lương",
+        "payslips": "Phiếu lương",
+        "structure": "Cấu hình lương",
+        "advances": "Tạm ứng lương",
+        "tax_insurance": "Thuế & Bảo hiểm"
+      },
+      "performance": {
+        "title": "Đánh giá hiệu suất",
+        "review_360": "Đánh giá 360 độ",
+        "career_dev": "Công cụ phát triển nghề nghiệp"
+      },
+      "schedule_tasks": "Lịch làm việc và công việc",
+      "skills": {
+        "title": "Quản lý Kỹ năng",
+        "tracking": "Theo dõi kỹ năng",
+        "assessment": "Hệ thống đánh giá kỹ năng"
+      }
+    },
+    "sales": {
+      "title": "Bán hàng",
+      "dashboard": "Tổng quan",
+      "quotations": "Báo giá",
+      "orders": "Đơn hàng",
+      "invoices": "Hóa đơn",
+      "returns": "Trả hàng",
+      "warranties": "Bảo hành",
+      "reports": "Báo cáo bán hàng"
+    },
+    "marketing": {
+      "title": "Marketing",
+      "campaigns": "Chiến dịch",
+      "automations": "Tự động hóa marketing",
+      "analytics": "Phân tích hiệu quả chiến dịch"
+    },
+    "purchasing": {
+      "title": "Mua hàng",
+      "suppliers": "Nhà cung cấp",
+      "orders": "Đơn mua hàng"
+    },
+    "finance": {
+      "title": "Tài chính",
+      "dashboard": "Tổng quan",
+      "receivables": "Công nợ phải thu",
+      "payables": "Công nợ phải trả",
+      "reports": "Báo cáo tài chính",
+      "pnl_report": "Báo cáo lợi nhuận",
+      "forecasting": {
+        "title": "Dự báo tài chính",
+        "revenue": "Dự báo doanh thu",
+        "expenses": "Dự báo chi phí"
+      }
+    },
+    "crm": {
+      "title": "CRM",
+      "leads": "Quản lý Leads",
+      "customers": "Quản lý Customers",
+      "customer_service": "Chăm sóc khách hàng",
+      "marketing_campaign": "Chiến dịch Marketing",
+      "marketing_automation": "Tự động hóa Marketing",
+      "customer_analytics": "Phân tích dữ liệu khách hàng",
+      "customer_management": {
+        "title": "Quản lý khách hàng",
+        "customer_info": "Thông tin khách hàng",
+        "segmentation": "Phân loại khách hàng",
+        "interaction_history": "Lịch sử tương tác",
+        "support": "Hỗ trợ khách hàng",
+        "reporting_analytics": "Báo cáo & Phân tích"
+      },
+      "accounts": "Tài khoản công ty",
+      "contacts": "Liên hệ"
+    },
+    "customers": {
+      "title": "Khách hàng",
+      "list": "Danh sách khách hàng",
+      "reviews": "Đánh giá & Phản hồi"
+    },
+    "calendar": {
+      "title": "Lịch biểu"
+    },
+    "catalog": {
+      "title": "Sản phẩm",
+      "list": "Tất cả sản phẩm",
+      "categories": "Danh mục sản phẩm",
+      "attributes": "Thuộc tính sản phẩm",
+      "attribute_sets": "Bộ thuộc tính",
+      "product_info": "Thông tin chi tiết sản phẩm",
+      "pricing": "Quản lý giá sản phẩm",
+      "status": "Tình trạng sản phẩm",
+      "history_trends": "Lịch sử & Xu hướng sản phẩm",
+      "promotions": "Quản lý khuyến mãi và ưu đãi"
+    },
+    "inventory": {
+      "title": "Kho vận",
+      "receipts": "Nhập kho",
+      "stocktakes": "Kiểm kê hàng hóa",
+      "batches": "Lô hàng",
+      "transfers": "Chuyển kho",
+      "shipment": "Quản lý lô hàng"
+    },
+    "tasks": {
+      "title": "Công việc"
+    },
+    "chat": {
+      "title": "Thảo luận"
+    },
+    "workspace": {
+      "projects": {
+        "title": "Quản lý Dự án",
+        "tasks": "Phân công công việc",
+        "progress": "Theo dõi tiến độ",
+        "realtime": "Quản lý thời gian thực"
+      },
+      "collaboration": {
+        "title": "Cộng tác trong nhóm",
+        "documents": "Chia sẻ tài liệu",
+        "notes": "Ghi chú & Bình luận"
+      }
+    },
+    "dashboard": {
+      "title": "Bảng điều khiển",
+      "overview": "Tổng quan",
+      "personalize": "Cá nhân hóa Dashboard",
+      "analytics": "Phân tích Dự báo",
+      "notifications": "Thông báo & Cảnh báo"
+    }
+  },
+  "Dashboard": "Bảng điều khiển",
+  "Đơn hàng": "Đơn hàng",
+  "Trả hàng/RMA": "Trả hàng/RMA",
+  "Khách hàng": "Khách hàng",
+  "Sản phẩm": "Sản phẩm",
+  "Danh mục": "Danh mục",
+  "Quản lý kho": "Quản lý kho",
+  "Nhà cung cấp": "Nhà cung cấp",
+  "Tài chính": "Tài chính",
+  "Phải thu": "Phải thu",
+  "Phải trả": "Phải trả",
+  "Hạng thành viên": "Hạng thành viên",
+  "Khuyến mãi": "Khuyến mãi",
+  "Điểm thưởng": "Điểm thưởng",
+  "Bài viết": "Bài viết",
+  "Báo cáo": "Báo cáo",
+  "Nhân sự": "Nhân sự",
+  "Phân quyền": "Phân quyền",
+  "Chi nhánh/Kho": "Chi nhánh/Kho",
+  "Cài đặt hệ thống": "Cài đặt hệ thống",
+  "Nhật ký hệ thống": "Nhật ký hệ thống"
+}

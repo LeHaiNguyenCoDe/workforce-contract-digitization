@@ -1,0 +1,55 @@
+{
+  "title": "リード",
+  "subtitle": "潜在顧客を管理",
+  "create": "リードを作成",
+  "search_placeholder": "名前、会社、メールで検索...",
+  "no_leads": "リードが見つかりません",
+  "convert_lead": "リードを変換",
+  "converting": "変換中",
+  "conversion_options": "変換オプション",
+  "create_account": "アカウントを作成",
+  "create_contact": "連絡先を作成",
+  "create_opportunity": "商談を作成",
+  "status_after_conversion": "変換後のステータス",
+  "convert": "変換",
+  
+  "fields": {
+    "name": "名前",
+    "company_name": "会社名",
+    "title": "役職",
+    "email": "メール",
+    "phone": "電話",
+    "source": "ソース",
+    "status": "ステータス",
+    "score": "スコア",
+    "estimated_value": "推定価値",
+    "industry": "業界",
+    "assigned_to": "担当者"
+  },
+  
+  "source": {
+    "website": "ウェブサイト",
+    "referral": "紹介",
+    "social_media": "ソーシャルメディア",
+    "email_campaign": "メールキャンペーン",
+    "cold_call": "コールドコール",
+    "trade_show": "展示会",
+    "partner": "パートナー",
+    "other": "その他"
+  },
+  
+  "status": {
+    "new": "新規",
+    "contacted": "連絡済み",
+    "qualified": "適格",
+    "unqualified": "不適格",
+    "converted": "変換済み",
+    "lost": "失注"
+  },
+  
+  "bulk": {
+    "assign": "担当者を割り当て",
+    "update_status": "ステータスを更新",
+    "update_source": "ソースを更新"
+  }
+}

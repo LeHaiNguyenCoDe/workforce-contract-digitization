@@ -8,14 +8,9 @@ import simplebar from "simplebar-vue";
 import { useI18n } from 'vue-i18n';
 
 import flagUs from "@/assets/theme/images/flags/us.svg";
-import flagSpain from "@/assets/theme/images/flags/spain.svg";
-import flagGermany from "@/assets/theme/images/flags/germany.svg";
-import flagItaly from "@/assets/theme/images/flags/italy.svg";
-import flagRussia from "@/assets/theme/images/flags/russia.svg";
-import flagChina from "@/assets/theme/images/flags/china.svg";
-import flagFrench from "@/assets/theme/images/flags/french.svg";
-import flagAe from "@/assets/theme/images/flags/ae.svg";
-import flagVi from "@/assets/theme/images/flags/vi.svg";
+import flagVn from "@/assets/theme/images/flags/vn.svg";
+import flagJp from "@/assets/theme/images/flags/jp.svg";
+import flagKr from "@/assets/theme/images/flags/kr.svg";
 import { setLocale, type Locale } from '@/plugins/i18n';
 
 const { t, locale } = useI18n();
@@ -58,7 +53,7 @@ const handleLogout = async () => {
 
 const languages = ref([
   {
-    flag: flagVi,
+    flag: flagVn,
     language: "vi",
     title: "Tiếng Việt",
   },
@@ -68,39 +63,14 @@ const languages = ref([
     title: "English",
   },
   {
-    flag: flagSpain,
-    language: "es",
-    title: "Española",
+    flag: flagJp,
+    language: "ja",
+    title: "日本語",
   },
   {
-    flag: flagGermany,
-    language: "de",
-    title: "Deutsche",
-  },
-  {
-    flag: flagItaly,
-    language: "it",
-    title: "italiana",
-  },
-  {
-    flag: flagRussia,
-    language: "ru",
-    title: "русский",
-  },
-  {
-    flag: flagChina,
-    language: "zh",
-    title: "中國人",
-  },
-  {
-    flag: flagFrench,
-    language: "fr",
-    title: "Français",
-  },
-  {
-    flag: flagAe,
-    language: "ar",
-    title: "Arabic",
+    flag: flagKr,
+    language: "ko",
+    title: "한국어",
   },
 ]);
 
@@ -251,7 +221,7 @@ onMounted(() => {
                 <img src="@/assets/theme/images/logo-sm.png" alt="" height="22" />
               </span>
               <span class="logo-lg">
-                <img src="@/assets/theme/images/logo-dark.png" alt="" height="10" style="width: 70px !important;filter: url(#remove-white-bg);" />
+                <img src="@/assets/theme/images/logo-dark.png" alt="" height="30" />
               </span>
             </router-link>
 
@@ -260,7 +230,7 @@ onMounted(() => {
                 <img src="@/assets/theme/images/logo-sm.png" alt="" height="22" />
               </span>
               <span class="logo-lg">
-                <img src="@/assets/theme/images/logo-light.png" alt="" height="10" style="width: 70px !important;filter: url(#remove-white-bg);" />
+                <img src="@/assets/theme/images/logo-light.png" alt="" height="30" />
               </span>
             </router-link>
           </div>
@@ -277,7 +247,7 @@ onMounted(() => {
           <!-- App Search-->
           <form class="app-search d-none d-md-block">
             <div class="position-relative">
-              <input type="text" class="form-control" :placeholder="t('t-search')" autocomplete="off" id="search-options"
+              <input type="text" class="form-control" :placeholder="t('menu.t-search')" autocomplete="off" id="search-options"
                 value="" />
               <span class="mdi mdi-magnify search-widget-icon"></span>
               <span class="mdi mdi-close-circle search-widget-icon search-widget-icon-close d-none"
@@ -287,7 +257,7 @@ onMounted(() => {
               <simplebar data-simplebar style="max-height: 320px">
                 <div class="dropdown-header">
                   <h6 class="text-overflow text-muted mb-0 text-uppercase">
-                    {{ t('t-recent-searches') }}
+                    {{ t('menu.t-recent-searches') }}
                   </h6>
                 </div>
 
@@ -299,28 +269,28 @@ onMounted(() => {
                 </div>
                 <div class="dropdown-header mt-2">
                   <h6 class="text-overflow text-muted mb-1 text-uppercase">
-                    {{ t('t-pages') }}
+                    {{ t('menu.t-pages') }}
                   </h6>
                 </div>
 
                 <BLink href="javascript:void(0);" class="dropdown-item notify-item">
                   <i class=" ri-bubble-chart-line align-middle fs-18 text-muted me-2"></i>
-                  <span>{{ t('t-analytics-dashboard') }}</span>
+                  <span>{{ t('menu.t-analytics-dashboard') }}</span>
                 </BLink>
 
                 <BLink href="javascript:void(0);" class="dropdown-item notify-item">
                   <i class="ri-lifebuoy-line align-middle fs-18 text-muted me-2"></i>
-                  <span>{{ t('t-help-center') }}</span>
+                  <span>{{ t('menu.t-help-center') }}</span>
                 </BLink>
 
                 <BLink href="javascript:void(0);" class="dropdown-item notify-item">
                   <i class=" ri-user-settings-line align-middle fs-18 text-muted me-2"></i>
-                  <span>{{ t('t-account-settings') }}</span>
+                  <span>{{ t('menu.t-account-settings') }}</span>
                 </BLink>
 
                 <div class="dropdown-header mt-2">
                   <h6 class="text-overflow text-muted mb-2 text-uppercase">
-                    {{ t('t-members') }}
+                    {{ t('menu.t-members') }}
                   </h6>
                 </div>
 
@@ -366,7 +336,7 @@ onMounted(() => {
               <form class="p-3">
                 <div class="form-group m-0">
                   <div class="input-group">
-                    <input type="text" class="form-control" :placeholder="t('t-search')" aria-label="Recipient's username" />
+                    <input type="text" class="form-control" :placeholder="t('menu.t-search')" aria-label="Recipient's username" />
                     <BButton variant="primary" type="submit">
                       <i class="mdi mdi-magnify"></i>
                     </BButton>
@@ -398,11 +368,11 @@ onMounted(() => {
             <div class="p-3 border-top-0 dropdown-head border-start-0 border-end-0 border-bottom border dropdown-menu-lg">
               <BRow class="align-items-center">
                 <BCol>
-                  <h6 class="m-0 fw-semibold fs-15">{{ t('t-web-apps') }}</h6>
+                  <h6 class="m-0 fw-semibold fs-15">{{ t('menu.t-web-apps') }}</h6>
                 </BCol>
                 <BCol cols="auto">
                   <BLink href="#!" class="btn btn-sm btn-soft-primary">
-                    {{ t('t-view-all-apps') }}
+                    {{ t('menu.t-view-all-apps') }}
                     <i class="ri-arrow-right-s-line align-middle"></i>
                   </BLink>
                 </BCol>
@@ -488,17 +458,17 @@ onMounted(() => {
                 <BRow class="align-items-center">
                   <BCol>
                     <h6 class="m-0 fs-16 fw-semibold text-white">
-                      {{ t('t-notifications') }}
+                      {{ t('menu.t-notifications') }}
                     </h6>
                   </BCol>
                   <BCol cols="auto" class="dropdown-tabs">
-                    <BBadge variant="light" class="bg-light text-body fs-13"> 4 {{ t('t-new-notifications') }}</BBadge>
+                    <BBadge variant="light" class="bg-light text-body fs-13"> 4 {{ t('menu.t-new-notifications') }}</BBadge>
                   </BCol>
                 </BRow>
               </div>
             </div>
             <BTabs nav-class="dropdown-tabs nav-tab-custom bg-primary px-2 pt-2">
-              <BTab :title="` ${t('t-all')} (4) ` " class="tab-pane fade py-2 ps-2 show" id="all-noti-tab" role="tabpanel">
+              <BTab :title="` ${t('menu.t-all')} (4) ` " class="tab-pane fade py-2 ps-2 show" id="all-noti-tab" role="tabpanel">
                 <simplebar data-simplebar style="max-height: 300px" class="pe-2">
                   <div class="text-reset notification-item d-block dropdown-item position-relative">
                     <div class="d-flex">
@@ -602,14 +572,14 @@ onMounted(() => {
 
                   <div class="my-3 text-center">
                     <BButton type="button" variant="success">
-                      {{ t('t-view-all-notifications') }}
+                      {{ t('menu.t-view-all-notifications') }}
                       <i class="ri-arrow-right-line align-middle"></i>
                     </BButton>
                   </div>
                 </simplebar>
               </BTab>
 
-              <BTab :title="t('t-messages')" class="tab-pane fade py-2 ps-2" id="messages-tab" role="tabpanel"
+              <BTab :title="t('menu.t-messages')" class="tab-pane fade py-2 ps-2" id="messages-tab" role="tabpanel"
                 aria-labelledby="messages-tab">
                 <simplebar data-simplebar style="max-height: 300px" class="pe-2">
                   <div class="text-reset notification-item d-block dropdown-item">
@@ -763,27 +733,27 @@ onMounted(() => {
                 </span>
               </span>
             </template>
-            <h6 class="dropdown-header">{{ t('t-welcome') }}, {{ userName }}!</h6>
+            <h6 class="dropdown-header">{{ t('menu.t-welcome') }}, {{ userName }}!</h6>
             <router-link class="dropdown-item" to="/admin/profile">
               <i class="mdi mdi-account-circle text-muted fs-16 align-middle me-1"></i>
-              <span class="align-middle">{{ t('t-profile') }}</span>
+              <span class="align-middle">{{ t('menu.t-profile') }}</span>
             </router-link>
             <router-link class="dropdown-item" to="/admin/chat">
               <i class="mdi mdi-message-text-outline text-muted fs-16 align-middle me-1"></i>
-              <span class="align-middle">{{ t('t-messages') }}</span>
+              <span class="align-middle">{{ t('menu.t-messages') }}</span>
             </router-link>
             <router-link class="dropdown-item" to="/admin/tasks">
               <i class="mdi mdi-calendar-check-outline text-muted fs-16 align-middle me-1"></i>
-              <span class="align-middle">{{ t('t-taskboard') }}</span>
+              <span class="align-middle">{{ t('menu.t-taskboard') }}</span>
             </router-link>
             <div class="dropdown-divider"></div>
             <router-link class="dropdown-item" to="/admin/settings">
               <i class="mdi mdi-cog-outline text-muted fs-16 align-middle me-1"></i>
-              <span class="align-middle">{{ t('t-settings') }}</span>
+              <span class="align-middle">{{ t('menu.t-settings') }}</span>
             </router-link>
             <BLink class="dropdown-item" @click="handleLogout">
               <i class="mdi mdi-logout text-muted fs-16 align-middle me-1"></i>
-              <span class="align-middle">{{ t('t-logout') }}</span>
+              <span class="align-middle">{{ t('menu.t-logout') }}</span>
             </BLink>
           </BDropdown>
         </div>

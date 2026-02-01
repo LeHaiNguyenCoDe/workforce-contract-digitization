@@ -50,14 +50,14 @@ $modules = [
     'users' => [
         'controller' => UserController::class,
         'resource' => true,
-        'custom' => function() {
+        'custom' => function () {
             Route::get('{user}/orders', [UserController::class, 'orders']);
         }
     ],
     'products' => [
         'controller' => ProductController::class,
         'resource' => true,
-        'custom' => function() {
+        'custom' => function () {
             Route::post('{product}/images', [ProductController::class, 'addImage']);
             Route::delete('{product}/images/{image}', [ProductController::class, 'removeImage']);
             Route::post('{product}/variants', [ProductController::class, 'addVariant']);
@@ -68,7 +68,7 @@ $modules = [
     'categories' => ['controller' => CategoryController::class, 'resource' => true],
     'customers' => [
         'controller' => UserController::class, // Re-use UserController for customer logic if needed, or create CustomerController
-        'custom' => function() {
+        'custom' => function () {
             Route::get('{id}/points', [PointController::class, 'show']);
             Route::get('{id}/points/transactions', [PointController::class, 'transactions']);
             Route::post('{id}/points/redeem', [PointController::class, 'redeem']);
@@ -77,7 +77,7 @@ $modules = [
     ],
     'orders' => [
         'controller' => OrderController::class,
-        'custom' => function() {
+        'custom' => function () {
             Route::get('/', [OrderController::class, 'index']);
             Route::get('{order}', [OrderController::class, 'show']);
             Route::put('{order}/status', [OrderController::class, 'updateStatus']);
@@ -92,7 +92,7 @@ $modules = [
     ],
     'finance' => [
         'controller' => FinanceController::class,
-        'custom' => function() {
+        'custom' => function () {
             Route::get('funds', [FinanceController::class, 'getFunds']);
             Route::get('transactions', [FinanceController::class, 'getTransactions']);
             Route::post('transactions', [FinanceController::class, 'createTransaction']);
@@ -101,7 +101,7 @@ $modules = [
     ],
     'debts' => [
         'controller' => DebtController::class,
-        'custom' => function() {
+        'custom' => function () {
             Route::get('receivables', [DebtController::class, 'getReceivables']);
             Route::get('receivables/summary', [DebtController::class, 'getReceivableSummary']);
             Route::post('receivables/{receivable}/pay', [DebtController::class, 'payReceivable']);
@@ -113,7 +113,7 @@ $modules = [
     'promotions' => [
         'controller' => PromotionController::class,
         'resource' => true,
-        'custom' => function() {
+        'custom' => function () {
             Route::post('{promotion}/items', [PromotionController::class, 'addItem']);
             Route::delete('{promotion}/items/{item}', [PromotionController::class, 'removeItem']);
         }
@@ -121,33 +121,33 @@ $modules = [
     'warehouses' => [
         'controller' => WarehouseController::class,
         'resource' => true,
-        'custom' => function() {
+        'custom' => function () {
             Route::get('dashboard-stats', [WarehouseController::class, 'dashboardStats']);
-            
+
             // Sub-modules within warehouses
             $sub = ['inbound-receipts', 'inbound-batches', 'quality-checks', 'outbound-receipts'];
-            foreach($sub as $s) {
-                Route::prefix($s)->group(function() use ($s) {
+            foreach ($sub as $s) {
+                Route::prefix($s)->group(function () use ($s) {
                     $method = \Str::camel($s);
                     Route::get('/', [WarehouseController::class, $method]);
-                    if($s === 'inbound-receipts') {
+                    if ($s === 'inbound-receipts') {
                         Route::post('/', [WarehouseController::class, 'createInboundReceipt']);
                         Route::put('{id}', [WarehouseController::class, 'updateInboundReceipt']);
                         Route::post('{id}/approve', [WarehouseController::class, 'approveInboundReceipt']);
                         Route::post('{id}/cancel', [WarehouseController::class, 'cancelInboundReceipt']);
                         Route::delete('{id}', [WarehouseController::class, 'deleteInboundReceipt']);
                     }
-                    if($s === 'inbound-batches') {
+                    if ($s === 'inbound-batches') {
                         Route::post('/', [WarehouseController::class, 'createInboundBatch']);
                         Route::get('{id}', [WarehouseController::class, 'showInboundBatch']);
                         Route::post('{id}/receive', [WarehouseController::class, 'receiveInboundBatch']);
                     }
-                    if($s === 'quality-checks') {
+                    if ($s === 'quality-checks') {
                         Route::post('/', [WarehouseController::class, 'createQualityCheck']);
                         Route::put('{id}', [WarehouseController::class, 'updateQualityCheck']);
                         Route::delete('{id}', [WarehouseController::class, 'deleteQualityCheck']);
                     }
-                    if($s === 'outbound-receipts') {
+                    if ($s === 'outbound-receipts') {
                         Route::post('/', [WarehouseController::class, 'createOutboundReceipt']);
                         Route::put('{id}', [WarehouseController::class, 'updateOutboundReceipt']);
                         Route::post('{id}/approve', [WarehouseController::class, 'approveOutboundReceipt']);
@@ -167,7 +167,7 @@ $modules = [
     ],
     'batches' => [
         'controller' => BatchController::class,
-        'custom' => function() {
+        'custom' => function () {
             Route::get('expiring-soon', [BatchController::class, 'expiringSoon']);
             Route::get('product/{productId}', [BatchController::class, 'getProductBatches']);
             Route::apiResource('/', BatchController::class)->parameters(['' => 'id']);
@@ -175,7 +175,7 @@ $modules = [
     ],
     'stocktakes' => [
         'controller' => StocktakeController::class,
-        'custom' => function() {
+        'custom' => function () {
             Route::apiResource('/', StocktakeController::class)->only(['index', 'store', 'show', 'destroy'])->parameters(['' => 'id']);
             Route::post('{id}/start', [StocktakeController::class, 'start']);
             Route::put('{id}/items', [StocktakeController::class, 'updateItems']);
@@ -186,7 +186,7 @@ $modules = [
     ],
     'inventory' => [
         'controller' => InventoryAlertController::class,
-        'custom' => function() {
+        'custom' => function () {
             Route::get('settings', [InventoryAlertController::class, 'settings']);
             Route::post('settings', [InventoryAlertController::class, 'saveSetting']);
             Route::delete('settings/{id}', [InventoryAlertController::class, 'deleteSetting']);
@@ -197,7 +197,7 @@ $modules = [
     ],
     'purchase-requests' => [
         'controller' => PurchaseRequestController::class,
-        'custom' => function() {
+        'custom' => function () {
             Route::get('summary', [PurchaseRequestController::class, 'summary']);
             Route::apiResource('/', PurchaseRequestController::class)->parameters(['' => 'id']);
             Route::post('{id}/approve', [PurchaseRequestController::class, 'approve']);
@@ -209,7 +209,7 @@ $modules = [
     ],
     'transfers' => [
         'controller' => TransferController::class,
-        'custom' => function() {
+        'custom' => function () {
             Route::apiResource('/', TransferController::class)->except(['update'])->parameters(['' => 'id']);
             Route::post('{id}/ship', [TransferController::class, 'ship']);
             Route::post('{id}/receive', [TransferController::class, 'receive']);
@@ -218,7 +218,7 @@ $modules = [
     ],
     'expenses' => [
         'controller' => ExpenseController::class,
-        'custom' => function() {
+        'custom' => function () {
             Route::get('categories', [ExpenseController::class, 'categories']);
             Route::post('categories', [ExpenseController::class, 'createCategory']);
             Route::put('categories/{id}', [ExpenseController::class, 'updateCategory']);
@@ -229,7 +229,7 @@ $modules = [
     ],
     'reports' => [
         'controller' => ReportController::class,
-        'custom' => function() {
+        'custom' => function () {
             Route::get('dashboard', [ReportController::class, 'dashboardAnalytics']);
             Route::get('pnl', [ReportController::class, 'pnl']);
             Route::get('sales', [ReportController::class, 'sales']);
@@ -238,7 +238,7 @@ $modules = [
     ],
     'cod-reconciliations' => [
         'controller' => CodReconciliationController::class,
-        'custom' => function() {
+        'custom' => function () {
             Route::get('shipping-partners', [CodReconciliationController::class, 'shippingPartners']);
             Route::apiResource('/', CodReconciliationController::class)->except(['update'])->parameters(['' => 'id']);
             Route::put('{id}/items', [CodReconciliationController::class, 'updateItems']);
@@ -247,7 +247,7 @@ $modules = [
     ],
     'returns' => [
         'controller' => ReturnController::class,
-        'custom' => function() {
+        'custom' => function () {
             Route::apiResource('/', ReturnController::class)->only(['index', 'store', 'show'])->parameters(['' => 'id']);
             Route::post('{id}/approve', [ReturnController::class, 'approve']);
             Route::post('{id}/reject', [ReturnController::class, 'reject']);
@@ -258,7 +258,7 @@ $modules = [
     ],
     'membership' => [
         'controller' => MembershipController::class,
-        'custom' => function() {
+        'custom' => function () {
             Route::get('tiers', [MembershipController::class, 'tiers']);
             Route::post('tiers', [MembershipController::class, 'createTier']);
             Route::put('tiers/{id}', [MembershipController::class, 'updateTier']);
@@ -271,7 +271,7 @@ $modules = [
     ],
     'automations' => [
         'controller' => AutomationController::class,
-        'custom' => function() {
+        'custom' => function () {
             Route::get('/', [AutomationController::class, 'index']);
             Route::post('/', [AutomationController::class, 'store']);
             Route::put('{id}', [AutomationController::class, 'update']);
@@ -283,14 +283,14 @@ $modules = [
     'articles' => [
         'controller' => ArticleController::class,
         'resource' => true,
-        'custom' => function() {
+        'custom' => function () {
             Route::post('{article}/publish', [ArticleController::class, 'publish']);
             Route::post('{article}/unpublish', [ArticleController::class, 'unpublish']);
         }
     ],
     'reviews' => [
         'controller' => ReviewController::class,
-        'custom' => function() {
+        'custom' => function () {
             Route::get('/', [ReviewController::class, 'getAllReviews']);
             Route::get('{review}', [ReviewController::class, 'showReview']);
             Route::put('{review}/approve', [ReviewController::class, 'approve']);
@@ -300,7 +300,7 @@ $modules = [
     ],
     'translate' => [
         'controller' => TranslationController::class,
-        'custom' => function() {
+        'custom' => function () {
             Route::post('/', [TranslationController::class, 'translate']);
             Route::get('/', [TranslationController::class, 'getTranslation']);
             Route::post('/batch', [TranslationController::class, 'translateBatch']);
@@ -309,7 +309,7 @@ $modules = [
     ],
     'settings' => [
         'controller' => SettingsController::class,
-        'custom' => function() {
+        'custom' => function () {
             Route::get('/', [SettingsController::class, 'index']);
             Route::get('{group}', [SettingsController::class, 'getByGroup']);
             Route::put('{group}', [SettingsController::class, 'update']);
@@ -320,7 +320,7 @@ $modules = [
         'controller' => QuotationController::class,
         'resource' => true,
         'except' => ['update'], // define custom update below
-        'custom' => function() {
+        'custom' => function () {
             Route::put('{id}', [QuotationController::class, 'update']);
             Route::post('{id}/send', [QuotationController::class, 'send']);
             Route::post('{id}/convert', [QuotationController::class, 'convertToOrder']);
@@ -328,8 +328,8 @@ $modules = [
     ],
     'shipping' => [
         'controller' => ShippingController::class,
-        'custom' => function() {
-            Route::prefix('partners')->group(function() {
+        'custom' => function () {
+            Route::prefix('partners')->group(function () {
                 Route::get('/', [ShippingController::class, 'index']);
                 Route::post('/', [ShippingController::class, 'store']);
                 Route::get('{id}', [ShippingController::class, 'show']);
@@ -342,7 +342,7 @@ $modules = [
     'employees' => [
         'controller' => EmployeeController::class,
         'resource' => true,
-        'custom' => function() {
+        'custom' => function () {
             Route::get('attendance-report', [EmployeeController::class, 'attendanceReport']);
             Route::post('{id}/check-in', [EmployeeController::class, 'checkIn']);
             Route::post('{id}/check-out', [EmployeeController::class, 'checkOut']);
@@ -352,7 +352,7 @@ $modules = [
         'controller' => TaskController::class,
         'resource' => true,
         'except' => ['show'],
-        'custom' => function() {
+        'custom' => function () {
             Route::get('board', [TaskController::class, 'board']);
             Route::patch('{id}/status', [TaskController::class, 'updateStatus']);
         }
@@ -360,7 +360,7 @@ $modules = [
     'appointments' => ['controller' => AppointmentController::class, 'resource' => true, 'except' => ['show']],
     'warranties' => [
         'controller' => WarrantyController::class,
-        'custom' => function() {
+        'custom' => function () {
             Route::get('/', [WarrantyController::class, 'index']);
             Route::get('lookup', [WarrantyController::class, 'lookup']);
             Route::post('/', [WarrantyController::class, 'store']);
@@ -370,7 +370,7 @@ $modules = [
     ],
     'api-logs' => [
         'controller' => ApiLogController::class,
-        'custom' => function() {
+        'custom' => function () {
             Route::get('/', [ApiLogController::class, 'index']);
             Route::get('stats', [ApiLogController::class, 'stats']);
             Route::get('{id}', [ApiLogController::class, 'show']);
@@ -379,7 +379,7 @@ $modules = [
     ],
     'import-export' => [
         'controller' => ImportExportController::class,
-        'custom' => function() {
+        'custom' => function () {
             Route::get('export/products', [ImportExportController::class, 'exportProducts']);
             Route::get('export/orders', [ImportExportController::class, 'exportOrders']);
             Route::post('import/products', [ImportExportController::class, 'importProducts']);
@@ -388,8 +388,9 @@ $modules = [
     ],
     'email' => [
         'controller' => EmailController::class,
-        'custom' => function() {
-            Route::prefix('campaigns')->group(function() {
+        'custom' => function () {
+            Route::get('/', [EmailController::class, 'index']);
+            Route::prefix('campaigns')->group(function () {
                 Route::apiResource('/', EmailController::class)->parameters(['' => 'id']);
                 Route::post('{id}/send', [EmailController::class, 'send']);
             });
@@ -398,7 +399,7 @@ $modules = [
     ],
     'roles' => [
         'controller' => RoleController::class,
-        'custom' => function() {
+        'custom' => function () {
             Route::get('/', [RoleController::class, 'index']);
             Route::post('/', [RoleController::class, 'store']);
             Route::put('{id}', [RoleController::class, 'update']);
@@ -408,7 +409,7 @@ $modules = [
     ],
     'audit-logs' => [
         'controller' => AuditLogController::class,
-        'custom' => function() {
+        'custom' => function () {
             Route::get('/', [AuditLogController::class, 'index']);
             Route::get('{id}', [AuditLogController::class, 'show']);
         }
@@ -421,7 +422,7 @@ foreach ($modules as $uri => $cfg) {
     if (isset($cfg['custom'])) {
         Route::prefix($uri)->group($cfg['custom']);
     }
-    
+
     if (isset($cfg['resource']) && $cfg['resource']) {
         Route::apiResource($uri, $cfg['controller'], array_intersect_key($cfg, array_flip(['only', 'except'])));
     }

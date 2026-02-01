@@ -15,8 +15,9 @@ export interface MenuItem {
     variant: string      // Badge variant (e.g., 'success', 'danger')
   }
   children?: MenuItem[]  // Sub menu items
+  group?: 'admin' | 'workplace' | 'hrm' | 'crm' | 'finance' | 'advance' | 'system' | 'other' // App Launcher Group
   meta?: {
-    section?: 'main' | 'pages' | 'settings'  // Menu section
+    section?: 'main' | 'pages' | 'settings'  // Legacy section
     hidden?: boolean     // Hide from menu but keep in config
     roles?: string[]     // Required roles to show this menu
   }
@@ -102,10 +103,16 @@ export function getAdminMenus(): MenuItem[] {
   // Dashboard is always first
   const dashboardMenu: MenuItem = {
     id: 'dashboard',
-    label: 't-dashboards',
+    label: 'admin.dashboard.title',
     icon: 'ri-dashboard-2-line',
-    to: '/admin',
-    order: 0
+    // to: '/admin', // Removing parent link to make it a proper group
+    order: 0,
+    children: [
+      { id: 'db-overview', label: 'admin.dashboard.overview', icon: 'ri-macbook-line', to: '/admin' },
+      { id: 'db-personalize', label: 'admin.dashboard.personalize', icon: 'ri-edit-box-line' },
+      { id: 'db-analytics', label: 'admin.dashboard.analytics', icon: 'ri-line-chart-line' },
+      { id: 'db-notifications', label: 'admin.dashboard.notifications', icon: 'ri-notification-3-line' }
+    ]
   }
 
   return [dashboardMenu, ...adminModuleMenus, ...erpModuleMenus]

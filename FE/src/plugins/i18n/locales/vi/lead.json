@@ -1,0 +1,126 @@
+{
+  "title": "Khách hàng tiềm năng",
+  "create": "Tạo khách hàng tiềm năng",
+  "edit": "Sửa khách hàng tiềm năng",
+  "detail": "Chi tiết khách hàng tiềm năng",
+  "convert": "Chuyển đổi thành khách hàng",
+  "assign": "Phân công",
+  "bulk_assign": "Phân công hàng loạt",
+  "create_first": "Tạo khách hàng tiềm năng đầu tiên",
+  "no_leads": "Không tìm thấy khách hàng tiềm năng",
+  "no_leads_desc": "Bắt đầu thu thập khách hàng tiềm năng để phát triển doanh nghiệp",
+  "search_placeholder": "Tìm kiếm theo tên, email hoặc công ty...",
+  "score_range": "Khoảng điểm",
+  "score": "Điểm số",
+  "score_demographic": "Nhân khẩu học",
+  "score_behavioral": "Hành vi",
+  "score_engagement": "Tương tác",
+  "filters": "Bộ lọc",
+  
+  "fields": {
+    "contact_name": "Tên liên hệ",
+    "company_name": "Tên công ty",
+    "title": "Chức danh",
+    "email": "Email",
+    "phone": "Điện thoại",
+    "mobile": "Di động",
+    "website": "Website",
+    "source": "Nguồn",
+    "source_detail": "Chi tiết nguồn",
+    "status": "Trạng thái",
+    "score": "Điểm",
+    "grade": "Xếp hạng",
+    "assigned_to": "Phân công cho",
+    "industry": "Ngành nghề",
+    "company_size": "Quy mô công ty",
+    "annual_revenue": "Doanh thu hàng năm",
+    "number_of_employees": "Số lượng nhân viên",
+    "budget_range": "Ngân sách",
+    "timeline": "Thời gian",
+    "pain_points": "Vấn đề gặp phải",
+    "requirements": "Yêu cầu",
+    "tags": "Thẻ",
+    "notes": "Ghi chú",
+    "next_follow_up": "Theo dõi tiếp theo"
+  },
+  
+  "status": {
+    "new": "Mới",
+    "contacted": "Đã liên hệ",
+    "qualified": "Đủ điều kiện",
+    "unqualified": "Không đủ điều kiện",
+    "converted": "Đã chuyển đổi",
+    "lost": "Mất"
+  },
+  
+  "source": {
+    "web_form": "Form web",
+    "referral": "Giới thiệu",
+    "campaign": "Chiến dịch",
+    "manual": "Nhập thủ công",
+    "import": "Import",
+    "api": "API"
+  },
+  
+  "grade": {
+    "A": "Tiềm năng cao",
+    "B": "Tiềm năng trung bình",
+    "C": "Tiềm năng thấp",
+    "D": "Tiềm năng rất thấp"
+  },
+  
+  "timeline": {
+    "immediate": "Ngay lập tức",
+    "1_3_months": "1-3 tháng",
+    "3_6_months": "3-6 tháng",
+    "6_12_months": "6-12 tháng",
+    "12_plus_months": "Trên 12 tháng"
+  },
+  
+  "tabs": {
+    "basic_info": "Thông tin cơ bản",
+    "company_details": "Chi tiết công ty",
+    "opportunity": "Chi tiết cơ hội",
+    "assignment": "Phân công & Theo dõi",
+    "notes": "Ghi chú",
+    "activities": "Hoạt động"
+  },
+  
+  "messages": {
+    "create_success": "Tạo khách hàng tiềm năng thành công!",
+    "update_success": "Cập nhật khách hàng tiềm năng thành công!",
+    "delete_success": "Xóa khách hàng tiềm năng thành công!",
+    "delete_confirm": "Bạn có chắc chắn muốn xóa khách hàng tiềm năng này?",
+    "assign_success": "Phân công thành công!",
+    "convert_success": "Chuyển đổi thành công!",
+    "bulk_assign_success": "Phân công hàng loạt thành công!",
+    "bulk_delete_success": "Xóa hàng loạt thành công!",
+    "bulk_delete_confirm": "Bạn có chắc chắn muốn xóa {count} khách hàng tiềm năng?",
+    "export_success": "Xuất dữ liệu thành công!"
+  },
+  
+  "errors": {
+    "fetch_failed": "Không thể tải danh sách",
+    "create_failed": "Không thể tạo khách hàng tiềm năng",
+    "update_failed": "Không thể cập nhật",
+    "delete_failed": "Không thể xóa",
+    "assign_failed": "Không thể phân công",
+    "convert_failed": "Không thể chuyển đổi",
+    "bulk_assign_failed": "Không thể phân công hàng loạt",
+    "bulk_delete_failed": "Không thể xóa hàng loạt",
+    "export_failed": "Không thể xuất dữ liệu",
+    "score_update_failed": "Không thể cập nhật điểm"
+  },
+  
+  "validation": {
+    "contact_name_required": "Tên liên hệ là bắt buộc",
+    "company_name_required": "Tên công ty là bắt buộc",
+    "email_required": "Email là bắt buộc",
+    "email_invalid": "Email không hợp lệ",
+    "phone_invalid": "Số điện thoại không hợp lệ"
+  },
+  
+  "first_contact": "Lần liên hệ đầu",
+  "conversion_date": "Ngày chuyển đổi",
+  "recalculate_score": "Tính lại điểm"
+}

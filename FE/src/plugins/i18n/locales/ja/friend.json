@@ -1,0 +1,21 @@
+{
+  "title": "友達",
+  "add_friend": "友達を追加",
+  "friend_requests": "友達リクエスト",
+  "pending": "保留中",
+  "accept": "承認",
+  "reject": "拒否",
+  "unfriend": "友達を削除",
+  "block": "ブロック",
+  "no_friends": "友達はいません",
+  "search_friends": "友達を検索...",
+  "request_sent": "友達リクエストを送信しました",
+  "accepted_msg": "リクエストを承認しました",
+  "rejected_msg": "リクエストを拒否しました",
+  "cancelled_msg": "リクエストをキャンセルしました",
+  "unfriended_msg": "友達を削除しました",
+  "blocked_msg": "ユーザーをブロックしました",
+  "cannot_add_self": "自分自身を追加することはできません",
+  "already_friends": "既に友達です",
+  "request_pending": "リクエストが保留中です"
+}

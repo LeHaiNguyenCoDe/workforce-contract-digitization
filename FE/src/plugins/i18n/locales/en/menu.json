@@ -1,0 +1,230 @@
+{
+  "t-menu": "Menu",
+  "t-dashboards": "Dashboards",
+  "t-analytics": "Analytics",
+  "t-crm": "CRM",
+  "t-ecommerce": "Ecommerce",
+  "t-crypto": "Crypto",
+  "t-projects": "Projects",
+  "t-nft": "NFT",
+  "t-job": "Job",
+  "t-apps": "Apps",
+  "t-calendar": "Calendar",
+  "t-chat": "Chat",
+  "t-email": "Email",
+  "t-products": "Products",
+  "t-orders": "Orders",
+  "t-customers": "Customers",
+  "t-tasks": "Tasks",
+  "t-contacts": "Contacts",
+  "t-invoices": "Invoices",
+  "t-marketplace": "Marketplace",
+  "t-file-manager": "File Manager",
+  "t-to-do": "To Do",
+  "t-jobs": "Jobs",
+  "t-pages": "Pages",
+  "t-authentication": "Authentication",
+  "t-logout": "Logout",
+  "t-profile": "Profile",
+  "t-settings": "Settings",
+  "t-notifications": "Notifications",
+  "t-welcome": "Welcome",
+  "t-messages": "Messages",
+  "t-taskboard": "Task Board",
+  "t-search": "Search...",
+  "t-recent-searches": "Recent Searches",
+  "t-analytics-dashboard": "Analytics Dashboard",
+  "t-help-center": "Help Center",
+  "t-account-settings": "Account Settings",
+  "t-members": "Members",
+  "t-web-apps": "Web Apps",
+  "t-view-all-apps": "View All Apps",
+  "t-view-all-notifications": "View All Notifications",
+  "t-new-notifications": "New",
+  "t-all": "All",
+  "t-admin": "Admin",
+  "t-workplace": "Workplace",
+  "t-hrm": "HRM",
+  "t-finance": "Finance",
+  "t-advance": "Advanced Settings",
+  "t-others": "Others",
+  "admin": {
+    "users": "Users",
+    "business_settings": {
+      "title": "Business Settings",
+      "general": "General Info & Logo",
+      "currencies": "Currencies & Timezones",
+      "shipping": "Shipping Partners",
+      "email": "Email Configuration",
+      "workflows": "Approval Workflows"
+    },
+    "system_admin": {
+      "title": "System Administration",
+      "users": "Users & Permissions",
+      "modules": "Module Management (Apps)",
+      "security": {
+        "title": "Security",
+        "2fa": "Two-Factor Authentication (2FA)",
+        "ip_whitelist": "IP Whitelist",
+        "audit_logs": "Activity Logs"
+      },
+      "monitor": "System Monitoring"
+    },
+    "employees": {
+      "title": "Employee Management",
+      "hr_records": "Employee Records",
+      "user_accounts": "User Accounts",
+      "timekeeping": {
+        "title": "Timekeeping & Leave",
+        "leave": "Leave Management",
+        "benefits": "Benefits & Insurance"
+      },
+      "payroll": {
+        "title": "Payroll",
+        "table": "Payroll Table",
+        "payslips": "Payslips",
+        "structure": "Salary Structure",
+        "advances": "Salary Advances",
+        "tax_insurance": "Tax & Insurance"
+      },
+      "performance": {
+        "title": "Performance Review",
+        "review_360": "360 Degree Review",
+        "career_dev": "Career Development"
+      },
+      "schedule_tasks": "Schedule & Tasks",
+      "skills": {
+        "title": "Skills Management",
+        "tracking": "Skill Tracking",
+        "assessment": "Skill Assessment"
+      }
+    },
+    "sales": {
+      "title": "Sales",
+      "dashboard": "Overview",
+      "quotations": "Quotations",
+      "orders": "Orders",
+      "invoices": "Invoices",
+      "returns": "Returns (RMA)",
+      "warranties": "Warranties",
+      "reports": "Sales Reports"
+    },
+    "marketing": {
+      "title": "Marketing",
+      "campaigns": "Campaigns",
+      "automations": "Marketing Automation",
+      "analytics": "Campaign Analytics"
+    },
+    "purchasing": {
+      "title": "Purchasing",
+      "suppliers": "Suppliers",
+      "orders": "Purchase Orders"
+    },
+    "finance": {
+      "title": "Finance",
+      "dashboard": "Overview",
+      "receivables": "Receivables",
+      "payables": "Payables",
+      "reports": "Financial Reports",
+      "pnl_report": "PnL Report",
+      "forecasting": {
+        "title": "Financial Forecasting",
+        "revenue": "Revenue Forecasting",
+        "expenses": "Expense Forecasting"
+      }
+    },
+    "crm": {
+      "title": "CRM",
+      "leads": "Lead Management",
+      "customers": "Customer Management",
+      "customer_service": "Customer Service",
+      "marketing_campaign": "Marketing Campaigns",
+      "marketing_automation": "Marketing Automation",
+      "customer_analytics": "Customer Analytics",
+      "customer_management": {
+        "title": "Customer Management",
+        "customer_info": "Customer Information",
+        "segmentation": "Customer Segmentation",
+        "interaction_history": "Interaction History",
+        "support": "Customer Support",
+        "reporting_analytics": "Reporting & Analytics"
+      },
+      "accounts": "Company Accounts",
+      "contacts": "Contacts"
+    },
+    "customers": {
+      "title": "Customers",
+      "list": "Customer List",
+      "reviews": "Reviews & Feedback"
+    },
+    "calendar": {
+      "title": "Calendar"
+    },
+    "catalog": {
+      "title": "Products",
+      "list": "All Products",
+      "categories": "Categories",
+      "attributes": "Product Attributes",
+      "attribute_sets": "Attribute Sets",
+      "product_info": "Product Information",
+      "pricing": "Pricing Management",
+      "status": "Product Status",
+      "history_trends": "History & Trends",
+      "promotions": "Promotions & Offers"
+    },
+    "inventory": {
+      "title": "Logistics",
+      "receipts": "Goods Receipts",
+      "stocktakes": "Stocktakes",
+      "batches": "Batches",
+      "transfers": "Transfers",
+      "shipment": "Shipment Management"
+    },
+    "tasks": {
+      "title": "Tasks"
+    },
+    "chat": {
+      "title": "Discussion"
+    },
+    "workspace": {
+      "projects": {
+        "title": "Project Management",
+        "tasks": "Task Assignment",
+        "progress": "Progress Tracking",
+        "realtime": "Real-time Management"
+      },
+      "collaboration": {
+        "title": "Team Collaboration",
+        "documents": "Document Sharing",
+        "notes": "Notes & Comments"
+      }
+    },
+    "dashboard": {
+      "title": "Dashboard",
+      "personalize": "Personalize Dashboard",
+      "analytics": "Analytics & Forecast",
+      "notifications": "Notifications & Alerts"
+    }
+  },
+  "Dashboard": "Dashboard",
+  "Đơn hàng": "Orders",
+  "Trả hàng/RMA": "Returns/RMA",
+  "Khách hàng": "Customers",
+  "Sản phẩm": "Products",
+  "Danh mục": "Categories",
+  "Quản lý kho": "Warehouse Management",
+  "Nhà cung cấp": "Suppliers",
+  "Tài chính": "Finance",
+  "Phải thu": "Receivables",
+  "Phải trả": "Payables",
+  "Hạng thành viên": "Membership Tier",
+  "Khuyến mãi": "Promotions",
+  "Điểm thưởng": "Reward Points",
+  "Bài viết": "Articles",
+  "Báo cáo": "Reports",
+  "Nhân sự": "Human Resources",
+  "Phân quyền": "Permissions",
+  "Chi nhánh/Kho": "Branches/Warehouses",
+  "Cài đặt hệ thống": "System Settings",
+  "Nhật ký hệ thống": "System Logs"
+}

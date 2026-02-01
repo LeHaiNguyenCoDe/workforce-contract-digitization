@@ -231,7 +231,7 @@ class MarketingAnalyticsService
         // Group customers by first order month
         $cohorts = DB::table('customer_value_tracking')
             ->select(
-                DB::raw('DATE_FORMAT(first_order_date, "%Y-%m") as cohort'),
+                DB::raw("TO_CHAR(first_order_date, 'YYYY-MM') as cohort"),
                 DB::raw('COUNT(*) as customer_count'),
                 DB::raw('SUM(total_spent) as total_revenue'),
                 DB::raw('AVG(total_orders) as avg_orders'),

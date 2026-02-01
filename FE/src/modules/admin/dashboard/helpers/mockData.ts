@@ -10,7 +10,7 @@ export const getSparklineData = () => ({
 
 export const getDashboardStats = (t: (key: string) => string, sparklineData: any) => computed(() => [
   {
-    title: t('admin.total_sales_label'),
+    title: t('dashboard.total_sales_label'),
     value: '8,848',
     trend: '16.8%',
     isUp: true,
@@ -18,7 +18,7 @@ export const getDashboardStats = (t: (key: string) => string, sparklineData: any
     chartData: sparklineData.sales
   },
   {
-    title: t('admin.total_orders_label'),
+    title: t('dashboard.total_orders_label'),
     value: '2,756',
     trend: '3.51%',
     isUp: true,
@@ -26,7 +26,7 @@ export const getDashboardStats = (t: (key: string) => string, sparklineData: any
     chartData: sparklineData.orders
   },
   {
-    title: t('admin.new_customers_label'),
+    title: t('dashboard.new_customers_label'),
     value: '5,957',
     trend: '6.87%',
     isUp: false,
@@ -34,7 +34,7 @@ export const getDashboardStats = (t: (key: string) => string, sparklineData: any
     chartData: sparklineData.customers
   },
   {
-    title: t('admin.total_income_label'),
+    title: t('dashboard.total_income_label'),
     value: '$8,473',
     trend: '9.19%',
     isUp: true,
@@ -42,7 +42,7 @@ export const getDashboardStats = (t: (key: string) => string, sparklineData: any
     chartData: sparklineData.income
   },
   {
-    title: t('admin.total_returns_label'),
+    title: t('dashboard.total_returns_label'),
     value: '9.62K',
     trend: '16.8%',
     isUp: true,
@@ -121,7 +121,7 @@ export const getTopProducts = (t: (key: string) => string) => computed(() => [
     id: 1, 
     name: "FuelCell Men's Running Shoes", 
     total_qty: 12457, 
-    status: t('admin.available_status'), 
+    status: t('dashboard.available_status'), 
     stocks: 132,
     image: 'https://img.freepik.com/free-photo/elegant-smartphone-composition_23-2149437106.jpg'
   },
@@ -129,7 +129,7 @@ export const getTopProducts = (t: (key: string) => string) => computed(() => [
     id: 2, 
     name: 'Jacket Utilitas', 
     total_qty: 13021, 
-    status: t('admin.available_status'), 
+    status: t('dashboard.available_status'), 
     stocks: 95,
     image: 'https://img.freepik.com/free-photo/pair-trainers_144627-3800.jpg'
   },
@@ -137,7 +137,7 @@ export const getTopProducts = (t: (key: string) => string) => computed(() => [
     id: 3, 
     name: "605's Black Shirt Limited Edition", 
     total_qty: 10547, 
-    status: t('admin.available_status'), 
+    status: t('dashboard.available_status'), 
     stocks: 73,
     image: 'https://img.freepik.com/free-vector/realistic-electric-kettle_1284-11440.jpg'
   },
@@ -145,7 +145,7 @@ export const getTopProducts = (t: (key: string) => string) => computed(() => [
     id: 4, 
     name: 'Green Velvet Sofa', 
     total_qty: 18547, 
-    status: t('admin.available_status'), 
+    status: t('dashboard.available_status'), 
     stocks: 86,
     image: 'https://img.freepik.com/free-photo/leather-wallet_144627-26466.jpg'
   },
@@ -153,7 +153,7 @@ export const getTopProducts = (t: (key: string) => string) => computed(() => [
     id: 5, 
     name: 'Puma Limited Shoes', 
     total_qty: 16784, 
-    status: t('admin.available_status'), 
+    status: t('dashboard.available_status'), 
     stocks: 95,
     image: 'https://img.freepik.com/free-photo/high-heels_144627-1234.jpg'
   }

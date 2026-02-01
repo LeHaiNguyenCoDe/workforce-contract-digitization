@@ -1,0 +1,12 @@
+{
+  "title": "Thông báo",
+  "mark_all_read": "Đánh dấu tất cả đã đọc",
+  "empty": "Không có thông báo",
+  "view_all": "Xem tất cả thông báo",
+  "new_notification": "Thông báo mới",
+  "friend_request": "{name} đã gửi lời mời kết bạn",
+  "friend_accepted": "{name} đã chấp nhận lời mời",
+  "new_message": "{name} đã gửi tin nhắn cho bạn",
+  "group_invite": "{name} đã mời bạn tham gia nhóm {group}",
+  "generic": "Bạn có thông báo mới"
+}

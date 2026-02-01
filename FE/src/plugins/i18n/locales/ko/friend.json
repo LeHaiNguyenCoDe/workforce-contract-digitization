@@ -1,0 +1,21 @@
+{
+  "title": "친구",
+  "add_friend": "친구 추가",
+  "friend_requests": "친구 요청",
+  "pending": "대기 중",
+  "accept": "수락",
+  "reject": "거절",
+  "unfriend": "친구 삭제",
+  "block": "차단",
+  "no_friends": "친구가 없습니다",
+  "search_friends": "친구 검색...",
+  "request_sent": "친구 요청을 보냈습니다",
+  "accepted_msg": "요청을 수락했습니다",
+  "rejected_msg": "요청을 거절했습니다",
+  "cancelled_msg": "요청을 취소했습니다",
+  "unfriended_msg": "친구를 삭제했습니다",
+  "blocked_msg": "사용자를 차단했습니다",
+  "cannot_add_self": "자기 자신을 추가할 수 없습니다",
+  "already_friends": "이미 친구입니다",
+  "request_pending": "요청이 대기 중입니다"
+}

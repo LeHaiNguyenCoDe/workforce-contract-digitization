@@ -65,9 +65,9 @@ export function formatTypingText(
   t: (key: string) => string
 ): string {
   if (typingUsers.length === 0) return ''
-  if (typingUsers.length === 1) return `${typingUsers[0]} ${t('common.chat.is_typing')}`
-  if (typingUsers.length === 2) return `${typingUsers.join(' & ')} ${t('common.chat.are_typing')}`
-  return t('common.chat.several_typing')
+  if (typingUsers.length === 1) return `${typingUsers[0]} ${t('chat.is_typing')}`
+  if (typingUsers.length === 2) return `${typingUsers.join(' & ')} ${t('chat.are_typing')}`
+  return t('chat.several_typing')
 }
 
 // ============================================
@@ -110,7 +110,7 @@ export function useConversationInfo(
    * Get conversation display name
    */
   const name = computed<string>(() => {
-    if (!conversation.value) return t('common.chat.no_name')
+    if (!conversation.value) return t('chat.no_name')
 
     // Use conversation name if set
     if (conversation.value.name) return conversation.value.name
@@ -127,7 +127,7 @@ export function useConversationInfo(
 
     // For groups without a name, combine member names
     const users = conversation.value.users
-    if (!users || users.length === 0) return t('common.chat.no_name')
+    if (!users || users.length === 0) return t('chat.no_name')
 
     if (users.length === 1) return users[0].name
 
@@ -200,7 +200,7 @@ export function useConversationInfo(
 
     // Private conversation
     if (conversation.value.type === 'private') {
-      return isOnline.value ? t('common.chat.online') : t('common.chat.offline')
+      return isOnline.value ? t('chat.online') : t('chat.offline')
     }
 
     // Group conversation
@@ -211,10 +211,10 @@ export function useConversationInfo(
     }).length || 0
     
     if (onlineCount > 0) {
-      return `${onlineCount}/${memberCount} ${t('common.chat.online')}`
+      return `${onlineCount}/${memberCount} ${t('chat.online')}`
     }
     
-    return `${memberCount} ${t('common.chat.members')}`
+    return `${memberCount} ${t('chat.members')}`
   })
 
   /**

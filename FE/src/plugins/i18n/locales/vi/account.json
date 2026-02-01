@@ -1,0 +1,58 @@
+{
+  "title": "Tài khoản",
+  "subtitle": "Quản lý tài khoản công ty và mối quan hệ",
+  "create": "Tạo tài khoản",
+  "search_placeholder": "Tìm kiếm theo tên, ngành...",
+  "no_accounts": "Không tìm thấy tài khoản",
+  
+  "fields": {
+    "name": "Tên tài khoản",
+    "type": "Loại",
+    "industry": "Ngành",
+    "health_score": "Điểm sức khỏe",
+    "lifecycle_stage": "Giai đoạn",
+    "revenue": "Doanh thu",
+    "website": "Website",
+    "description": "Mô tả",
+    "annual_revenue": "Doanh thu hàng năm",
+    "employee_count": "Số nhân viên",
+    "parent_account": "Tài khoản cha",
+    "account_manager": "Người quản lý",
+    "payment_terms": "Điều khoản thanh toán",
+    "credit_limit": "Hạn mức tín dụng",
+    "billing_address": "Địa chỉ thanh toán",
+    "shipping_address": "Địa chỉ giao hàng"
+  },
+  
+  "type": {
+    "prospect": "Tiềm năng",
+    "customer": "Khách hàng",
+    "partner": "Đối tác",
+    "competitor": "Đối thủ"
+  },
+  
+  "lifecycle": {
+    "lead": "Lead",
+    "opportunity": "Cơ hội",
+    "customer": "Khách hàng",
+    "at_risk": "Có rủi ro",
+    "churned": "Đã mất"
+  },
+  
+  "health": {
+    "healthy": "Tốt",
+    "at_risk": "Có rủi ro",
+    "critical": "Nguy hiểm"
+  },
+  
+  "primary_contact": "Liên hệ chính",
+  "manager": "Người quản lý",
+  "health_score_range": "Khoảng điểm sức khỏe",
+  "revenue_range": "Khoảng doanh thu",
+  
+  "bulk": {
+    "assign": "Phân công quản lý",
+    "update_stage": "Cập nhật giai đoạn",
+    "update_type": "Cập nhật loại"
+  }
+}

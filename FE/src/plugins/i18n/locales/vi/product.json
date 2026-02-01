@@ -1,0 +1,22 @@
+{
+  "featuredProducts": "Sản phẩm chính",
+  "categories": "Danh mục",
+  "selectCategory": "Chọn danh mục",
+  "noCategory": "Không có (Danh mục gốc)",
+  "addToCartFailed": "Thêm vào giỏ hàng thất bại!",
+  "updateProductSuccess": "Cập nhật sản phẩm thành công!",
+  "createProductSuccess": "Tạo sản phẩm thành công!",
+  "saveProductFailed": "Lưu sản phẩm thất bại!",
+  "noCategories": "Chưa có danh mục nào",
+  "noProducts": "Chưa có sản phẩm nào",
+  "noProductsFound": "Không có sản phẩm",
+  "productReceived": "Đã nhận hàng",
+  "priceLowHigh": "Giá thấp đến cao",
+  "priceHighLow": "Giá cao đến thấp",
+  "mostPopular": "Phổ biến nhất",
+  "under100k": "Dưới 100k",
+  "range100k500k": "100k - 500k",
+  "range500k1m": "500k - 1 triệu",
+  "range1m5m": "1 - 5 triệu",
+  "above5m": "Trên 5 triệu"
+}

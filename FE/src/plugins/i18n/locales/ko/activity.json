@@ -1,0 +1,77 @@
+{
+  "activity_timeline": "활동 타임라인",
+  "add_activity": "활동 추가",
+  "all": "전체",
+  "activities": "활동",
+  "quick_stats": "빠른 통계",
+  "created": "생성일",
+  "last_updated": "마지막 업데이트",
+  "coming_soon": "곧 출시",
+  
+  "activity": {
+    "email": "이메일",
+    "call": "전화",
+    "meeting": "회의",
+    "note": "메모",
+    "task": "작업",
+    "system": "시스템",
+    "no_activities": "활동을 찾을 수 없습니다",
+    
+    "log_email": "이메일 기록",
+    "log_call": "전화 기록",
+    "schedule_meeting": "회의 예약",
+    "create_note": "메모 생성",
+    
+    "direction": "방향",
+    "inbound": "수신",
+    "outbound": "발신",
+    
+    "from": "보낸 사람",
+    "to": "받는 사람",
+    "cc": "참조",
+    "bcc": "숨은 참조",
+    "subject": "제목",
+    "body": "본문",
+    
+    "phone_number": "전화번호",
+    "duration": "통화 시간",
+    "outcome": "결과",
+    "outcome_connected": "연결됨",
+    "outcome_voicemail": "음성 메일",
+    "outcome_no_answer": "응답 없음",
+    "outcome_busy": "통화 중",
+    "outcome_failed": "실패",
+    "notes": "메모",
+    
+    "meeting_title": "회의 제목",
+    "start_time": "시작 시간",
+    "end_time": "종료 시간",
+    "location": "위치",
+    "meeting_url": "회의 URL",
+    "attendees": "참석자",
+    "attendees_hint": "여러 이메일은 쉼표로 구분",
+    "description": "설명",
+    "schedule": "일정",
+    "scheduled": "예약됨",
+    
+    "note_title": "메모 제목",
+    "note_content": "메모 내용",
+    "tags": "태그",
+    "tags_hint": "태그는 쉼표로 구분"
+  },
+  
+  "opportunity": {
+    "details": "기회 세부정보",
+    "fields": {
+      "name": "기회명",
+      "amount": "금액",
+      "close_date": "예상 마감일",
+      "stage": "단계"
+    },
+    "stage": {
+      "qualification": "자격 확인",
+      "proposal": "제안",
+      "negotiation": "협상"
+    }
+  }
+}

@@ -237,7 +237,7 @@ onUnmounted(() => {
           
           <h2 class="text-2xl font-bold text-white mb-2">{{ callStore.partner?.name || 'Người dùng thử nghiệm' }}</h2>
           <p class="text-teal-400 font-medium">
-            {{ callStore.callStatus === 'ringing' ? (callStore.isIncoming ? (t('common.chat.incoming_call') || 'Đang có cuộc gọi đến...') : (t('common.chat.ringing') || 'Đang đổ chuông...')) : formattedDuration }}
+            {{ callStore.callStatus === 'ringing' ? (callStore.isIncoming ? (t('chat.incoming_call') || 'Đang có cuộc gọi đến...') : (t('chat.ringing') || 'Đang đổ chuông...')) : formattedDuration }}
           </p>
 
           <!-- TEST SOUND BUTTON (Only in Debug Mode) -->

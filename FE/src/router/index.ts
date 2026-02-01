@@ -28,10 +28,10 @@ const routes: RouteRecordRaw[] = [
     meta: { requiresAuth: true, requiresAdmin: true },
     children: [
       ...getAdminRoutes(),
-      // 404 for admin
+      // 404 for admin - redirect to Under Development page
       {
         path: ':pathMatch(.*)*',
-        redirect: '/admin'
+        redirect: '/admin/under-development'
       }
     ]
   }

@@ -10,18 +10,6 @@ export const routes: RouteRecordRaw[] = [
   }
 ]
 
-// System group menu - includes Users, Permissions, Audit Logs, Settings
-export const menu: MenuItem = {
-  id: 'system',
-  label: 'admin.system',
-  icon: 'ri-settings-4-line',
-  order: 90,
-  children: [
-    { id: 'users', label: 'admin.users', to: '/admin/users' },
-    { id: 'permissions', label: 'admin.permissions', to: '/admin/settings/permissions' },
-    { id: 'audit-logs', label: 'admin.auditLogs', to: '/admin/settings/audit-logs' },
-    { id: 'settings', label: 'admin.settings', to: '/admin/settings' },
-  ]
-}
+// Redundant menu removed - merged into advance settings menu
 
 export default routes

@@ -1,0 +1,77 @@
+{
+  "activity_timeline": "Dòng thời gian hoạt động",
+  "add_activity": "Thêm hoạt động",
+  "all": "Tất cả",
+  "activities": "Hoạt động",
+  "quick_stats": "Thống kê nhanh",
+  "created": "Đã tạo",
+  "last_updated": "Cập nhật lần cuối",
+  "coming_soon": "Sắp ra mắt",
+  
+  "activity": {
+    "email": "Email",
+    "call": "Cuộc gọi",
+    "meeting": "Cuộc họp",
+    "note": "Ghi chú",
+    "task": "Nhiệm vụ",
+    "system": "Hệ thống",
+    "no_activities": "Không tìm thấy hoạt động",
+    
+    "log_email": "Ghi nhận Email",
+    "log_call": "Ghi nhận cuộc gọi",
+    "schedule_meeting": "Lên lịch cuộc họp",
+    "create_note": "Tạo ghi chú",
+    
+    "direction": "Hướng",
+    "inbound": "Đến",
+    "outbound": "Đi",
+    
+    "from": "Từ",
+    "to": "Đến",
+    "cc": "CC",
+    "bcc": "BCC",
+    "subject": "Chủ đề",
+    "body": "Nội dung",
+    
+    "phone_number": "Số điện thoại",
+    "duration": "Thời lượng",
+    "outcome": "Kết quả",
+    "outcome_connected": "Đã kết nối",
+    "outcome_voicemail": "Hộp thư thoại",
+    "outcome_no_answer": "Không trả lời",
+    "outcome_busy": "Bận",
+    "outcome_failed": "Thất bại",
+    "notes": "Ghi chú",
+    
+    "meeting_title": "Tiêu đề cuộc họp",
+    "start_time": "Thời gian bắt đầu",
+    "end_time": "Thời gian kết thúc",
+    "location": "Địa điểm",
+    "meeting_url": "Link cuộc họp",
+    "attendees": "Người tham dự",
+    "attendees_hint": "Phân cách nhiều email bằng dấu phẩy",
+    "description": "Mô tả",
+    "schedule": "Lên lịch",
+    "scheduled": "Đã lên lịch",
+    
+    "note_title": "Tiêu đề ghi chú",
+    "note_content": "Nội dung ghi chú",
+    "tags": "Thẻ",
+    "tags_hint": "Phân cách thẻ bằng dấu phẩy"
+  },
+  
+  "opportunity": {
+    "details": "Chi tiết cơ hội",
+    "fields": {
+      "name": "Tên cơ hội",
+      "amount": "Giá trị",
+      "close_date": "Ngày đóng dự kiến",
+      "stage": "Giai đoạn"
+    },
+    "stage": {
+      "qualification": "Đánh giá",
+      "proposal": "Đề xuất",
+      "negotiation": "Đàm phán"
+    }
+  }
+}

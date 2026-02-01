@@ -1,0 +1,13 @@
+{
+  "warehouseList": "倉庫リスト",
+  "warehouseManagement": "倉庫管理",
+  "exportWarehouse": "出庫",
+  "importWarehouse": "入庫",
+  "updateInventorySuccess": "在庫が更新されました！",
+  "updateInventoryFailed": "在庫の更新に失敗しました！",
+  "updateReceiptSuccess": "入庫伝票が更新されました！",
+  "createReceiptSuccess": "入庫伝票が作成されました！",
+  "cancelReceiptSuccess": "入庫伝票がキャンセルされました！",
+  "exportOrder": "注文のために5つの商品を出庫",
+  "receiving": "受取中"
+}

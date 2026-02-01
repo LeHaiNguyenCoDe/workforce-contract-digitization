@@ -31,8 +31,7 @@ class QuotationController extends Controller
             $perPage = (int) $request->input('per_page', 15);
 
             $quotations = $this->quotationService->getAll($filters, $perPage);
-
-            return $this->paginatedResponse(QuotationResource::collection($quotations));
+            return $this->paginatedResponse($quotations, null, [], QuotationResource::class);
         } catch (Exception $e) {
             return $this->serverErrorResponse('error', $e);
         }

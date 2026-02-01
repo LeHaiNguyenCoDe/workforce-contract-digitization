@@ -37,5 +37,9 @@ import SalesAnalytics from '../../components/salesAnalytics.vue'
 import ProductTrafficStats from '../../components/ProductTrafficStats.vue'
 import LatestOrders from '../../components/LatestOrders.vue'
 
+defineOptions({
+    name: 'SalesTab'
+})
+
 const dashboard = reactive(useDashboard())
 </script>

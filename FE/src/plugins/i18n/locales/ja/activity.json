@@ -1,0 +1,77 @@
+{
+  "activity_timeline": "アクティビティタイムライン",
+  "add_activity": "アクティビティ追加",
+  "all": "すべて",
+  "activities": "アクティビティ",
+  "quick_stats": "クイック統計",
+  "created": "作成日",
+  "last_updated": "最終更新",
+  "coming_soon": "近日公開",
+  
+  "activity": {
+    "email": "メール",
+    "call": "電話",
+    "meeting": "会議",
+    "note": "メモ",
+    "task": "タスク",
+    "system": "システム",
+    "no_activities": "アクティビティが見つかりません",
+    
+    "log_email": "メール記録",
+    "log_call": "電話記録",
+    "schedule_meeting": "会議予約",
+    "create_note": "メモ作成",
+    
+    "direction": "方向",
+    "inbound": "受信",
+    "outbound": "送信",
+    
+    "from": "送信元",
+    "to": "宛先",
+    "cc": "CC",
+    "bcc": "BCC",
+    "subject": "件名",
+    "body": "本文",
+    
+    "phone_number": "電話番号",
+    "duration": "通話時間",
+    "outcome": "結果",
+    "outcome_connected": "接続",
+    "outcome_voicemail": "留守番電話",
+    "outcome_no_answer": "応答なし",
+    "outcome_busy": "話し中",
+    "outcome_failed": "失敗",
+    "notes": "メモ",
+    
+    "meeting_title": "会議タイトル",
+    "start_time": "開始時刻",
+    "end_time": "終了時刻",
+    "location": "場所",
+    "meeting_url": "会議URL",
+    "attendees": "参加者",
+    "attendees_hint": "複数のメールはカンマで区切る",
+    "description": "説明",
+    "schedule": "スケジュール",
+    "scheduled": "予定済み",
+    
+    "note_title": "メモタイトル",
+    "note_content": "メモ内容",
+    "tags": "タグ",
+    "tags_hint": "タグはカンマで区切る"
+  },
+  
+  "opportunity": {
+    "details": "商談詳細",
+    "fields": {
+      "name": "商談名",
+      "amount": "金額",
+      "close_date": "成約予定日",
+      "stage": "ステージ"
+    },
+    "stage": {
+      "qualification": "資格確認",
+      "proposal": "提案",
+      "negotiation": "交渉"
+    }
+  }
+}

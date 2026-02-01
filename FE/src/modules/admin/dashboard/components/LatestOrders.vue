@@ -1,9 +1,9 @@
 <template>
     <b-card no-body class="border-0 p-0 shadow-sm">
         <b-card-header class="bg-white border-bottom border-light">
-            <h6 class="mb-0 fw-bold text-dark">{{ $t('admin.latest_order') }}</h6>
+            <h6 class="mb-0 fw-bold text-dark">{{ $t('dashboard.latest_order') }}</h6>
         </b-card-header>
-        <DTable :columns="latestOrderColumns" :data="orders" hoverable class="border-0">
+        <DTable :columns="latestOrderColumns" :data="props.orders" hoverable class="border-0">
             <template #cell-productName="{ item }">
                 <div class="d-flex align-items-center">
                     <div class="flex-shrink-0 me-3">
@@ -25,7 +25,7 @@
                     'bg-primary-subtle text-primary': value === 'received',
                     'bg-warning-subtle text-warning': value === 'shopping',
                     'bg-danger-subtle text-danger': value === 'in_order'
-                }">{{ $t(`admin.status_${value}`) }}</span>
+                }">{{ $t(`dashboard.status_${value}`) }}</span>
             </template>
             <template #cell-customer="{ item }">
                 <h6 class="mb-0 text-dark fs-14">{{ item.customer }}</h6>
@@ -43,29 +43,27 @@
     </b-card>
 </template>
 
-<script lang="ts">
-export default {
-    name: 'LatestOrders'
-}
-</script>
-
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import DTable from '../../../../components/data/DTable.vue'
 
+defineOptions({
+    name: 'LatestOrders'
+})
+
 const { t } = useI18n()
 
-defineProps<{
+const props = defineProps<{
     orders: any[]
 }>()
 
 const latestOrderColumns = computed(() => [
-    { key: 'productName', label: t('admin.product_name_label') },
-    { key: 'date', label: t('admin.order_date_label') },
-    { key: 'statusKey', label: t('admin.status_label') },
-    { key: 'price', label: t('admin.price_label') },
-    { key: 'customer', label: t('admin.customer_label') }
+    { key: 'productName', label: t('dashboard.product_name_label') },
+    { key: 'date', label: t('dashboard.order_date_label') },
+    { key: 'statusKey', label: t('dashboard.status_label') },
+    { key: 'price', label: t('dashboard.price_label') },
+    { key: 'customer', label: t('dashboard.customer_label') }
 ])
 </script>
 

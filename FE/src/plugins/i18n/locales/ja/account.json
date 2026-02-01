@@ -1,0 +1,58 @@
+{
+  "title": "アカウント",
+  "subtitle": "企業アカウントと関係を管理",
+  "create": "アカウント作成",
+  "search_placeholder": "名前、業種で検索...",
+  "no_accounts": "アカウントが見つかりません",
+  
+  "fields": {
+    "name": "アカウント名",
+    "type": "タイプ",
+    "industry": "業種",
+    "health_score": "ヘルススコア",
+    "lifecycle_stage": "ライフサイクルステージ",
+    "revenue": "収益",
+    "website": "ウェブサイト",
+    "description": "説明",
+    "annual_revenue": "年間収益",
+    "employee_count": "従業員数",
+    "parent_account": "親アカウント",
+    "account_manager": "アカウントマネージャー",
+    "payment_terms": "支払条件",
+    "credit_limit": "与信限度額",
+    "billing_address": "請求先住所",
+    "shipping_address": "配送先住所"
+  },
+  
+  "type": {
+    "prospect": "見込み客",
+    "customer": "顧客",
+    "partner": "パートナー",
+    "competitor": "競合他社"
+  },
+  
+  "lifecycle": {
+    "lead": "リード",
+    "opportunity": "商談",
+    "customer": "顧客",
+    "at_risk": "リスクあり",
+    "churned": "解約済み"
+  },
+  
+  "health": {
+    "healthy": "健全",
+    "at_risk": "リスクあり",
+    "critical": "危機的"
+  },
+  
+  "primary_contact": "主要連絡先",
+  "manager": "アカウントマネージャー",
+  "health_score_range": "ヘルススコア範囲",
+  "revenue_range": "収益範囲",
+  
+  "bulk": {
+    "assign": "マネージャーに割り当て",
+    "update_stage": "ステージ更新",
+    "update_type": "タイプ更新"
+  }
+}

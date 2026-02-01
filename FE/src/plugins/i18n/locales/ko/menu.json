@@ -1,0 +1,230 @@
+{
+  "t-menu": "메뉴",
+  "t-dashboards": "대시보드",
+  "t-analytics": "분석",
+  "t-crm": "CRM",
+  "t-ecommerce": "이커머스",
+  "t-crypto": "암호화폐",
+  "t-projects": "프로젝트",
+  "t-nft": "NFT",
+  "t-job": "채용",
+  "t-apps": "앱",
+  "t-calendar": "캘린더",
+  "t-chat": "채팅",
+  "t-email": "이메일",
+  "t-products": "제품",
+  "t-orders": "주문",
+  "t-customers": "고객",
+  "t-tasks": "작업",
+  "t-contacts": "연락처",
+  "t-invoices": "인보이스",
+  "t-marketplace": "마켓플레이스",
+  "t-file-manager": "파일 관리자",
+  "t-to-do": "할 일",
+  "t-jobs": "채용 목록",
+  "t-pages": "페이지",
+  "t-authentication": "인증",
+  "t-logout": "로그아웃",
+  "t-profile": "프로필",
+  "t-settings": "설정",
+  "t-notifications": "알림",
+  "t-welcome": "환영합니다",
+  "t-messages": "메시지",
+  "t-taskboard": "작업 보드",
+  "t-search": "검색...",
+  "t-recent-searches": "최근 검색",
+  "t-analytics-dashboard": "분석 대시보드",
+  "t-help-center": "고객 센터",
+  "t-account-settings": "계정 설정",
+  "t-members": "회원",
+  "t-web-apps": "웹 앱",
+  "t-view-all-apps": "모든 앱 보기",
+  "t-view-all-notifications": "모든 알림 보기",
+  "t-new-notifications": "새로운",
+  "t-all": "전체",
+  "t-admin": "관리자",
+  "t-workplace": "워크스페이스",
+  "t-hrm": "인사 관리",
+  "t-finance": "재무",
+  "t-advance": "고급 설정",
+  "t-others": "기타",
+  "admin": {
+    "users": "사용자",
+    "business_settings": {
+      "title": "비즈니스 설정",
+      "general": "일반 정보 & 로고",
+      "currencies": "통화 & 시간대",
+      "shipping": "배송 파트너",
+      "email": "이메일 설정",
+      "workflows": "승인 워크플로우"
+    },
+    "system_admin": {
+      "title": "시스템 관리",
+      "users": "사용자 & 권한",
+      "modules": "모듈 관리 (Apps)",
+      "security": {
+        "title": "보안",
+        "2fa": "2단계 인증 (2FA)",
+        "ip_whitelist": "IP 화이트리스트",
+        "audit_logs": "활동 로그"
+      },
+      "monitor": "시스템 모니터링"
+    },
+    "employees": {
+      "title": "직원 관리",
+      "hr_records": "직원 기록",
+      "user_accounts": "사용자 계정",
+      "timekeeping": {
+        "title": "근태 & 휴가",
+        "leave": "휴가 관리",
+        "benefits": "복리후생 & 보험"
+      },
+      "payroll": {
+        "title": "급여 관리",
+        "table": "급여 테이블",
+        "payslips": "급여 명세서",
+        "structure": "급여 체계",
+        "advances": "급여 가불",
+        "tax_insurance": "세금 & 보험"
+      },
+      "performance": {
+        "title": "성과 평가",
+        "review_360": "360도 평가",
+        "career_dev": "경력 개발"
+      },
+      "schedule_tasks": "일정 & 작업",
+      "skills": {
+        "title": "기술 관리",
+        "tracking": "기술 추적",
+        "assessment": "기술 평가"
+      }
+    },
+    "sales": {
+      "title": "영업",
+      "dashboard": "개요",
+      "quotations": "견적서",
+      "orders": "주문",
+      "invoices": "인보이스",
+      "returns": "반품 (RMA)",
+      "warranties": "보증",
+      "reports": "영업 보고서"
+    },
+    "marketing": {
+      "title": "마케팅",
+      "campaigns": "캠페인",
+      "automations": "마케팅 자동화",
+      "analytics": "캠페인 분석"
+    },
+    "purchasing": {
+      "title": "구매",
+      "suppliers": "공급업체",
+      "orders": "주문서"
+    },
+    "finance": {
+      "title": "재무",
+      "dashboard": "개요",
+      "receivables": "미수금",
+      "payables": "미지급금",
+      "reports": "재무 보고서",
+      "pnl_report": "손익 계산서 (PnL)",
+      "forecasting": {
+        "title": "재무 예측",
+        "revenue": "매출 예측",
+        "expenses": "비용 예측"
+      }
+    },
+    "crm": {
+      "title": "CRM",
+      "leads": "리드 관리",
+      "customers": "고객 관리",
+      "customer_service": "고객 서비스",
+      "marketing_campaign": "마케팅 캠페인",
+      "marketing_automation": "마케팅 자동화",
+      "customer_analytics": "고객 분석",
+      "customer_management": {
+        "title": "고객 관리",
+        "customer_info": "고객 정보",
+        "segmentation": "고객 세분화",
+        "interaction_history": "상호작용 내역",
+        "support": "고객 지원",
+        "reporting_analytics": "보고 & 분석"
+      },
+      "accounts": "기업 계정",
+      "contacts": "연락처"
+    },
+    "customers": {
+      "title": "고객",
+      "list": "고객 목록",
+      "reviews": "리뷰 & 피드백"
+    },
+    "calendar": {
+      "title": "캘린더"
+    },
+    "catalog": {
+      "title": "제품 관리",
+      "list": "모든 제품",
+      "categories": "카테고리",
+      "attributes": "제품 속성",
+      "attribute_sets": "속성 세트",
+      "product_info": "제품 정보",
+      "pricing": "가격 관리",
+      "status": "제품 상태",
+      "history_trends": "이력 & 트렌드",
+      "promotions": "프로모션 & 제안"
+    },
+    "inventory": {
+      "title": "물류 관리",
+      "receipts": "입고",
+      "stocktakes": "재고 조사",
+      "batches": "배치",
+      "transfers": "이동",
+      "shipment": "배송 관리"
+    },
+    "tasks": {
+      "title": "작업"
+    },
+    "chat": {
+      "title": "토론"
+    },
+    "workspace": {
+      "projects": {
+        "title": "프로젝트 관리",
+        "tasks": "작업 할당",
+        "progress": "진행 추적",
+        "realtime": "실시간 관리"
+      },
+      "collaboration": {
+        "title": "팀 협업",
+        "documents": "문서 공유",
+        "notes": "메모 & 댓글"
+      }
+    },
+    "dashboard": {
+      "title": "대시보드",
+      "personalize": "대시보드 개인화",
+      "analytics": "분석 & 예측",
+      "notifications": "알림 & 경고"
+    }
+  },
+  "Dashboard": "대시보드",
+  "Đơn hàng": "주문",
+  "Trả hàng/RMA": "반품/RMA",
+  "Khách hàng": "고객",
+  "Sản phẩm": "제품",
+  "Danh mục": "카테고리",
+  "Quản lý kho": "창고 관리",
+  "Nhà cung cấp": "공급업체",
+  "Tài chính": "재무",
+  "Phải thu": "미수금",
+  "Phải trả": "미지급금",
+  "Hạng thành viên": "회원 등급",
+  "Khuyến mãi": "프로모션",
+  "Điểm thưởng": "리워드 포인트",
+  "Bài viết": "게시물",
+  "Báo cáo": "보고서",
+  "Nhân sự": "인사",
+  "Phân quyền": "권한",
+  "Chi nhánh/Kho": "지점/창고",
+  "Cài đặt hệ thống": "시스템 설정",
+  "Nhật ký hệ thống": "시스템 로그"
+}

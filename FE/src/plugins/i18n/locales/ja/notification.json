@@ -1,0 +1,12 @@
+{
+  "title": "通知",
+  "mark_all_read": "すべて既読にする",
+  "empty": "通知はありません",
+  "view_all": "すべての通知を表示",
+  "new_notification": "新しい通知",
+  "friend_request": "{name}さんが友達リクエストを送信しました",
+  "friend_accepted": "{name}さんが友達リクエストを承認しました",
+  "new_message": "{name}さんがメッセージを送信しました",
+  "group_invite": "{name}さんがグループ「{group}」に招待しました",
+  "generic": "新しい通知があります"
+}

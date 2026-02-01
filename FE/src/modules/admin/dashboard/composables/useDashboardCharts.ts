@@ -78,12 +78,12 @@ export function useDashboardCharts(sampleChartData: Ref<any[]>, formatCurrency: 
     },
     yaxis: [
       {
-        title: { text: t('admin.order_label'), style: { color: '#405189' } },
+        title: { text: t('dashboard.order_label'), style: { color: '#405189' } },
         labels: { style: { colors: '#405189' } }
       },
       {
         opposite: true,
-        title: { text: t('admin.earnings_label') + ' (k)', style: { color: '#0ab39c' } },
+        title: { text: t('dashboard.earnings_label') + ' (k)', style: { color: '#0ab39c' } },
         labels: {
           style: { colors: '#0ab39c' },
           formatter: (val: number) => (val / 1000000).toFixed(1) + 'M'
@@ -108,7 +108,7 @@ export function useDashboardCharts(sampleChartData: Ref<any[]>, formatCurrency: 
       y: {
         formatter: function (y: number, { seriesIndex }: any) {
           if (typeof y !== 'undefined') {
-            if (seriesIndex === 0) return y.toFixed(0) + ' ' + t('admin.order_label').toLowerCase()
+            if (seriesIndex === 0) return y.toFixed(0) + ' ' + t('dashboard.order_label').toLowerCase()
             return formatCurrency(y)
           }
           return y
@@ -119,17 +119,17 @@ export function useDashboardCharts(sampleChartData: Ref<any[]>, formatCurrency: 
 
   const chartSeries = computed(() => [
     {
-      name: t('admin.order_label'),
+      name: t('dashboard.order_label'),
       type: 'column',
       data: sampleChartData.value.map(d => d.count)
     },
     {
-      name: t('admin.earnings_label'),
+      name: t('dashboard.earnings_label'),
       type: 'area', // Area gives that nice glow below the line
       data: sampleChartData.value.map(d => d.total)
     },
     {
-      name: t('admin.refunds_label'),
+      name: t('dashboard.refunds_label'),
       type: 'line',
       data: sampleChartData.value.map(d => Math.floor(d.count * 0.1 * Math.random() * 1000000)) // Fake refund data for mockup
     }
@@ -140,7 +140,7 @@ export function useDashboardCharts(sampleChartData: Ref<any[]>, formatCurrency: 
     series: [70.02, 24.53, 16.47, 18],
     options: {
       chart: { type: 'donut', fontFamily: 'Inter, sans-serif', offsetY: 0 },
-      labels: [t('admin.fashion'), t('admin.electronics'), t('admin.automobiles'), t('admin.property')],
+      labels: [t('dashboard.fashion'), t('dashboard.electronics'), t('dashboard.automobiles'), t('dashboard.property')],
       colors: ['#796df6', '#22c55e', '#9f1239', '#0ea5e9'],
       plotOptions: {
         pie: {
@@ -156,7 +156,7 @@ export function useDashboardCharts(sampleChartData: Ref<any[]>, formatCurrency: 
               total: {
                 show: true,
                 showAlways: true,
-                label: t('admin.total_sales_chart_label'),
+                label: t('dashboard.total_sales_chart_label'),
                 fontSize: '13px',
                 color: '#878a99',
                 fontWeight: 600,
@@ -191,11 +191,11 @@ export function useDashboardCharts(sampleChartData: Ref<any[]>, formatCurrency: 
   const salesOvertimeChart = computed((): { series: any[], options: ApexOptions } => ({
     series: [
       {
-        name: t('admin.revenue_label'),
+        name: t('dashboard.revenue_label'),
         data: [9000, 14000, 7000, 10000, 15000, 9000, 14000, 18000, 12000, 10000, 15000, 18000]
       },
       {
-        name: t('admin.order_label'),
+        name: t('dashboard.order_label'),
         data: [5000, 3000, 12000, 5000, 9000, 13000, 18000, 10000, 4000, 13000, 10000, 8500]
       }
     ],
@@ -221,18 +221,18 @@ export function useDashboardCharts(sampleChartData: Ref<any[]>, formatCurrency: 
       },
       xaxis: {
         categories: [
-          t('admin.january_short'),
-          t('admin.february_short'),
-          t('admin.march_short'),
-          t('admin.april_short'),
-          t('admin.may_short'),
-          t('admin.june_short'),
-          t('admin.july_short'),
-          t('admin.august_short'),
-          t('admin.september_short'),
-          t('admin.october_short'),
-          t('admin.november_short'),
-          t('admin.december_short')
+          t('dashboard.january_short'),
+          t('dashboard.february_short'),
+          t('dashboard.march_short'),
+          t('dashboard.april_short'),
+          t('dashboard.may_short'),
+          t('dashboard.june_short'),
+          t('dashboard.july_short'),
+          t('dashboard.august_short'),
+          t('dashboard.september_short'),
+          t('dashboard.october_short'),
+          t('dashboard.november_short'),
+          t('dashboard.december_short')
         ],
         axisBorder: { show: false },
         axisTicks: { show: false },
@@ -293,8 +293,8 @@ export function useDashboardCharts(sampleChartData: Ref<any[]>, formatCurrency: 
   // 5. Revenue Statistics (Column Chart)
   const revenueStatsChart = computed(() => ({
     series: [
-      { name: t('admin.total_revenue_label'), data: [60, 70, 85, 90, 65, 55, 45] },
-      { name: t('admin.total_profit_label'), data: [40, 55, 45, 60, 80, 40, 80] }
+      { name: t('dashboard.total_revenue_label'), data: [60, 70, 85, 90, 65, 55, 45] },
+      { name: t('dashboard.total_profit_label'), data: [40, 55, 45, 60, 80, 40, 80] }
     ],
     options: {
       chart: { type: 'bar' as const, toolbar: { show: false }, fontFamily: 'Inter, sans-serif' },
@@ -309,13 +309,13 @@ export function useDashboardCharts(sampleChartData: Ref<any[]>, formatCurrency: 
       dataLabels: { enabled: false },
       xaxis: {
         categories: [
-          t('admin.monday'),
-          t('admin.tuesday'),
-          t('admin.wednesday'),
-          t('admin.thursday'),
-          t('admin.friday'),
-          t('admin.saturday'),
-          t('admin.sunday')
+          t('dashboard.monday'),
+          t('dashboard.tuesday'),
+          t('dashboard.wednesday'),
+          t('dashboard.thursday'),
+          t('dashboard.friday'),
+          t('dashboard.saturday'),
+          t('dashboard.sunday')
         ],
         axisBorder: { show: false },
         axisTicks: { show: false },

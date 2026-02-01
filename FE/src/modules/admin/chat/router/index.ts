@@ -1,4 +1,5 @@
 import type { RouteRecordRaw } from 'vue-router'
+import type { MenuItem } from '@/router/autoRoutes'
 
 export const routes: RouteRecordRaw[] = [
   {
@@ -12,5 +13,13 @@ export const routes: RouteRecordRaw[] = [
   }
 ]
 
-// Menu is part of "Tools" group - defined in advanced-modules
+export const menu: MenuItem = {
+  id: 'chat',
+  label: 'admin.chat.title',
+  icon: 'ri-discuss-line',
+  to: '/admin/chat',
+  order: 10,
+  group: 'workplace'
+}
+
 export default routes

@@ -1,0 +1,58 @@
+{
+  "title": "계정",
+  "subtitle": "회사 계정 및 관계 관리",
+  "create": "계정 생성",
+  "search_placeholder": "이름, 업종으로 검색...",
+  "no_accounts": "계정을 찾을 수 없습니다",
+  
+  "fields": {
+    "name": "계정명",
+    "type": "유형",
+    "industry": "업종",
+    "health_score": "건강 점수",
+    "lifecycle_stage": "라이프사이클 단계",
+    "revenue": "수익",
+    "website": "웹사이트",
+    "description": "설명",
+    "annual_revenue": "연간 수익",
+    "employee_count": "직원 수",
+    "parent_account": "상위 계정",
+    "account_manager": "계정 관리자",
+    "payment_terms": "결제 조건",
+    "credit_limit": "신용 한도",
+    "billing_address": "청구 주소",
+    "shipping_address": "배송 주소"
+  },
+  
+  "type": {
+    "prospect": "잠재 고객",
+    "customer": "고객",
+    "partner": "파트너",
+    "competitor": "경쟁사"
+  },
+  
+  "lifecycle": {
+    "lead": "리드",
+    "opportunity": "기회",
+    "customer": "고객",
+    "at_risk": "위험",
+    "churned": "이탈"
+  },
+  
+  "health": {
+    "healthy": "양호",
+    "at_risk": "위험",
+    "critical": "심각"
+  },
+  
+  "primary_contact": "주요 연락처",
+  "manager": "계정 관리자",
+  "health_score_range": "건강 점수 범위",
+  "revenue_range": "수익 범위",
+  
+  "bulk": {
+    "assign": "관리자에게 할당",
+    "update_stage": "단계 업데이트",
+    "update_type": "유형 업데이트"
+  }
+}

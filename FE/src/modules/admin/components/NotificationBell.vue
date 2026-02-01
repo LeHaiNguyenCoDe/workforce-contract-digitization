@@ -163,13 +163,13 @@ const formatData = (item: any) => {
     // Handle System Notifications
     if (item.is_system) {
         if (type === 'friend_request') {
-            return t('common.notifications.friend_request', { name: data?.from_user_name || t('common.chat.unknown_user') })
+            return t('notification.friend_request', { name: data?.from_user_name || t('chat.unknown_user') })
         }
         if (type === 'friend_accepted') {
-            return t('common.notifications.friend_accepted', { name: data?.user_name || t('common.chat.unknown_user') })
+            return t('notification.friend_accepted', { name: data?.user_name || t('chat.unknown_user') })
         }
         if (type === 'group_invite') {
-            return t('common.notifications.group_invite', { name: data?.from_user_name || t('common.chat.unknown_user'), group: data?.group_name || 'Group' })
+            return t('notification.group_invite', { name: data?.from_user_name || t('chat.unknown_user'), group: data?.group_name || 'Group' })
         }
     }
 
@@ -178,7 +178,7 @@ const formatData = (item: any) => {
         if (typeof data === 'string') return data
         if (data?.content) return data.content
         if (data?.message) return data.message
-        return t('common.chat.new_message', { name: item.sender_name || t('common.chat.unknown_user') })
+        return t('chat.new_message', { name: item.sender_name || t('chat.unknown_user') })
     }
 
     // Generic fallbacks
@@ -186,7 +186,7 @@ const formatData = (item: any) => {
     if (data?.content) return data.content
     if (data?.message) return data.message
 
-    return t('common.notifications.generic')
+    return t('notification.generic')
 }
 
 const getTimeAgo = (dateString: string) => {
@@ -195,7 +195,7 @@ const getTimeAgo = (dateString: string) => {
     const now = new Date()
     const diffInSeconds = Math.floor((now.getTime() - date.getTime()) / 1000)
 
-    if (diffInSeconds < 60) return t('common.chat.time.just_now')
+    if (diffInSeconds < 60) return t('chat.time.just_now')
     if (diffInSeconds < 3600) return `${Math.floor(diffInSeconds / 60)}m`
     if (diffInSeconds < 86400) return `${Math.floor(diffInSeconds / 3600)}h`
     return `${Math.floor(diffInSeconds / 86400)}d`

@@ -1,0 +1,11 @@
+{
+  "title": "Notifications",
+  "mark_all_read": "Mark all as read",
+  "empty": "No notifications",
+  "view_all": "View all notifications",
+  "friend_request": "{name} sent you a friend request",
+  "friend_accepted": "{name} accepted your friend request",
+  "new_message": "{name} sent you a message",
+  "group_invite": "{name} invited you to join {group}",
+  "generic": "You have a new notification"
+}

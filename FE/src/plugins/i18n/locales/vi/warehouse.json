@@ -1,0 +1,13 @@
+{
+  "warehouseList": "Danh sách kho",
+  "warehouseManagement": "Quản lý Kho hàng",
+  "exportWarehouse": "Xuất kho",
+  "importWarehouse": "Nhập kho",
+  "updateInventorySuccess": "Cập nhật tồn kho thành công!",
+  "updateInventoryFailed": "Cập nhật kho thất bại!",
+  "updateReceiptSuccess": "Cập nhật phiếu nhập thành công!",
+  "createReceiptSuccess": "Thêm phiếu nhập thành công!",
+  "cancelReceiptSuccess": "Hủy phiếu nhập thành công!",
+  "exportOrder": "Xuất kho 5 SP cho đơn",
+  "receiving": "Đang nhận hàng"
+}
