@@ -30,6 +30,23 @@ $v1Groups = [
         'prefix' => 'notifications',
         'middleware' => [Authenticate::class]
     ],
+    // New admin routes
+    'accounts.php' => [
+        'prefix' => 'admin',
+        'middleware' => [Authenticate::class, AdminMiddleware::class, 'throttle:admin']
+    ],
+    'businesses.php' => [
+        'prefix' => 'admin',
+        'middleware' => [Authenticate::class, AdminMiddleware::class, 'throttle:admin']
+    ],
+    'order-checking.php' => [
+        'prefix' => 'admin',
+        'middleware' => [Authenticate::class, AdminMiddleware::class, 'throttle:admin']
+    ],
+    'master-data.php' => [
+        'prefix' => 'admin',
+        'middleware' => [Authenticate::class, AdminMiddleware::class, 'throttle:admin']
+    ],
 ];
 
 Route::prefix('v1')->group(function () use ($v1Groups) {
